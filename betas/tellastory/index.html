@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noimageindex, nosnippet">
+  <meta name="referrer" content="no-referrer">
+  <title>Private preview</title>
+  <link rel="stylesheet" href="./preview.css">
+  <script type="module" src="./preview.mjs"></script>
+</head>
+<body>
+  <main id="gate">
+    <form id="unlock">
+      <h1>Private preview</h1>
+      <label for="access">Access code</label>
+      <input id="access" type="password" autocomplete="off" spellcheck="false" required>
+      <button>Open preview</button>
+    </form>
+    <p id="status" role="status" aria-live="polite"></p>
+  </main>
+  <canvas id="game" tabindex="-1" aria-label="Game" hidden></canvas>
+</body>
+</html>

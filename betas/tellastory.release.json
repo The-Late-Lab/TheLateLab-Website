@@ -1,0 +1,10 @@
+{
+  "release": "tellastory-web-20261202-01",
+  "digests": {
+    "salt.bin": "105ea5e63b77fa989a674c9c0918f4aaede746c059de81356cc186488f9160c8",
+    "loader.bin": "5420f5a0fee6911f931f28846939c31c1a73c3d8534634b3c6d39bae7b502007",
+    "framework.bin": "1d9fd65a13752ccf68ffc8251604aef13e15deb8d2394b44e9b1c94e05fc0466",
+    "wasm.bin": "d8f995f69be0cdda86ba8cb2edb2ada78398012049b365c350bca76317be7cca",
+    "data.bin": "da841915cd31072590a861429a6505fa0a493e6c2502e3d89db3dc576549943c"
+  }
+}

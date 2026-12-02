@@ -1,0 +1,28 @@
+import { createHash } from 'node:crypto';
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+const files = ['salt.bin', 'loader.bin', 'framework.bin', 'wasm.bin', 'data.bin'];
+export async function assembleTellAStory(output, manifest) {
+    if (!/^tellastory-web-[0-9a-z-]+$/.test(manifest.release) ||
+        files.some(file => !/^[a-f0-9]{64}$/.test(manifest.digests?.[file]))) {
+        throw new Error('Invalid encrypted Tell a Story release manifest');
+    }
+    const route = join(output, 'betas', 'tellastory');
+    const payload = join(route, 'payload');
+    mkdirSync(payload, { recursive: true });
+    const wrapper = 'betas/tellastory';
+    const html = readFileSync(join(wrapper, 'index.html'), 'utf8');
+    if (!html.includes('<meta name="robots" content="noindex, nofollow, noimageindex, nosnippet">'))
+        throw new Error('Tell a Story preview needs search exclusion');
+    for (const name of ['index.html', 'preview.css', 'preview.mjs']) copyFileSync(join(wrapper, name), join(route, name));
+    const repo = 'https://github.com/The-Late-Lab/TheLateLab-Website/releases/download/';
+    for (const name of files) {
+        const response = await fetch(repo + manifest.release + '/' + name, { signal: AbortSignal.timeout(120000) });
+        if (!response.ok) throw new Error('Cannot download encrypted Tell a Story file ' + name);
+        const data = Buffer.from(await response.arrayBuffer());
+        const digest = createHash('sha256').update(data).digest('hex');
+        if (digest !== manifest.digests[name] || data.length < 24) throw new Error('Invalid encrypted file ' + name);
+        writeFileSync(join(payload, name), data);
+    }
+}

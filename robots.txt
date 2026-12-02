@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /betas/
+Allow: /betas/tellastory
+Disallow: /betas/tellastory/payload/
 
 Sitemap: https://thelatelab.com/sitemap.xml

@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { assembleTellAStory } from './assemble-tellastory-beta.mjs';
 const build = path.resolve(process.argv[2] ?? 'private-game/dist');
 const output = path.resolve(process.argv[3] ?? '_site');
 const betaOnly = process.argv[4] === '--beta-only';
@@ -33,6 +34,11 @@ fs.mkdirSync(output, { recursive: true });
 // Explicit website allowlist: never publish the checkout or private source tree.
 for (const file of ['index.html', 'styles.css', 'demo.js', 'robots.txt', 'sitemap.xml', 'CNAME', '.nojekyll']) fs.copyFileSync(file, path.join(output, file));
 fs.cpSync('assets', path.join(output, 'assets'), { recursive: true });
+const tellAStoryManifest = 'betas/tellastory.release.json';
+if (fs.existsSync(tellAStoryManifest)) {
+  if (/\/betas\/tellastory/i.test(fs.readFileSync('sitemap.xml', 'utf8'))) throw Error('Private preview in sitemap');
+  await assembleTellAStory(output, JSON.parse(fs.readFileSync(tellAStoryManifest, 'utf8')));
+}
 const arcadeLabPage = path.join(output, 'arcade-lab');
 fs.mkdirSync(path.join(arcadeLabPage, 'preview'), { recursive: true });
 // Keep the early TIGS preview unlisted until the team explicitly launches it.
