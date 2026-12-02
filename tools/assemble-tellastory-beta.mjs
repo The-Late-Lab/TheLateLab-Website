@@ -9,13 +9,14 @@ export async function assembleTellAStory(output, manifest) {
         throw new Error('Invalid encrypted Tell a Story release manifest');
     }
     const route = join(output, 'betas', 'tellastory');
-    const payload = join(route, 'payload');
+    const payload = join(route, 'payload', manifest.release);
     mkdirSync(payload, { recursive: true });
     const wrapper = 'betas/tellastory';
     const html = readFileSync(join(wrapper, 'index.html'), 'utf8');
     if (!html.includes('<meta name="robots" content="noindex, nofollow, noimageindex, nosnippet">'))
         throw new Error('Tell a Story preview needs search exclusion');
-    for (const name of ['index.html', 'preview.css', 'preview.mjs']) copyFileSync(join(wrapper, name), join(route, name));
+    for (const name of ['preview.css', 'preview.mjs']) copyFileSync(join(wrapper, name), join(route, name));
+    writeFileSync(join(route, 'index.html'), html.replaceAll('__TELLASTORY_PAYLOAD__', manifest.release));
     const repo = 'https://github.com/The-Late-Lab/TheLateLab-Website/releases/download/';
     for (const name of files) {
         const response = await fetch(repo + manifest.release + '/' + name, { signal: AbortSignal.timeout(120000) });

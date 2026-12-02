@@ -4,6 +4,7 @@ const input = document.querySelector('#access');
 const button = form.querySelector('button');
 const gate = document.querySelector('#gate');
 const canvas = document.querySelector('#game');
+const build = document.querySelector('meta[name="preview-build"]').content;
 const encode = new TextEncoder();
 const files = {
     loader: 'application/javascript',
@@ -13,7 +14,7 @@ const files = {
 };
 
 async function getFile(name) {
-    const response = await fetch(new URL('./payload/' + name, import.meta.url),
+    const response = await fetch(new URL('./payload/' + build + '/' + name, import.meta.url),
         { credentials: 'same-origin', cache: 'no-store' });
     if (!response.ok) throw new Error('The preview files could not be downloaded.');
     return response.arrayBuffer();
