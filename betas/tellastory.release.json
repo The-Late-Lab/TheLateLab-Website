@@ -1,10 +1,10 @@
 {
-  "release": "tellastory-web-20261202-03",
+  "release": "tellastory-web-20261203-01",
   "digests": {
-    "salt.bin": "ad6cb6e9d66ba3ff76a2331c0b0b08231c30015f449d91306be6f517eedee72f",
-    "loader.bin": "23066ade869d0d9051a9b64df05cb464d15a1ac1dcd54513f47ddc1a8d67c5ac",
-    "framework.bin": "3e0ffc81ee5711ffbbe4697d1a5b9871516a02b7259f787c075aa8632d6d5acc",
-    "wasm.bin": "e7aeb93c35532b2e0f552888ed29afa32ad5445810cfb9ee78f64080895a8795",
-    "data.bin": "fa257eb8c9a381b0d122c76396beae37559a32da96aec2bdea32f29f5701b1d0"
+    "salt.bin": "b8159c4d63bfab528289c5e087a4a8834d923b37b517711ae5146847bc4f4144",
+    "loader.bin": "8dfede7486d82438f4c6fb715e1d153fad6d151e946c518ee83871d8d91250b3",
+    "framework.bin": "dd1fb15d347d2cdc01a40f725b2f562964da23b44dded1a173687fe06b771ba6",
+    "wasm.bin": "4c8a0e5b855ec87f066e14f03f7389a42956801cdea5229c8df1cf0ba149e87d",
+    "data.bin": "2f56429b0b8dab5707454e8feef52093b94ae1b1152fba5be32c0b16a46c830c"
   }
 }

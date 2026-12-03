@@ -3,7 +3,17 @@
   background: #e9dec4;
   font: 1rem system-ui, sans-serif;
 }
-body { margin: 0; min-height: 100dvh; display: grid; place-items: center; }
+body {
+  box-sizing: border-box;
+  margin: 0;
+  height: 100dvh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
 [hidden] { display: none !important; }
 main { width: min(24rem, calc(100% - 3rem)); }
 form { display: grid; gap: .75rem; padding: 1.5rem; background: #fff8e7; border-radius: .65rem; }
@@ -13,4 +23,4 @@ input { border: 1px solid #75624d; border-radius: .3rem; background: #fffdf6; }
 button { cursor: pointer; background: #3d5537; color: white; border: 0; border-radius: .3rem; }
 button:disabled { opacity: .65; cursor: progress; }
 #status { min-height: 2rem; }
-canvas { display: block; width: min(100vw, calc(100dvh * 0.54)); height: 100dvh; background: #1d1a14; }
+canvas { display: block; width: 100%; height: 100%; background: #f4ead5; touch-action: none; }
