@@ -6,6 +6,7 @@ const gate = document.querySelector('#gate');
 const canvas = document.querySelector('#game');
 const build = document.querySelector('meta[name="preview-build"]').content;
 const encode = new TextEncoder();
+const speechApi = 'https://thelatelab-tellastory-speech.onrender.com';
 const files = {
     loader: 'application/javascript',
     framework: 'application/javascript',
@@ -25,6 +26,38 @@ async function unlockKey(password) {
     const material = await crypto.subtle.importKey('raw', encode.encode(password), 'PBKDF2', false, ['deriveKey']);
     return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: 600000, hash: 'SHA-256' },
         material, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+}
+
+async function openSpeechSession(code) {
+    const signal = AbortSignal.timeout(100000);
+    const options = {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code }),
+        credentials: 'omit',
+        redirect: 'error',
+        signal,
+    };
+    // A simple GET can wake the service while its edge is still rejecting preflights.
+    void fetch(`${speechApi}/healthz`, { mode: 'no-cors', credentials: 'omit', cache: 'no-store', signal })
+        .catch(() => {});
+    while (!signal.aborted) {
+        const response = await fetch(`${speechApi}/session`, options).catch(() => null);
+        if (response?.ok) {
+            const session = await response.json().catch(() => null);
+            if (typeof session?.token === 'string' && session.token) {
+                window.tellStoryBeta = {
+                    speechEnabled: true,
+                    assessmentPath: `${speechApi}/assess`,
+                    speechSession: session.token,
+                };
+                return;
+            }
+        } else if (response && response.status >= 400 && response.status < 500 && response.status !== 429) {
+            return;
+        }
+        if (!signal.aborted) await new Promise(resolve => setTimeout(resolve, 3500));
+    }
 }
 
 async function unpack(key, role) {
@@ -58,14 +91,19 @@ form.addEventListener('submit', async event => {
         if (!globalThis.crypto?.subtle || !globalThis.DecompressionStream)
             throw new Error('Open the preview in an up-to-date browser over HTTPS.');
         status.textContent = 'Unlocking…';
-        const key = await unlockKey(input.value.trim());
+        let code = input.value.trim();
         input.value = '';
+        const key = await unlockKey(code);
         urls.loader = await unpack(key, 'loader');
+        const speechSession = openSpeechSession(code);
+        code = '';
         for (const entry of ['framework', 'wasm', 'data']) {
             status.textContent = 'Loading the game…';
             urls[entry] = await unpack(key, entry);
         }
         await loadUnityScript(urls.loader);
+        if (!window.tellStoryBeta?.speechEnabled) status.textContent = 'Waking up live reading…';
+        await speechSession;
         canvas.hidden = false;
         await createUnityInstance(canvas, {
             dataUrl: urls.data,
