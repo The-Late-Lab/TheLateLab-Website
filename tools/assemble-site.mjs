@@ -68,6 +68,8 @@ fs.mkdirSync(path.join(output, 'arithmancer/beta'), { recursive: true });
 fs.copyFileSync('arithmancer/beta/index.html', path.join(output, 'arithmancer/beta/index.html'));
 fs.mkdirSync(path.join(output, 'arithmancer/policy'), { recursive: true });
 fs.copyFileSync('arithmancer/policy/index.html', path.join(output, 'arithmancer/policy/index.html'));
+fs.mkdirSync(path.join(output, 'sumdoku/policy'), { recursive: true });
+fs.copyFileSync('sumdoku/policy/index.html', path.join(output, 'sumdoku/policy/index.html'));
 // Only the reviewed policy assets, not arbitrary files below the website checkout.
 fs.mkdirSync(path.join(output, 'stealthmate/policy'), { recursive: true });
 for (const file of ['index.html', 'policy.css']) fs.copyFileSync(path.join('stealthmate/policy', file), path.join(output, 'stealthmate/policy', file));
