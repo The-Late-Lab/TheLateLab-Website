@@ -1,10 +1,9 @@
 {
-  "release": "tellastory-web-20261203-04",
+  "release": "tellastory-web-20261205-family",
   "digests": {
-    "salt.bin": "fdcaf41bd6fad4f9b9b338516f688b21a389a420ebf00581b09afe0fc99d9591",
-    "loader.bin": "dc3ee17c54d9d2d8ea5178043de35715b50cb8d4290926774c82e31d801ca1de",
-    "framework.bin": "997067bee5c51bf1a970cc6a3b3fa71526f9ca67e8e7c520705e146976fec1c2",
-    "wasm.bin": "29143c9b28cb3bfdd312b639ef1cf98e954bd6d3d235dc696163f8d03956b408",
-    "data.bin": "9ff11f99cefe0a1df9769db15350f5ffb479f5fb815a6da8ee8b52930bdfaee8"
+    "WebGL.loader.js": "6d0e1edb2d328e26892155ba13e2d3635581d5b8260262ac6c7cca826e9efc73",
+    "WebGL.framework.js.unityweb": "e7199c059265b2b2e471c950bb4abec3ba145dc9d8236677f373238665816a61",
+    "WebGL.wasm.unityweb": "e99084c13d052150b18e15e1093144aa68799f97c124c708a75cd1f86c080106",
+    "WebGL.data.unityweb": "36e20475935991cbf2ec4f7d4ee7a4bcdb4033e5fa392e0bc0dc440f2cc56003"
   }
 }
