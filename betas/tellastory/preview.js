@@ -25,7 +25,7 @@ button.addEventListener('click', async () => {
     try {
         if (!window.createUnityInstance) await loadUnityScript();
         canvas.hidden = false;
-        await window.createUnityInstance(canvas, {
+        const game = await window.createUnityInstance(canvas, {
             dataUrl: file('WebGL.data.unityweb'),
             frameworkUrl: file('WebGL.framework.js.unityweb'),
             codeUrl: file('WebGL.wasm.unityweb'),
@@ -34,6 +34,13 @@ button.addEventListener('click', async () => {
             productVersion: '0.1',
             devicePixelRatio: Math.min(window.devicePixelRatio, 1.5),
         }, progress => { status.textContent = `Cargando el juego… ${Math.round(progress * 100)} %`; });
+        const publishVisibility = hidden => {
+            game.SendMessage('Tell a Story', 'OnWebPageVisibility', hidden ? 'hidden' : 'visible');
+        };
+        document.addEventListener('visibilitychange', () => publishVisibility(document.hidden));
+        window.addEventListener('pagehide', () => publishVisibility(true));
+        window.addEventListener('pageshow', () => publishVisibility(document.hidden));
+        if (document.hidden) publishVisibility(true);
         launch.hidden = true;
         canvas.focus();
     } catch {
