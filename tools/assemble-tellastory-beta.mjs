@@ -3,9 +3,11 @@ import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const files = ['WebGL.loader.js', 'WebGL.framework.js.unityweb', 'WebGL.wasm.unityweb', 'WebGL.data.unityweb'];
+const servicesConfig = 'UnityServicesProjectConfiguration.json';
 export async function assembleTellAStory(output, manifest) {
+    const releaseFiles = Object.hasOwn(manifest.digests ?? {}, servicesConfig) ? [...files, servicesConfig] : files;
     if (!/^tellastory-web-[0-9a-z-]+$/.test(manifest.release) ||
-        files.some(file => !/^[a-f0-9]{64}$/.test(manifest.digests?.[file]))) {
+        releaseFiles.some(file => !/^[a-f0-9]{64}$/.test(manifest.digests?.[file]))) {
         throw new Error('Invalid Tell a Story release manifest');
     }
     const route = join(output, 'betas', 'tellastory');
@@ -18,12 +20,14 @@ export async function assembleTellAStory(output, manifest) {
     for (const name of ['preview.css', 'preview.js']) copyFileSync(join(wrapper, name), join(route, name));
     writeFileSync(join(route, 'index.html'), html.replaceAll('__TELLASTORY_PAYLOAD__', manifest.release));
     const repo = 'https://github.com/The-Late-Lab/TheLateLab-Website/releases/download/';
-    for (const name of files) {
+    for (const name of releaseFiles) {
         const response = await fetch(repo + manifest.release + '/' + name, { signal: AbortSignal.timeout(120000) });
         if (!response.ok) throw new Error('Cannot download Tell a Story file ' + name);
         const data = Buffer.from(await response.arrayBuffer());
         const digest = createHash('sha256').update(data).digest('hex');
         if (digest !== manifest.digests[name] || data.length < 24) throw new Error('Invalid Tell a Story file ' + name);
-        writeFileSync(join(payload, name), data);
+        const directory = name === servicesConfig ? join(payload, 'StreamingAssets') : payload;
+        mkdirSync(directory, { recursive: true });
+        writeFileSync(join(directory, name), data);
     }
 }

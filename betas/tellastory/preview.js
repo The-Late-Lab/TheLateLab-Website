@@ -29,6 +29,7 @@ button.addEventListener('click', async () => {
             dataUrl: file('WebGL.data.unityweb'),
             frameworkUrl: file('WebGL.framework.js.unityweb'),
             codeUrl: file('WebGL.wasm.unityweb'),
+            streamingAssetsUrl: file('StreamingAssets'),
             companyName: 'The Late Lab',
             productName: 'Tell a Story',
             productVersion: '0.1',
