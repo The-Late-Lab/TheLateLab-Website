@@ -1,10 +1,10 @@
 {
-  "release": "tellastory-web-20261207-quiet-voice",
+  "release": "tellastory-web-20261207-soft-voice",
   "digests": {
-    "WebGL.loader.js": "59bb666711424ad2658a8be1d38e31a7ce24c6a941091f20c023ce3daa819c78",
-    "WebGL.framework.js.unityweb": "74cdc064c44034e8eaaa8c246b290a9488e7658dbbf303e91f609aa693b59427",
-    "WebGL.wasm.unityweb": "f452956e5179e7305838891c476a45c4a10211bfa9f821af89fbba2f8d72e05b",
-    "WebGL.data.unityweb": "d7127276bde8584da3b865a634e1a148d10da904902ed18f7ed9c377f9fd7a09",
+    "WebGL.loader.js": "9654b7ef6bfb6038111fa843481b05fae58aa0d0df5b8d73e931fb15e423293a",
+    "WebGL.framework.js.unityweb": "b96a7e741b57876d0562d5593ae809c246d5c92fc58c27cb1d7052e226a018b8",
+    "WebGL.wasm.unityweb": "836d554351029c01c4ddfc7b4bd4fc420aabcc284aada271d7c7e6cabf5aa330",
+    "WebGL.data.unityweb": "9bc73af3152a1e2c46c975268c6d144b24bbf2ca6ed1b7ca25ce7bb949e562c3",
     "UnityServicesProjectConfiguration.json": "362c25f145431c7ce901355f6c00daa95f49bb76fa345aceeed697701a42a900"
   }
 }
