@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { assembleTellAStory } from './assemble-tellastory-beta.mjs';
+import { assembleTellAStory, assembleTellAStoryStaging } from './assemble-tellastory-beta.mjs';
 const build = path.resolve(process.argv[2] ?? 'private-game/dist');
 const output = path.resolve(process.argv[3] ?? '_site');
 const betaOnly = process.argv[4] === '--beta-only';
@@ -38,6 +38,12 @@ const tellAStoryManifest = 'betas/tellastory.release.json';
 if (fs.existsSync(tellAStoryManifest)) {
   if (/\/betas\/tellastory/i.test(fs.readFileSync('sitemap.xml', 'utf8'))) throw Error('Private preview in sitemap');
   await assembleTellAStory(output, JSON.parse(fs.readFileSync(tellAStoryManifest, 'utf8')));
+}
+const tellAStoryStagingManifest = 'betas/tellastory-staging.release.json';
+if (fs.existsSync(tellAStoryStagingManifest)) {
+  if (/\/betas\/tellastory-staging/i.test(fs.readFileSync('sitemap.xml', 'utf8')))
+    throw Error('Private staging preview in sitemap');
+  await assembleTellAStoryStaging(output, JSON.parse(fs.readFileSync(tellAStoryStagingManifest, 'utf8')));
 }
 const arcadeLabPage = path.join(output, 'arcade-lab');
 fs.mkdirSync(path.join(arcadeLabPage, 'preview'), { recursive: true });
