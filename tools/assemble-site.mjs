@@ -52,7 +52,10 @@ fs.mkdirSync(path.join(arcadeLabPage, 'preview'), { recursive: true });
 if (/arcade-lab/i.test(fs.readFileSync('sitemap.xml', 'utf8'))) throw Error('Unlisted Arcade Lab pages must stay out of the sitemap');
 if (/\b(?:href|src)\s*=\s*["'][^"']*\/arcade-lab(?:[/?#"'])/i.test(fs.readFileSync('index.html', 'utf8'))) throw Error('Unlisted Arcade Lab pages must stay off the public homepage');
 for (const file of ['arcade-lab.css', 'arcade-lab.js', 'key-visual-wide.png', 'key-visual-square.png']) fs.copyFileSync(path.join('arcade-lab', file), path.join(arcadeLabPage, file));
-// Update this manifest when replacing the video on the project page and reviewer permalink.
+for (const file of ['sunset-gameplay.jpg', 'sunset-coop.jpg', 'convoy-gameplay.jpg', 'trailer-poster.jpg', 'play-together-en.mp4', 'play-together-ja.mp4']) {
+  fs.copyFileSync(path.join('arcade-lab', file), path.join(arcadeLabPage, file));
+}
+// Preserve the original prototype reels on the reviewer permalink.
 const { youtubeVideoIds } = JSON.parse(fs.readFileSync('arcade-lab/video.json', 'utf8'));
 for (const language of ['ja', 'en', 'clean']) {
   if (typeof youtubeVideoIds?.[language] !== 'string' || !/^[A-Za-z0-9_-]{11}$/.test(youtubeVideoIds[language])) throw Error('Invalid Arcade Lab YouTube video ID: ' + language);
