@@ -15,7 +15,8 @@ body {
   overscroll-behavior: none;
 }
 [hidden] { display: none !important; }
-main { width: min(24rem, calc(100% - 3rem)); }
+main, canvas { grid-area: 1 / 1; }
+main { z-index: 1; width: min(24rem, calc(100% - 3rem)); }
 .start-panel { display: grid; gap: .75rem; padding: 1.5rem; background: #fff8e7; border-radius: .65rem; }
 h1 { margin: 0 0 .3rem; font: 2rem Georgia, serif; }
 button { box-sizing: border-box; width: 100%; min-height: 2.75rem; padding: .45rem .65rem; font: inherit; }
