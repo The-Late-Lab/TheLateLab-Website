@@ -16,10 +16,9 @@ body {
 }
 [hidden] { display: none !important; }
 main { width: min(24rem, calc(100% - 3rem)); }
-form { display: grid; gap: .75rem; padding: 1.5rem; background: #fff8e7; border-radius: .65rem; }
+.start-panel { display: grid; gap: .75rem; padding: 1.5rem; background: #fff8e7; border-radius: .65rem; }
 h1 { margin: 0 0 .3rem; font: 2rem Georgia, serif; }
-input, button { box-sizing: border-box; width: 100%; min-height: 2.75rem; padding: .45rem .65rem; font: inherit; }
-input { border: 1px solid #75624d; border-radius: .3rem; background: #fffdf6; }
+button { box-sizing: border-box; width: 100%; min-height: 2.75rem; padding: .45rem .65rem; font: inherit; }
 button { cursor: pointer; background: #3d5537; color: white; border: 0; border-radius: .3rem; }
 button:disabled { opacity: .65; cursor: progress; }
 #status { min-height: 2rem; }

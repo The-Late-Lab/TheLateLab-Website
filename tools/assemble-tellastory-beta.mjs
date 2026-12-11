@@ -4,7 +4,7 @@ import { join } from 'node:path';
 
 const files = ['WebGL.loader.js', 'WebGL.framework.js.unityweb', 'WebGL.wasm.unityweb', 'WebGL.data.unityweb'];
 const servicesConfig = 'UnityServicesProjectConfiguration.json';
-const stagingFiles = ['salt.bin', 'loader.bin', 'framework.bin', 'wasm.bin', 'data.bin'];
+const stagingFiles = [...files, servicesConfig];
 
 async function writeVerifiedPayload(payload, manifest, releaseFiles) {
     const repo = 'https://github.com/The-Late-Lab/TheLateLab-Website/releases/download/';
@@ -24,7 +24,7 @@ async function writeVerifiedPayload(payload, manifest, releaseFiles) {
 export async function assembleTellAStoryStaging(output, manifest) {
     if (!/^tellastory-web-staging-[0-9a-z-]+$/.test(manifest.release) ||
         stagingFiles.some(file => !/^[a-f0-9]{64}$/.test(manifest.digests?.[file]))) {
-        throw new Error('Invalid encrypted Tell a Story staging release manifest');
+        throw new Error('Invalid Tell a Story staging release manifest');
     }
     const source = 'betas/tellastory-staging';
     const route = join(output, source);

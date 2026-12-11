@@ -1,10 +1,10 @@
 {
-  "release": "tellastory-web-staging-20261210-dokploy",
+  "release": "tellastory-web-staging-20261210-open",
   "digests": {
-    "salt.bin": "5637158ea70b9bcbc262da8126a3a58a18f9c983c194d33b22c4254c75bc0e34",
-    "loader.bin": "d2b95e958a9e398c5f7e05c0f02bd29149f6431f7a3de94bb62e76d6a2a74cd5",
-    "framework.bin": "bc2d17b8c7a6ab515e37e8b4cef4728f51f7c226b4696ade19971b6743b6d752",
-    "wasm.bin": "f5368031a5a6715fe0f2ef1a6c8a62f0f5172cf467bff453a5ef365db46d482c",
-    "data.bin": "41dd7658e1513c3d31c43d2e74c02809a3738e7c5dd21869c5c1a534b6035dd6"
+    "WebGL.loader.js": "addcaba1671e4026e4b29ca977c8b55d3e27d0906846b2452bf591f24ca9df4d",
+    "WebGL.framework.js.unityweb": "edadc7c85e14a59e906786d66a7b9aafaa7e171a287f69210b4aa225de2eb93f",
+    "WebGL.wasm.unityweb": "50c663c74f779262529e9b3580f9e94bcde23ed1b14501bf884ba8c7432240b7",
+    "WebGL.data.unityweb": "589ae62d520b5644f7406d540de9b9631d344a8c7dc795037f0eb1879c8711c8",
+    "UnityServicesProjectConfiguration.json": "362c25f145431c7ce901355f6c00daa95f49bb76fa345aceeed697701a42a900"
   }
 }
