@@ -17,10 +17,10 @@ async function openSpeechSession() {
         cache: 'no-store',
         signal: AbortSignal.timeout(12000),
     });
-    if (!response.ok) throw new Error('No se pudo iniciar el servicio de voz. Intenta de nuevo.');
+    if (!response.ok) throw new Error('The speech service could not start. Please try again.');
     const session = await response.json();
     if (typeof session?.token !== 'string' || !session.token)
-        throw new Error('El servicio de voz no pudo iniciar una sesión.');
+        throw new Error('The speech service could not open a session.');
     window.tellStoryBeta = {
         speechEnabled: true,
         assessmentPath: `${speechApi}/assess`,
@@ -36,7 +36,7 @@ function loadUnityScript() {
         script.onload = resolve;
         script.onerror = () => {
             script.remove();
-            reject(new Error('No se pudo descargar el juego. Intenta de nuevo.'));
+            reject(new Error('The game could not download. Please try again.'));
         };
         document.head.append(script);
     });
@@ -45,17 +45,17 @@ function loadUnityScript() {
 button.addEventListener('click', async () => {
     if (button.disabled) return;
     button.disabled = true;
-    status.textContent = 'Conectando con el servicio de voz…';
+    status.textContent = 'Connecting to the speech service…';
     try {
         await openSpeechSession();
     } catch {
-        status.textContent = 'No se pudo conectar al servicio de voz. Intenta de nuevo.';
+        status.textContent = 'Could not connect to the speech service. Please try again.';
         button.disabled = false;
         return;
     }
 
     try {
-        status.textContent = 'Descargando el juego…';
+        status.textContent = 'Downloading the game…';
         await loadUnityScript();
         canvas.hidden = false;
         const game = await window.createUnityInstance(canvas, {
@@ -67,7 +67,7 @@ button.addEventListener('click', async () => {
             productName: 'Tell a Story',
             productVersion: build,
             devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.5),
-        }, progress => { status.textContent = `Iniciando el juego… ${Math.round(progress * 100)}%`; });
+        }, progress => { status.textContent = `Starting the game… ${Math.round(progress * 100)}%`; });
         const publishVisibility = hidden =>
             game.SendMessage('Tell a Story', 'OnWebPageVisibility', hidden ? 'hidden' : 'visible');
         document.addEventListener('visibilitychange', () => publishVisibility(document.hidden));
@@ -79,7 +79,7 @@ button.addEventListener('click', async () => {
     } catch (error) {
         delete window.tellStoryBeta;
         canvas.hidden = true;
-        status.textContent = 'No se pudo iniciar el juego. Intenta de nuevo.';
+        status.textContent = 'The game could not start. Please try again.';
         console.error('Unity WebGL startup failed', error);
         button.disabled = false;
     }
