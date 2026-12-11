@@ -1,10 +1,35 @@
 {
-  "release": "tellastory-web-staging-20261210-open",
+  "release": "tellastory-web-staging-20261210-progressive",
   "digests": {
-    "WebGL.loader.js": "addcaba1671e4026e4b29ca977c8b55d3e27d0906846b2452bf591f24ca9df4d",
-    "WebGL.framework.js.unityweb": "edadc7c85e14a59e906786d66a7b9aafaa7e171a287f69210b4aa225de2eb93f",
-    "WebGL.wasm.unityweb": "50c663c74f779262529e9b3580f9e94bcde23ed1b14501bf884ba8c7432240b7",
-    "WebGL.data.unityweb": "589ae62d520b5644f7406d540de9b9631d344a8c7dc795037f0eb1879c8711c8",
+    "WebGL.loader.js": "e90e15979d9ad29f24d3832e95c9f36bd7b439aa35ccfbc1f4d0addb96077e76",
+    "WebGL.framework.js.unityweb": "3757cc80c7cc6c79d8d777ce8a25c68d1ac6127a22b5eacfb2c3083aedfd85a8",
+    "WebGL.wasm.unityweb": "453cba063fa89d3882fb0144d02353418255ba9c46a703091613860a70bb162f",
+    "WebGL.data.unityweb": "119adf53397611bdb2589196d177297af7ceeb9850af0760e5e20d53bb09f327",
     "UnityServicesProjectConfiguration.json": "362c25f145431c7ce901355f6c00daa95f49bb76fa345aceeed697701a42a900"
+  },
+  "streamingAssets": {
+    "aa/catalog.bin": "9c0eaf0571d41fc5af1870c61a2f779dfcab7c0c10838178f61033aa5dd7e6f9",
+    "aa/catalog.hash": "1203ee31b29045e5ccad8ce71200e84481ba1073dceda279f654df8e768ae82d",
+    "aa/settings.json": "c051e080662d41c0ac23f6301e12b39c99fd0233e96d145bf605fd23553d93a8",
+    "aa/WebGL/f9cbc2c7c0019420b5c3e688887b4b9d_monoscripts_abe7de61ada3c712c9bb0c661aba25dc.bundle": "83f5c3156ca88b27896e4db6db6980c57aea234d62eb96af243a1d29fe3faca2",
+    "aa/WebGL/f9cbc2c7c0019420b5c3e688887b4b9d_unitybuiltinassets_1736d16c5638f886675e844084c8e9e2.bundle": "924fd66677540bb24e1e9cea17d99b7a1e7325220de9a72dcbc6e57a0aeed067",
+    "books/story-pinocho_assets_all_39c68ea56dc8dc572a54e576a3060987.bundle": "5d430734094e714a2a99efa1846edcc1d29e4bae8ae77a29bca6f2b8a83954ed",
+    "books/story-pinocho-page-1_assets_all_eca11204a57745f002f29a51eb5b6bf1.bundle": "3df4292ee466579f4d818ef174855c6e252dbf8582ecd0890bbe17a4e2f79597",
+    "books/story-pinocho-page-2_assets_all_ac33481338fcd15e758111117bbb3c3e.bundle": "609cde5446f302621dc9a0d887b6e4ba828f5661c9b0a2086af8e0a18810020e",
+    "books/story-pinocho-page-3_assets_all_0705d3abe8030dd858365e7cc1c15598.bundle": "80fc41fbe57f0acae9b04f9afc3294a06fc6e9af051ee8c6811cfa6b49673007",
+    "books/story-pinocho-page-4_assets_all_e5c6f04a4dab4c0f0a4cf96dc0c3793c.bundle": "fb16520a4df5809be07f398eeec3fbcaebe04a785be2e4432b9ab3fa6d78c5ef",
+    "books/story-pinocho-page-5_assets_all_1357deeb1fbdf3a37bb525a9b55eff0b.bundle": "78c410e0140cf39bc699cb08d1948b261066e9086ba643000f2ae1d8176f765c",
+    "books/story-pinocho-page-6_assets_all_6058ef8fb5c5a27bf051d45711c4b1cd.bundle": "7a8e07058c2d3142a3d7b90dc44d2ee7d6305c78692f5b5a900fe1e2b657aa84",
+    "books/story-pinocho-page-7_assets_all_0235367e01aeb0137e61ea840c22b1ca.bundle": "3f5592fa3a1b26df14e321752b8ca2ad936a7230d77e7974c70dcc3673a3f47b",
+    "books/story-pinocho-page-8_assets_all_c6d7a4b2a7808ad96b4c771d03be808f.bundle": "fcd8adabf0354ccdc1979c348d00f627d5c7bbc92e42e69314eb07156bcbb8e0",
+    "books/story-race_assets_all_a3d3729520a8b9cdeb299890a52fec32.bundle": "840e47c0917f43d2b2f306d40cbce28f4d67d36472d0867cd50e5891585ddfc0",
+    "books/story-race-page-1_assets_all_fb4d3ee400bb41c667939b15dc0d636a.bundle": "a97565fd546caf96e04c5e5fd676d448e6cc36e5a444d7a5935bacea87adfdf9",
+    "books/story-race-page-2_assets_all_dea1d33c05f10a4d47e557f4286a71f5.bundle": "32638fe8a0bf7f70caa604d04cd0eaf3a91b43eeb7331d258d723eb035054ab5",
+    "books/story-race-page-3_assets_all_d978e461b3b899889c8af648cf033bc2.bundle": "0ad71ac6630e9b405388e837a1d781d58e0d7b9c664eb19796d9fa9f22ea63dd",
+    "books/story-race-page-4_assets_all_4ee0d3e5228a61286f602db539f8e308.bundle": "c447c91ee184d52b44cf317851966a08048b7fbc138a3824254a26cc8117b13c",
+    "books/story-race-page-5_assets_all_1e1cd1d2499d99d7d0d9e5b34517582e.bundle": "4f7066216dea7c98a69c505ce008ddae03af2d45129c1fd6ec1cef1ec6028548",
+    "books/story-race-page-6_assets_all_ab456cd6ac87f6e1e4040541bb1b9487.bundle": "cfed431e358117972391caa9833852c08e7a729432085c351987cbc5d66c247b",
+    "books/story-race-page-7_assets_all_2b15a51266c29b196943b5cc75f9524b.bundle": "ea89655dbcbdec6bc94bfcb3d7a66d627a608dc46b754e46d61f7da41c7861ae",
+    "books/story-race-page-8_assets_all_f5da540e7c7328812b79bbae192b8be6.bundle": "0373eca8c376577b0a4b00134a488e4326715f201526b779d7fc0f7c1ff4e176"
   }
 }
