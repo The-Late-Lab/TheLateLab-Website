@@ -16,7 +16,7 @@ with archive.open("rb") as source:
         raise ValueError("Arcade Lab release archive hash mismatch")
 
 allowed = re.compile(
-    r"index\.html|Build/[\w.-]+\.(?:js|unityweb)|TemplateData/[\w.-]+\.(?:png|jpg|ico|css|js)"
+    r"index\.html|Build/[\w.-]+\.(?:js|unityweb)|TemplateData/[\w.-]+\.(?:png|jpg|ico|css|js)|TemplateData/recovery-locale\.json"
     r"|StreamingAssets/aa/[\w./() -]+\.(?:json|bin|bundle|hash)"
     r"|phone/(?:index\.html|favicon\.svg|assets/[\w.-]+\.(?:css|js|png|webp|svg|woff2?))"
 )
