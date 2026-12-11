@@ -86,6 +86,13 @@ jobs:
           asset=$(python -c "import json; print(json.load(open('betas/last-reading.release.json'))['asset'])")
           gh release download "$release" --repo "$GITHUB_REPOSITORY" --pattern "$asset" --dir /tmp/last-reading-beta
           python tools/assemble-last-reading.py "/tmp/last-reading-beta/$asset" _site
+      - name: Download and assemble the Arcade Lab NI playtest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          release=$(python -c "import json; print(json.load(open('betas/arcadelab-ni.release.json'))['release'])")
+          gh release download "$release" --repo "$GITHUB_REPOSITORY" --pattern ArcadeLab-NI-WebGL.zip --dir /tmp/arcadelab-ni
+          python tools/assemble-arcadelab-ni.py /tmp/arcadelab-ni/ArcadeLab-NI-WebGL.zip _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
