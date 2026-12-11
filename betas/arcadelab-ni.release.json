@@ -1,4 +1,6 @@
 {
   "sha256": "b349558cc8fb59baab5b19f02ab97bbbe9c2746f8afa15440cbce5b1c9506a54",
-  "release": "arcadelab-ni-webgl-20261211-progressive"
+  "release": "arcadelab-ni-webgl-20261211-progressive",
+  "phone_release": "arcadelab-ni-phone-20261211-atomic",
+  "phone_sha256": "a4cdf724f6a3433d364bd503c0c6c990ea34db22a73dc751c93fa57122a61a64"
 }

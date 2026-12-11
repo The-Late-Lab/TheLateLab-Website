@@ -92,7 +92,13 @@ jobs:
         run: |
           release=$(python -c "import json; print(json.load(open('betas/arcadelab-ni.release.json'))['release'])")
           gh release download "$release" --repo "$GITHUB_REPOSITORY" --pattern ArcadeLab-NI-WebGL.zip --dir /tmp/arcadelab-ni
-          python tools/assemble-arcadelab-ni.py /tmp/arcadelab-ni/ArcadeLab-NI-WebGL.zip _site
+          phone_release=$(python -c "import json; print(json.load(open('betas/arcadelab-ni.release.json')).get('phone_release', ''))")
+          phone=()
+          if [[ -n "$phone_release" ]]; then
+            gh release download "$phone_release" --repo "$GITHUB_REPOSITORY" --pattern ArcadeLab-NI-Phone.html --dir /tmp/arcadelab-ni
+            phone=(/tmp/arcadelab-ni/ArcadeLab-NI-Phone.html)
+          fi
+          python tools/assemble-arcadelab-ni.py /tmp/arcadelab-ni/ArcadeLab-NI-WebGL.zip _site "${phone[@]}"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:

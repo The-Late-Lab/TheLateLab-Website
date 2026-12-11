@@ -9,7 +9,7 @@ import stat
 import sys
 import zipfile
 
-archive, site = map(Path, sys.argv[1:])
+archive, site = map(Path, sys.argv[1:3])
 manifest = json.loads(Path("betas/arcadelab-ni.release.json").read_text(encoding="utf-8"))
 with archive.open("rb") as source:
     if hashlib.file_digest(source, "sha256").hexdigest() != manifest["sha256"]:
@@ -40,6 +40,15 @@ with zipfile.ZipFile(archive) as build:
         target.parent.mkdir(parents=True, exist_ok=True)
         with build.open(entry) as source, target.open("xb") as output:
             shutil.copyfileobj(source, output)
+
+# Keep the existing hashes available to old cached pages during an independent phone update.
+if manifest.get("phone_release"):
+    if len(sys.argv) != 4:
+        raise ValueError("Pinned Arcade Lab phone update is missing")
+    controller = Path(sys.argv[3]).read_bytes()
+    if hashlib.sha256(controller).hexdigest() != manifest["phone_sha256"]:
+        raise ValueError("Arcade Lab phone page hash mismatch")
+    (destination / "phone/index.html").write_bytes(controller)
 
 # A fresh release base keeps the loader, catalog, and scene bundles on the same revision.
 # The controller path is stable so NI can keep using compact QR codes.
