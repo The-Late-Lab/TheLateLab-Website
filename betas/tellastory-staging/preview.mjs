@@ -7,26 +7,40 @@ const payload = new URL(`./payload/${build}/`, import.meta.url);
 const asset = name => new URL(name, payload).href;
 const speechApi = 'https://tellastory-speech-staging.thelatelab.com';
 
-async function openSpeechSession() {
-    const response = await fetch(`${speechApi}/session`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: '{}',
-        credentials: 'omit',
-        redirect: 'error',
-        cache: 'no-store',
-        signal: AbortSignal.timeout(12000),
-    });
-    if (!response.ok) throw new Error('The speech service could not start. Please try again.');
-    const session = await response.json();
-    if (typeof session?.token !== 'string' || !session.token)
-        throw new Error('The speech service could not open a session.');
-    window.tellStoryBeta = {
+function prepareSpeech() {
+    const settings = {
         speechEnabled: true,
-        assessmentPath: `${speechApi}/assess`,
-        speechSession: session.token,
+        assessmentPath: speechApi + '/assess',
+        speechSession: '', pending: null, expires: 0,
+        refreshSession(force = false) {
+            if (settings.pending) return settings.pending;
+            if (!force && settings.speechSession && Date.now() < settings.expires)
+                return Promise.resolve(settings.speechSession);
+            settings.speechSession = '';
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 2400);
+            settings.pending = fetch(speechApi + '/session', {
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
+                body: '{}', credentials: 'omit', redirect: 'error', cache: 'no-store',
+                signal: controller.signal,
+            }).then(r => {
+                if (!r.ok) throw new Error();
+                return r.json();
+            }).then(session => {
+                if (typeof session?.token !== 'string' || !session.token) throw new Error();
+                settings.expires = Date.now() + 3 * 3600000;
+                return settings.speechSession = session.token;
+            }).catch(() => '').finally(() => {
+                clearTimeout(timer);
+                settings.pending = null;
+            });
+            return settings.pending;
+        }
     };
+    window.tellStoryBeta = settings;
+    settings.refreshSession();
 }
+window.addEventListener('online', () => window.tellStoryBeta?.refreshSession?.());
 
 function loadUnityScript() {
     if (typeof window.createUnityInstance === 'function') return Promise.resolve();
@@ -45,15 +59,7 @@ function loadUnityScript() {
 button.addEventListener('click', async () => {
     if (button.disabled) return;
     button.disabled = true;
-    status.textContent = 'Connecting to the speech service…';
-    try {
-        await openSpeechSession();
-    } catch {
-        status.textContent = 'Could not connect to the speech service. Please try again.';
-        button.disabled = false;
-        return;
-    }
-
+    prepareSpeech();
     try {
         status.textContent = 'Downloading the game…';
         await loadUnityScript();
