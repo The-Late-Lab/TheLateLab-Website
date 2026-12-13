@@ -25,7 +25,10 @@
     forwardGameLink();
     window.addEventListener('hashchange', forwardGameLink);
   </script>
+  <link rel="preload" href="/assets/studio/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/studio/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/studio/home.css">
+  <script defer src="/assets/studio/previews.js"></script>
 </head>
 <body id="top">
   <a class="skip" href="#games">Skip to games</a>
@@ -36,7 +39,6 @@
     </a>
     <nav aria-label="Studio">
       <a href="https://thelatelab.itch.io/">itch.io</a>
-      <a href="/stealthmate/">Stealthmate</a>
       <a href="mailto:contact@thelatelab.com">Contact <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
@@ -46,40 +48,66 @@
     <h1>Pick your potion.</h1>
     <ul class="shelf">
       <li class="tarot">
-        <a href="https://thelatelab.itch.io/the-last-reading">
-          <span class="bottle"><img src="/assets/studio/potion_07_pink.png" width="160" height="160" alt=""></span>
-          <span class="formula">Formula 01</span>
+        <a class="game" href="https://thelatelab.itch.io/the-last-reading">
+          <span class="bottle"><img src="/assets/studio/potion_07_pink.png" width="96" height="96" alt=""></span>
           <h2>The Last Reading</h2>
-          <p>Read the cards. Survive another day.</p>
-          <span class="play">Play in browser <span aria-hidden="true">↗</span></span>
         </a>
+        <div class="preview">
+          <img src="/assets/studio/reading.jpg" alt="A fortune teller deals two rows of tarot cards." width="480" height="400">
+          <video preload="none" muted playsinline aria-hidden="true" src="/assets/studio/reading.webm"></video>
+          <button type="button" hidden aria-label="Play The Last Reading preview"></button>
+        </div>
+        <p>Read the cards. Survive another day.</p>
+        <a class="play" href="https://thelatelab.itch.io/the-last-reading" aria-label="Play The Last Reading in browser">Play in browser <span aria-hidden="true">↗</span></a>
       </li>
       <li class="math">
-        <a href="https://thelatelab.itch.io/arithmancer">
-          <span class="bottle"><img src="/assets/studio/potion_04_orange.png" width="160" height="160" alt=""></span>
-          <span class="formula">Formula 02</span>
+        <a class="game" href="https://thelatelab.itch.io/arithmancer">
+          <span class="bottle"><img src="/assets/studio/potion_04_orange.png" width="96" height="96" alt=""></span>
           <h2>Arithmancer</h2>
-          <p>Slide tiles and combine numbers.</p>
-          <span class="play">Play in browser <span aria-hidden="true">↗</span></span>
         </a>
+        <div class="preview">
+          <img src="/assets/studio/arithmancer.jpg" alt="Number tiles slide and combine on the Classic board." width="480" height="400">
+          <video preload="none" muted playsinline aria-hidden="true" src="/assets/studio/arithmancer.webm"></video>
+          <button type="button" hidden aria-label="Play Arithmancer preview"></button>
+        </div>
+        <p>Slide tiles and combine numbers.</p>
+        <a class="play" href="https://thelatelab.itch.io/arithmancer" aria-label="Try the Arithmancer web demo">Try web demo <span aria-hidden="true">↗</span></a>
+        <small>Android coming soon</small>
       </li>
       <li class="logic">
-        <a href="https://thelatelab.itch.io/sumdoku">
-          <span class="bottle"><img src="/assets/studio/potion_08_blue.png" width="160" height="160" alt=""></span>
-          <span class="formula">Formula 03</span>
+        <a class="game" href="https://thelatelab.itch.io/sumdoku">
+          <span class="bottle"><img src="/assets/studio/potion_08_blue.png" width="96" height="96" alt=""></span>
           <h2>Sumdoku</h2>
-          <p>Follow the sums. Find the hidden 3.</p>
-          <span class="play">Play in browser <span aria-hidden="true">↗</span></span>
         </a>
+        <div class="preview">
+          <img src="/assets/studio/sumdoku.jpg" alt="Row and column totals give clues to the hidden 3." width="480" height="400">
+          <video preload="none" muted playsinline aria-hidden="true" src="/assets/studio/sumdoku.webm"></video>
+          <button type="button" hidden aria-label="Play Sumdoku preview"></button>
+        </div>
+        <p>Follow the sums. Find the hidden 3.</p>
+        <a class="play" href="https://thelatelab.itch.io/sumdoku" aria-label="Try the Sumdoku web demo">Try web demo <span aria-hidden="true">↗</span></a>
+        <small>Android coming soon</small>
       </li>
       <li class="chess">
-        <a href="/play/stealthmate/">
-          <span class="bottle"><img src="/assets/studio/potion_09_green.png" width="160" height="160" alt=""></span>
-          <span class="formula">Formula 04</span>
+        <a class="game" href="/play/stealthmate/">
+          <span class="bottle"><img src="/assets/studio/potion_09_green.png" width="96" height="96" alt=""></span>
           <h2>Stealthmate</h2>
-          <p>Move like a knight. Escape unseen.</p>
-          <span class="play">Play in browser <span aria-hidden="true">↗</span></span>
         </a>
+        <div class="preview">
+          <img src="/assets/studio/stealthmate.jpg" alt="A knight jumps past guards toward a glowing exit." width="480" height="400">
+          <video preload="none" muted playsinline aria-hidden="true" src="/assets/studio/stealthmate.webm"></video>
+          <button type="button" hidden aria-label="Play Stealthmate preview"></button>
+        </div>
+        <p>Move like a knight. Escape unseen.</p>
+        <a class="play" href="/play/stealthmate/" aria-label="Try the Stealthmate web demo">Try web demo <span aria-hidden="true">↗</span></a>
+        <a class="steam" href="https://store.steampowered.com/app/5329290/Stealthmate_A_chess_puzzle_Demo/">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+            <circle cx="16.3" cy="8" r="3"/><circle cx="7" cy="16.7" r="2.35"/>
+            <path d="M0 11a12 12 0 1 1 .22 3.3l3.08 1.3a3.85 3.85 0 1 0 7.54 1.1l5.56-4A4.7 4.7 0 1 0 11.6 8l-3.78 5a3.84 3.84 0 0 0-3.09.58z"/>
+          </svg>
+          Play demo on Steam
+        </a>
+        <small>Android coming soon</small>
       </li>
     </ul>
   </main>
@@ -90,9 +118,7 @@
         <span class="award">The Last Reading <b>#10 overall</b></span>
         <span>2026 Unity Game Jam community vote <span aria-hidden="true">↗</span></span>
       </a>
-      <a class="steam" href="https://store.steampowered.com/app/5329290/Stealthmate_A_chess_puzzle_Demo/">
-        Download the Stealthmate demo on Steam <span aria-hidden="true">↗</span>
-      </a>
+      <a href="/stealthmate/">About Stealthmate <span aria-hidden="true">↗</span></a>
     </div>
   </footer>
 </body>

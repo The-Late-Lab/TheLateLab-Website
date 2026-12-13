@@ -89,9 +89,13 @@ The preview's game source and PR description remain in the original
 ## Studio homepage
 
 The four game links live in `index.html`. The page uses `assets/studio/home.css`
-and locally hosted assets. The old homepage fragments for Play, Media and
+and locally hosted assets. Each game has a still and a muted WebM gameplay preview
+in `assets/studio/`. The shelf rotates through visible previews one at a time.
+Choosing a preview switches to manual playback. Reduced motion and data saver
+preferences disable autoplay. Browsers without VP9 support keep the stills.
+The old homepage fragments for Play, Media and
 About forward to the Stealthmate page with the query string intact.
 
 * Potion artwork by 7Soul1, from AntumDeluge’s [CC0 Potion Icons](https://opengameart.org/content/cc0-potion-icons), archive `potion-7soul1_20201212.zip`, folder `32x32`. The violet tint is applied in CSS.
-* Kenney Pixel and Kenney Pixel Square from [Kenney](https://kenney.nl/), Game Assets v41, Fonts/Webfonts.zip. The collection includes a [CC0 dedication](https://creativecommons.org/publicdomain/zero/1.0/).
+* The homepage uses locally hosted Latin variable fonts from Fontsource, Fraunces 5.3.2 for headings and Source Sans 3 5.3.2 for interface text. Keep each SIL Open Font License in assets/studio alongside the corresponding WOFF2 file.
 * `assets/studio/social.png` is a 1200 × 630 preview of the studio shelf.
