@@ -1,11 +1,183 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8">
-<title>Stealthmate | The Late Lab</title>
-<meta name="robots" content="noindex">
-<link rel="canonical" href="https://thelatelab.com/">
-<meta http-equiv="refresh" content="0; url=/">
-<script>location.replace('/');</script>
-</head><body>
-<p><a href="/">Continue to Stealthmate</a></p>
-</body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stealthmate — A Chess Puzzle</title>
+  <meta name="description" content="Stealth puzzles solo or in local co-op, plus real-time chess against bots, locally or online, with different maps and configurable rules.">
+  <meta name="theme-color" content="#0d0906">
+  <link rel="canonical" href="https://thelatelab.com/stealthmate/">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Stealthmate — A Chess Puzzle">
+  <meta property="og:description" content="Stealth puzzles solo or in local co-op, plus real-time chess against bots, locally or online, with different maps and configurable rules.">
+  <meta property="og:url" content="https://thelatelab.com/stealthmate/">
+  <meta property="og:image" content="https://thelatelab.com/assets/social-preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Stealthmate — A Chess Puzzle">
+  <meta name="twitter:description" content="Move by the rules. Escape unseen.">
+  <meta name="twitter:image" content="https://thelatelab.com/assets/social-preview.jpg">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    @media (max-width: 560px) {
+      .site-header { flex-direction: column; padding-block: .5rem; }
+      nav { flex-wrap: wrap; justify-content: center; }
+      nav a { padding-inline: .4rem; }
+      #play, #media, #about { scroll-margin-top: 100px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#media">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Stealthmate home">
+      <img src="/assets/favicon.png" alt="" width="36" height="36">
+      <span>Stealthmate</span>
+    </a>
+    <nav aria-label="Primary navigation">
+      <a href="#play">Play</a>
+      <a href="#about">About</a>
+      <a href="#media">Media</a>
+      <a href="/stealthmate/press/">Press kit</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <img
+        class="hero-logo"
+        src="/assets/stealthmate-logo.png"
+        alt="Stealthmate — A chess puzzle"
+        width="1024"
+        height="512"
+      >
+      <p class="tagline">Move by the rules. Escape unseen.</p>
+      <p class="hero-copy">
+        Solve stealth puzzles using chess movement, evade patrols, and tackle the campaign
+        solo or in local co-op. You can also compete in real-time chess, with different
+        maps and configurable rules, against bots, locally or online.
+      </p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="https://store.steampowered.com/app/5141490/Stealthmate_A_chess_puzzle/">Wishlist on Steam</a>
+        <a class="button button-secondary" href="#play">Play browser demo</a>
+        <a class="button button-secondary" href="#media">Watch trailer</a>
+      </div>
+    </section>
+
+    <section class="demo-section" id="play" aria-labelledby="demo-title">
+      <div class="section-heading">
+        <p class="eyebrow">Play now</p>
+        <h2 id="demo-title">Your next move is a getaway.</h2>
+        <p>Ten tactical heists and Kingfall against the CPU. Play in portrait with mouse, touch, or keyboard.</p>
+      </div>
+      <div id="demo-slot" class="demo-slot">
+        <div class="demo-cover">
+          <img src="/assets/stealthmate-logo.png" alt="Stealthmate" width="1024" height="512" loading="lazy">
+          <p>A small board. A clever escape.</p>
+          <p>Launch the demo below. Sound starts when you interact with the game.</p>
+        </div>
+      </div>
+      <div class="demo-controls">
+        <button class="button button-primary" id="launch-demo" type="button">Launch demo</button>
+        <button class="button button-secondary" id="fullscreen-demo" type="button" hidden>Fullscreen</button>
+        <a class="button button-secondary" href="/play/stealthmate/">Open game page</a>
+        <a class="button button-primary" href="/stealthmate/beta/">Join the Android beta</a>
+      </div>
+      <noscript><p><a href="/play/stealthmate/">Play the demo on its own page.</a></p></noscript>
+      <p class="demo-note">Progress is saved in this browser. The full adventure awaits on Steam.</p>
+    </section>
+
+    <section class="media-section" id="media" aria-labelledby="media-title">
+      <div class="section-heading">
+        <p class="eyebrow">Gameplay</p>
+        <h2 id="media-title">See Stealthmate in action</h2>
+        <p>Plan routes, read threats, and turn familiar chess movement into a stealth toolkit.</p>
+      </div>
+
+      <div class="trailer-card">
+        <iframe
+          class="trailer-video"
+          src="https://www.youtube-nocookie.com/embed/5FUGb1wfIfI?rel=0"
+          title="Stealthmate trailer"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        ></iframe>
+      </div>
+
+      <div class="screenshot-grid" aria-label="Stealthmate gameplay screenshots">
+        <a href="/assets/stealthmate-screenshot-01-main-menu.png" class="screenshot-card">
+          <img src="/assets/stealthmate-screenshot-01-main-menu.png" alt="Stealthmate main menu with Solo Campaign, Versus and Co-op modes" width="1920" height="1080" loading="lazy">
+        </a>
+        <a href="/assets/stealthmate-screenshot-02-campaign-select.png" class="screenshot-card">
+          <img src="/assets/stealthmate-screenshot-02-campaign-select.png" alt="Solo campaign selection showing The Gilded Court, The Nightwatch and The Frozen March" width="1920" height="1080" loading="lazy">
+        </a>
+        <a href="/assets/stealthmate-screenshot-03-knight-escape.png" class="screenshot-card">
+          <img src="/assets/stealthmate-screenshot-03-knight-escape.png" alt="A knight sneaking toward the exit on a small forest board" width="1920" height="1080" loading="lazy">
+        </a>
+        <a href="/assets/stealthmate-screenshot-04-guarded-lever.png" class="screenshot-card">
+          <img src="/assets/stealthmate-screenshot-04-guarded-lever.png" alt="Guarded Lever puzzle with enemy rook and bishop patrolling near two exits" width="1920" height="1080" loading="lazy">
+        </a>
+        <a href="/assets/stealthmate-screenshot-05-timed-pit.png" class="screenshot-card">
+          <img src="/assets/stealthmate-screenshot-05-timed-pit.png" alt="Timed Pit puzzle on an autumn board with locked exits and enemy rooks" width="1920" height="1080" loading="lazy">
+        </a>
+        <a href="/assets/stealthmate-screenshot-06-coop-two-keys.png" class="screenshot-card">
+          <img src="/assets/stealthmate-screenshot-06-coop-two-keys.png" alt="Two Keys, One Patrol co-op puzzle with keys, locked exits and a guard rook" width="1920" height="1080" loading="lazy">
+        </a>
+      </div>
+    </section>
+
+    <section class="content-grid" aria-label="Stealthmate">
+      <article class="about-card" id="about">
+        <p class="eyebrow">Chess movement. Stealth decisions.</p>
+        <h1>Plan the route before the board closes in.</h1>
+        <p>
+          Guide your pieces to green exits while enemy pieces patrol and capture using
+          familiar chess movement. You move one piece, the enemy responds, and every
+          action changes which squares are safe.
+        </p>
+        <p>
+          Chess movement powers both compact infiltration puzzles and real-time Versus.
+          Play the campaign solo or in local co-op, then compete against bots or other
+          players locally or online on different maps with configurable rules.
+        </p>
+
+        <details>
+          <summary>Game overview in other languages</summary>
+          <p lang="fr"><strong>Français</strong> — Résolvez des énigmes d’infiltration avec les déplacements des échecs, évitez les patrouilles et jouez la campagne en solo ou en coopération locale. Affrontez aussi des bots ou d’autres joueurs aux échecs en temps réel, en local ou en ligne, sur différents plateaux aux règles configurables.</p>
+          <p lang="it"><strong>Italiano</strong> — Risolvi enigmi furtivi con i movimenti degli scacchi, evita le pattuglie e affronta la campagna da solo o in cooperativa locale. Sfida anche bot o altri giocatori a scacchi in tempo reale, in locale o online, su diverse mappe con regole configurabili.</p>
+          <p lang="de"><strong>Deutsch</strong> — Löse Schleichrätsel mit Schachzügen, weiche Patrouillen aus und spiele die Kampagne allein oder im lokalen Koop. Spiele außerdem Echtzeit-Schach gegen Bots, lokal oder online, auf verschiedenen Karten mit anpassbaren Regeln.</p>
+          <p lang="es-ES"><strong>Español de España</strong> — Resuelve puzles de sigilo con movimientos de ajedrez, escapa de patrullas y supera la campaña en solitario o en cooperativo local. También puedes competir en ajedrez en tiempo real, con distintos mapas y reglas configurables, contra bots, en local o en línea.</p>
+          <p lang="es-419"><strong>Español de Latinoamérica</strong> — Resuelve puzles de sigilo con movimientos de ajedrez, evade patrullas y supera la campaña en solitario o en cooperativo local. También puedes competir en ajedrez en tiempo real, con distintos mapas y reglas configurables, contra bots, en local o en línea.</p>
+          <p lang="pt-BR"><strong>Português brasileiro</strong> — Resolva quebra-cabeças de furtividade com movimentos de xadrez, evite patrulhas e jogue a campanha sozinho ou em cooperação local. Dispute também xadrez em tempo real contra bots, localmente ou online, em mapas variados com regras configuráveis.</p>
+        </details>
+        <div class="feature-list" aria-label="Game features">
+          <div class="feature">
+            <strong>Perfect information</strong>
+            <span>Read current and projected danger before you commit.</span>
+          </div>
+          <div class="feature">
+            <strong>Short tactical puzzles</strong>
+            <span>Restart quickly, learn the board, and find a cleaner route.</span>
+          </div>
+          <div class="feature">
+            <strong>Campaign + real-time chess</strong>
+            <span>Solo/local co-op puzzles and bot/local/online Versus on different maps.</span>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <a href="/">© The Late Lab</a>
+    <span aria-hidden="true">•</span>
+    <a href="https://store.steampowered.com/app/5141490/Stealthmate_A_chess_puzzle/">Stealthmate on Steam</a>
+    <a href="/stealthmate/policy/">Stealthmate privacy policy</a>
+    <a href="/stealthmate/press/">Press kit</a>
+  </footer>
+  <script src="/demo.js" defer></script>
+</body>
+</html>

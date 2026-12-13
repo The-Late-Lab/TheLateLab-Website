@@ -1,6 +1,6 @@
 # Current Stealthmate demo
 
-The public /play/stealthmate/ route embeds the Unity build currently published on itch.io (upload 20263932). Update the iframe in play/stealthmate/index.html when replacing the itch.io upload. The homepage uses this route. Website deployment copies this wrapper. The private Tiny build below is retained only for the unlisted beta.
+The public /play/stealthmate/ route embeds the Unity build currently published on itch.io (upload 20338157). Update the iframe in play/stealthmate/index.html when replacing the itch.io upload. The studio homepage lives at `/`. The Stealthmate landing page lives at `/stealthmate/`, with the demo section at `/stealthmate/#play`. Website deployment copies this wrapper. The private Tiny build below is retained only for the unlisted beta.
 
 # Website deployment
 
@@ -9,7 +9,7 @@ source remains in the private `The-Late-Lab/Stealthmate-Tiny` repository. Produc
 JavaScript, fonts, sprites and audio are downloadable by players, as required for a
 browser game; authored TypeScript, tests, source maps and Git history are not deployed.
 
-The homepage embeds the demo after the visitor presses **Launch demo**. Its standalone,
+The Stealthmate landing page embeds the demo after the visitor presses **Launch demo**. Its standalone,
 shareable URL is `https://thelatelab.com/play/stealthmate/`. Both use the same browser-local
 progress. Fullscreen has a standalone-page fallback.
 
@@ -57,7 +57,7 @@ node tools/assemble-site.mjs /absolute/path/to/Stealthmate-Tiny/dist _site
 python -m http.server 4160 --directory _site
 ```
 
-Open `http://localhost:4160/` and `/play/stealthmate/`. Use a fresh output directory for each
+Open `http://localhost:4160/`, `/stealthmate/#play` and `/play/stealthmate/`. Use a fresh output directory for each
 assembly. `_site/` and `private-game/` are ignored by Git.
 
 
@@ -85,3 +85,13 @@ Update by publishing a new reviewed archive and changing the manifest; do not
 replace published assets in place. Roll back by restoring the prior manifest.
 The preview's game source and PR description remain in the original
 `sirmatthewvs/Opossum-Project` repository on `codex/opossum-polish`.
+
+## Studio homepage
+
+The four game links live in `index.html`. The page uses `assets/studio/home.css`
+and locally hosted assets. The old homepage fragments for Play, Media and
+About forward to the Stealthmate page with the query string intact.
+
+* Potion artwork by 7Soul1, from AntumDeluge’s [CC0 Potion Icons](https://opengameart.org/content/cc0-potion-icons), archive `potion-7soul1_20201212.zip`, folder `32x32`. The violet tint is applied in CSS.
+* Kenney Pixel and Kenney Pixel Square from [Kenney](https://kenney.nl/), Game Assets v41, Fonts/Webfonts.zip. The collection includes a [CC0 dedication](https://creativecommons.org/publicdomain/zero/1.0/).
+* `assets/studio/social.png` is a 1200 × 630 preview of the studio shelf.
