@@ -1,6 +1,6 @@
 {
-  "sha256": "519b5414272a3950d2794c9933856ecb6cd55d4f5f55a79f67a73c51d1dccef2",
-  "release": "arcadelab-ni-webgl-20261213-havoc-v9",
-  "phone_release": "arcadelab-ni-phone-20261213-havoc",
-  "phone_sha256": "c0626b5a38b95041f1dd2dca25f3fa244b73727a2c2735be35e8ad4e12dadcda"
+  "sha256": "f32366e3dd4066d09ddf92e0104a7048d2aa6d35007a1b35e7cd4181c1a1db5d",
+  "release": "arcadelab-ni-webgl-20261214-clubhouse-v10",
+  "phone_release": "arcadelab-ni-webgl-20261214-clubhouse-v10",
+  "phone_sha256": "391da1b4cb841875d7fec4ec5a5788b8d6903342a7263b2369be00f79781d5f5"
 }
