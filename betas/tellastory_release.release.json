@@ -1,5 +1,5 @@
 {
-  "release": "tellastory-web-staging-20261214-pine-ready",
+  "release": "tellastory-web-release-20261215-rc1",
   "digests": {
     "WebGL.data.unityweb": "8b186b4e3d5ae8f787beaa3a58e77b845636d1b4d5298230897945ce9f06a639",
     "WebGL.framework.js.unityweb": "2ff12ac0b500e8f822ce60a4b0d6ee3d8a9d5fdfa915ff4f07d23f575dcab762",

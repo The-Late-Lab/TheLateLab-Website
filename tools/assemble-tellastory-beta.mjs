@@ -4,7 +4,7 @@ import { basename, dirname, join } from 'node:path';
 
 const files = ['WebGL.loader.js', 'WebGL.framework.js.unityweb', 'WebGL.wasm.unityweb', 'WebGL.data.unityweb'];
 const servicesConfig = 'UnityServicesProjectConfiguration.json';
-const stagingFiles = [...files, servicesConfig];
+const playerFiles = [...files, servicesConfig];
 
 async function downloadVerified(release, name, digest) {
     const repo = 'https://github.com/The-Late-Lab/TheLateLab-Website/releases/download/';
@@ -27,10 +27,10 @@ async function writeVerifiedPayload(payload, manifest, releaseFiles) {
 }
 
 async function writeBookBundles(payload, manifest) {
-    if (!manifest.streamingAssets) return;
+    if (!manifest.streamingAssets) throw new Error('Missing Tell a Story book bundles');
     const assets = Object.entries(manifest.streamingAssets);
     const accepted = /^(?:aa\/(?:catalog(?:-[a-z0-9]+)?\.(?:bin|json|hash)|settings\.json)|(?:books|aa\/WebGL)\/[a-z0-9_-]+\.bundle)$/i;
-    const names = new Set(stagingFiles.map(name => name.toLowerCase()));
+    const names = new Set(playerFiles.map(name => name.toLowerCase()));
     for (const [path, digest] of assets) {
         const name = basename(path).toLowerCase();
         if (!accepted.test(path) || !/^[a-f0-9]{64}$/.test(digest) || names.has(name))
@@ -52,38 +52,36 @@ async function writeBookBundles(payload, manifest) {
     }
 }
 
-export async function assembleTellAStoryStaging(output, manifest) {
-    if (!/^tellastory-web-staging-[0-9a-z-]+$/.test(manifest.release) ||
-        stagingFiles.some(file => !/^[a-f0-9]{64}$/.test(manifest.digests?.[file]))) {
-        throw new Error('Invalid Tell a Story staging release manifest');
+export async function assembleTellAStory(output, manifest) {
+    if (!/^tellastory-web-release-[0-9a-z-]+$/.test(manifest.release) ||
+        playerFiles.some(file => !/^[a-f0-9]{64}$/.test(manifest.digests?.[file]))) {
+        throw new Error('Invalid Tell a Story release manifest');
     }
-    const source = 'betas/tellastory-staging';
+    const source = 'betas/tellastory_release';
     const route = join(output, source);
     const payload = join(route, 'payload', manifest.release);
     const html = readFileSync(join(source, 'index.html'), 'utf8');
     if (!html.includes('<meta name="robots" content="noindex, nofollow, noimageindex, nosnippet">'))
-        throw new Error('Tell a Story staging needs search exclusion');
+        throw new Error('Tell a Story needs search exclusion');
     mkdirSync(payload, { recursive: true });
     for (const name of ['preview.css', 'preview.mjs', 'favicon.png'])
         copyFileSync(join(source, name), join(route, name));
     writeFileSync(join(route, 'index.html'), html.replaceAll('__TELLASTORY_PAYLOAD__', manifest.release));
-    await writeVerifiedPayload(payload, manifest, stagingFiles);
+    await writeVerifiedPayload(payload, manifest, playerFiles);
     await writeBookBundles(payload, manifest);
-}
-export async function assembleTellAStory(output, manifest) {
-    const releaseFiles = Object.hasOwn(manifest.digests ?? {}, servicesConfig) ? [...files, servicesConfig] : files;
-    if (!/^tellastory-web-[0-9a-z-]+$/.test(manifest.release) ||
-        releaseFiles.some(file => !/^[a-f0-9]{64}$/.test(manifest.digests?.[file]))) {
-        throw new Error('Invalid Tell a Story release manifest');
+
+    // Preserve family bookmarks and printed QR codes without hosting obsolete players.
+    const redirect = `<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noimageindex, nosnippet">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="refresh" content="0;url=/${source}/">
+<title>Tell a Story · Lee conmigo</title>
+</head><body><a href="/${source}/">Play Tell a Story · Lee conmigo</a></body></html>`;
+    for (const alias of ['tellastory', 'tellastory-staging']) {
+        const legacy = join(output, 'betas', alias);
+        mkdirSync(legacy, { recursive: true });
+        writeFileSync(join(legacy, 'index.html'), redirect);
     }
-    const route = join(output, 'betas', 'tellastory');
-    const payload = join(route, 'payload', manifest.release);
-    mkdirSync(payload, { recursive: true });
-    const wrapper = 'betas/tellastory';
-    const html = readFileSync(join(wrapper, 'index.html'), 'utf8');
-    if (!html.includes('<meta name="robots" content="noindex, nofollow, noimageindex, nosnippet">'))
-        throw new Error('Tell a Story preview needs search exclusion');
-    for (const name of ['preview.css', 'preview.js', 'favicon.png']) copyFileSync(join(wrapper, name), join(route, name));
-    writeFileSync(join(route, 'index.html'), html.replaceAll('__TELLASTORY_PAYLOAD__', manifest.release));
-    await writeVerifiedPayload(payload, manifest, releaseFiles);
 }

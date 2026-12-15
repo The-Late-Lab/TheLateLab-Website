@@ -3,5 +3,6 @@ Allow: /
 Disallow: /betas/
 Allow: /betas/tellastory
 Disallow: /betas/tellastory/payload/
+Disallow: /betas/tellastory_release/payload/
 
 Sitemap: https://thelatelab.com/sitemap.xml
