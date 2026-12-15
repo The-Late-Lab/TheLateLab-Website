@@ -1,9 +1,0 @@
-{
-  "release": "opossum-web-preview-20261102-r5",
-  "asset": "opossum-atelier-web.zip",
-  "sha256": "40164910c4af55f66a5961f8b2d16cd067561e068907843d4762e61a150c5fa3",
-  "unity": "6000.3.8f1",
-  "sourceRepository": "sirmatthewvs/Opossum-Project",
-  "sourceCommit": "81c1c92e3bb82e8e7b2263e37b3e76705ccce462",
-  "route": "/classes/opossum-atelier/"
-}

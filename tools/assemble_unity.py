@@ -1,21 +1,19 @@
-"""Verify and assemble only the pinned Opossum WebGL player into Pages."""
+"""Verify and assemble a pinned Unity WebGL player at an explicit Pages route."""
 import hashlib
-import json
 from pathlib import Path, PurePosixPath
 import stat
-import sys
 import zipfile
 
 
-def assemble(archive, site, manifest, route="classes/opossum-atelier", require_canvas_markers=True, extra_paths=None):
+def assemble(archive, site, manifest, *, route, require_canvas_markers=True, extra_paths=None):
     archive, site = Path(archive), Path(site)
     if hashlib.sha256(archive.read_bytes()).hexdigest() != manifest['sha256']:
-        raise ValueError('Opossum archive checksum does not match the reviewed release')
+        raise ValueError('Unity archive checksum does not match the reviewed release')
     if not (site / 'index.html').is_file():
         raise ValueError('Assemble the main site first')
     destination = site / route
     if destination.exists():
-        raise ValueError('Opossum destination must be fresh')
+        raise ValueError('Unity destination must be fresh')
     with zipfile.ZipFile(archive) as source:
         files, seen, total = [], set(), 0
         for entry in source.infolist():
@@ -53,8 +51,3 @@ def assemble(archive, site, manifest, route="classes/opossum-atelier", require_c
             output.parent.mkdir(parents=True, exist_ok=True)
             output.write_bytes(source.read(entry))
     return {'route': f'/{route}/', 'files': len(files), 'bytes': total, 'release': manifest['release']}
-
-
-if __name__ == '__main__':
-    config = json.loads(Path('classes/opossum-atelier.release.json').read_text())
-    print(json.dumps(assemble(sys.argv[1], sys.argv[2], config)))

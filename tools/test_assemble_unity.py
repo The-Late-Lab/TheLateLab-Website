@@ -1,16 +1,13 @@
 import hashlib
-import importlib.util
 import tempfile
 import unittest
 import zipfile
 from pathlib import Path
 
-spec = importlib.util.spec_from_file_location('assembler', Path(__file__).with_name('assemble-opossum.py'))
-module = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(module)
+from assemble_unity import assemble
 
 
-class OpossumAssemblyTests(unittest.TestCase):
+class UnityAssemblyTests(unittest.TestCase):
     def attempt(self, extra=None, bad_hash=False, html=None):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
@@ -22,9 +19,9 @@ class OpossumAssemblyTests(unittest.TestCase):
                 z.writestr('Build/game.wasm.unityweb',b'compressed wasm')
                 if extra:z.writestr(extra,'invalid')
             manifest={'sha256':'bad' if bad_hash else hashlib.sha256(archive.read_bytes()).hexdigest(),'release':'test'}
-            result=module.assemble(archive,site,manifest)
+            result=assemble(archive, site, manifest, route='betas/example')
             self.assertEqual((site/'index.html').read_text(),'Production')
-            self.assertTrue((site/'classes/opossum-atelier/index.html').is_file())
+            self.assertTrue((site/'betas/example/index.html').is_file())
             return result
 
     def test_valid_player_preserves_existing_site(self):

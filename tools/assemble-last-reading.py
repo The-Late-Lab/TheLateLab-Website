@@ -1,5 +1,5 @@
 """Verify the pinned WebGL player and add it to the unlisted beta route."""
-from importlib import import_module
+from assemble_unity import assemble
 import json
 from pathlib import Path
 import re
@@ -13,7 +13,7 @@ if __name__ == "__main__":
 
     route = "betas/thelastreading.com"
     site = Path(sys.argv[2])
-    result = import_module("assemble-opossum").assemble(
+    result = assemble(
         sys.argv[1], site, manifest, route=f"{route}/{release}",
         require_canvas_markers=False,
         extra_paths=re.compile(r"TemplateData/[a-zA-Z0-9_.-]+\.(?:css|ico|png|svg)|ThirdPartyNotices\.txt|CHANGELOG\.md|beta\.json"),
