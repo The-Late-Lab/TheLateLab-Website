@@ -4,41 +4,55 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow, noimageindex, nosnippet">
-  <meta name="description" content="The Late Labが開発中のマルチプレイヤーゲーム集『Arcade Lab』のプレイ映像。">
-  <link rel="canonical" href="https://thelatelab.com/arcade-lab/preview/">
-  <title>Arcade Lab | Gameplay Preview</title>
-  <link rel="icon" href="/assets/favicon.png">
+  <meta name="description" content="ひとりでも、大勢でも。スマホをコントローラーにして、ひとつの画面で最大10人まで遊べるゲーム集。">
+  <meta property="og:title" content="Arcade Lab | Gameplay trailers">
+  <meta property="og:image" content="https://thelatelab.com/arcade-lab/sunset-coop.jpg">
+  <meta name="theme-color" content="#8bd2c2">
+  <title>Arcade Lab | The Late Lab</title>
+  <link rel="icon" href="/arcade-lab/shelf/icon.png">
   <link rel="stylesheet" href="/arcade-lab/arcade-lab.css">
   <script src="/arcade-lab/arcade-lab.js" defer></script>
 </head>
-<body>
-  <header class="wrap site-header">
-    <a href="/" class="studio">The Late Lab</a>
-    <nav aria-label="Language / 言語">
-      <a href="./" lang="ja" id="ja-link" aria-current="true">日本語</a>
-      <a href="?lang=en" lang="en" id="en-link">English</a>
-    </nav>
-  </header>
-  <main class="wrap preview-page">
-    <h1>Arcade Lab</h1>
-    <div class="actions"><a class="primary" href="/betas/arcadelab_release/"><span data-ja>ブラウザで遊ぶ</span><span data-en hidden>Play in browser</span></a>
-    <a href="/arcade-lab/#home-run-title" data-video-en="/arcade-lab/?lang=en#home-run-title">Home Run Havoc</a></div>
-    <section class="video" aria-labelledby="video-title">
-      <h2 id="video-title"><span data-ja>プレイ映像</span><span data-en hidden>Gameplay preview</span></h2>
-      <iframe width="1280" height="720" src="https://www.youtube-nocookie.com/embed/__ARCADE_LAB_VIDEO_JA__" data-video-en="https://www.youtube-nocookie.com/embed/__ARCADE_LAB_VIDEO_EN__" title="Arcade Lab gameplay preview" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-      <p><a href="https://www.youtube.com/watch?v=__ARCADE_LAB_VIDEO_JA__" data-video-en="https://www.youtube.com/watch?v=__ARCADE_LAB_VIDEO_EN__"><span data-ja>YouTubeで見る</span><span data-en hidden>Watch on YouTube</span></a></p>
-      <p data-ja>スマホがコントローラーになる、ひとつの画面で遊ぶゲーム集です。QRコードを読み取って参加。Convoy Rushは1〜8人、Sunsetは最大10人に対応しています。</p>
-      <p data-en hidden>A collection of games for one shared screen, with phones as controllers. Scan the QR code to join. Convoy Rush supports 1–8 players; Sunset supports up to 10.</p>
-      <p class="note" data-ja>実際のプレイ風景とゲーム映像を同期して紹介しています。開発初期のプロトタイプで、映像のアートは仮の素材です。</p>
-      <p class="note" data-en hidden>Real players and synchronized gameplay footage. This is an early prototype; the artwork shown is temporary.</p>
-      <p><a href="https://www.youtube.com/watch?v=__ARCADE_LAB_VIDEO_CLEAN__"><span data-ja>説明テキストなしの映像を見る</span><span data-en hidden>Watch without explanatory labels</span></a></p>
-      <p data-ja><a href="/arcade-lab/">プロジェクトの詳細を見る</a></p>
-      <p data-en hidden><a href="/arcade-lab/?lang=en">About Arcade Lab</a></p>
+<body class="media preview">
+<header class="wrap top">
+  <a href="/" class="studio">The Late Lab</a>
+  <nav aria-label="Language / 言語">
+    <a href="?lang=en" lang="en" id="en-link">English</a>
+    <a href="?lang=ja" lang="ja" id="ja-link">日本語</a>
+  </nav>
+</header>
+
+<main class="wrap reels">
+  <div class="mast">
+    <a href="/arcade-lab/" data-en-url="/arcade-lab/?lang=en"><img src="/arcade-lab/shelf/ArcadeLab.png" alt="Arcade Lab" width="560" height="160"></a>
+    <h1 class="sign"><span data-en>Gameplay trailers</span><span data-ja hidden>プレイ映像</span></h1>
+  </div>
+  <div class="pair">
+    <section id="video-title">
+      <h2>Play Together</h2>
+      <video width="1920" height="1080" controls playsinline preload="none" poster="/arcade-lab/trailer-poster.jpg" aria-label="Play Together">
+        <source src="/arcade-lab/play-together-en.mp4" data-ja-url="/arcade-lab/play-together-ja.mp4" type="video/mp4">
+      </video>
+      <p data-en>Join the room, take on outlaws in Sunset and team up in Convoy Rush. The ten-player Sunset scene uses bots.</p>
+      <p data-ja hidden>QRコードで参加して『Sunset』と『Convoy Rush』を協力プレイ。『Sunset』の10人プレイの場面にはボットを使用しています。</p>
+      <a href="/arcade-lab/play-together-en.mp4" data-ja-url="/arcade-lab/play-together-ja.mp4"><span data-en>Open video</span><span data-ja hidden>動画を開く</span> ↗</a>
     </section>
-    <div class="preview-art">
-      <img src="/arcade-lab/key-visual-wide.png" width="1600" height="900" alt="Arcade Lab wide key visual" loading="lazy">
-      <img src="/arcade-lab/key-visual-square.png" width="500" height="500" alt="Arcade Lab square key visual" loading="lazy">
-    </div>
-  </main>
+    <section id="home-run-title">
+      <h2>Home Run Havoc</h2>
+      <video width="1920" height="1080" controls playsinline preload="none" poster="/arcade-lab/swing.jpg" aria-label="Home Run Havoc">
+        <source src="/arcade-lab/home-run-en.mp4" data-ja-url="/arcade-lab/home-run-ja.mp4" type="video/mp4">
+        <track kind="captions" src="/arcade-lab/home-run-ja.vtt" srclang="ja" label="日本語">
+        <track kind="captions" src="/arcade-lab/home-run-en.vtt" srclang="en" label="English">
+      </video>
+      <p data-en>See a real phone swing alongside the game. Time your hit as the ball reaches the ring, then aim for the jackpot.</p>
+      <p data-ja hidden>スマホを振る様子とゲーム画面を並べて紹介。ボールが輪に重なる瞬間にスイングして、ジャックポットを狙おう。</p>
+      <a href="/arcade-lab/home-run-en.mp4" data-ja-url="/arcade-lab/home-run-ja.mp4"><span data-en>Open video</span><span data-ja hidden>動画を開く</span> ↗</a>
+    </section>
+  </div>
+  <div class="actions">
+    <a class="btn play" href="/betas/arcadelab_release/"><span data-en>Play in browser</span><span data-ja hidden>ブラウザで遊ぶ</span></a>
+    <a class="btn" href="/arcade-lab/" data-en-url="/arcade-lab/?lang=en"><span data-en>Explore the games</span><span data-ja hidden>ゲーム紹介</span></a>
+  </div>
+</main>
 </body>
 </html>

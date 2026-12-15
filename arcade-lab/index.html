@@ -3,90 +3,86 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="ひとつの画面を囲んで、手元のスマホで遊ぶローカルマルチプレイヤーゲーム集。スマホを傾けたり、バットのように振ったりして、最大10人で遊べます。">
-  <meta property="og:title" content="Arcade Lab | The Late Lab">
-  <meta property="og:image" content="https://thelatelab.com/arcade-lab/sunset-gameplay.jpg">
   <meta name="robots" content="noindex, nofollow, noimageindex, nosnippet">
+  <meta name="description" content="ひとりでも、大勢でも。スマホをコントローラーにして、ひとつの画面で最大10人まで遊べるゲーム集。">
+  <meta property="og:title" content="Arcade Lab | The Late Lab">
+  <meta property="og:image" content="https://thelatelab.com/arcade-lab/sunset-coop.jpg">
+  <meta name="theme-color" content="#8bd2c2">
   <title>Arcade Lab | The Late Lab</title>
-  <link rel="icon" href="/assets/favicon.png">
-  <link rel="stylesheet" href="arcade-lab.css">
-  <script src="arcade-lab.js" defer></script>
+  <link rel="icon" href="/arcade-lab/shelf/icon.png">
+  <link rel="stylesheet" href="/arcade-lab/arcade-lab.css">
+  <script src="/arcade-lab/arcade-lab.js" defer></script>
 </head>
 <body>
-  <header class="wrap site-header">
-    <a href="/" class="studio">The Late Lab</a>
-    <nav aria-label="Language / 言語">
-      <a href="./" lang="ja" id="ja-link" aria-current="true">日本語</a>
-      <a href="?lang=en" lang="en" id="en-link">English</a>
-    </nav>
-  </header>
-  <main class="wrap">
-    <div class="hero">
-      <div>
-        <h1>Arcade Lab</h1>
-        <p class="tagline" data-ja>画面はひとつ。コントローラーは、手元のスマホ。</p>
-        <p class="tagline" data-en hidden>One screen. Your phone is the controller.</p>
-        <p data-ja>パソコンでゲームを開き、画面のQRコードをスマホで読み取れば準備完了。アプリのインストールは不要です。ゲームを変えても、同じ部屋でそのまま遊べます。</p>
-        <p data-en hidden>Open the game on a computer. Everyone scans the same QR code with their phone. Join in your browser and stay connected when you switch games.</p>
-        <div class="actions">
-          <a class="primary" href="/betas/arcadelab_release/"><span data-ja>ブラウザで遊ぶ</span><span data-en hidden>Play in browser</span></a>
-          <a href="#video-title"><span data-ja>動画を見る</span><span data-en hidden>Watch trailers</span></a>
-        </div>
-        <p class="note" data-ja>1〜10人用（ゲームによって異なります）。インターネット接続が必要です。ひとりならマウスでも試せます。</p>
-        <p class="note" data-en hidden>1–10 players depending on the game. Internet required. Playing solo? You can also try it with a mouse.</p>
-      </div>
-      <figure>
-        <img src="sunset-gameplay.jpg" width="1280" height="720" alt="">
-        <figcaption data-ja>『Sunset』のプレイ画面</figcaption>
-        <figcaption data-en hidden>Sunset gameplay</figcaption>
-      </figure>
+<header class="wrap top">
+  <a href="/" class="studio">The Late Lab</a>
+  <nav aria-label="Language / 言語">
+    <a href="?lang=en" lang="en" id="en-link">English</a>
+    <a href="?lang=ja" lang="ja" id="ja-link">日本語</a>
+  </nav>
+</header>
+<main>
+<section class="shelf wrap">
+  <div class="intro">
+    <h1><img src="shelf/ArcadeLab.png" alt="Arcade Lab" width="560" height="160"></h1>
+    <h2 data-en hidden>One screen. Up to ten players.</h2>
+    <h2 data-ja>ひとつの画面で、最大10人。</h2>
+    <p data-en hidden>Go solo, team up with a friend or get the whole room playing. Each phone becomes a controller. No app to install.</p>
+    <p data-ja>ひとりでも、ふたりでも、みんなでも。手元のスマホがコントローラーに。アプリのインストールは不要です。</p>
+    <div class="actions">
+      <a class="btn play" href="/betas/arcadelab_release/"><span data-en hidden>Play in browser</span><span data-ja>ブラウザで遊ぶ</span></a>
+      <a class="btn" href="media/?lang=ja" data-en-url="media/"><span data-en hidden>Watch trailers</span><span data-ja>動画を見る</span></a>
     </div>
-    <section class="video" aria-labelledby="video-title">
-      <h2 id="video-title"><span data-ja>ゲームプレイトレーラー</span><span data-en hidden>Gameplay trailer</span></h2>
-      <video width="1920" height="1080" controls playsinline preload="none" poster="trailer-poster.jpg" aria-labelledby="video-title">
-        <source src="play-together-ja.mp4" data-video-en="play-together-en.mp4" type="video/mp4">
-      </video>
-      <a href="play-together-ja.mp4" data-video-en="play-together-en.mp4"><span data-ja>動画を直接開く</span><span data-en hidden>Open the video directly</span></a>
-      <p class="note" data-ja>『Sunset』の協力プレイや、QRコードでの参加方法、『Convoy Rush』をスマホで操作する様子を紹介します。映像は開発中のものです。</p>
-      <p class="note" data-en hidden>See Sunset co-op, how to join by QR code, and phone controls in Convoy Rush. Footage is from a development build.</p>
+  </div>
+  <div class="boxes">
+    <a class="box west" href="#sunset"><span class="tag"><span data-en hidden>Co-op &amp; Duel</span><span data-ja>協力・対戦</span></span><img src="shelf/WestBox.png" width="768" height="808" alt="Sunset"><span class="count"><span data-en hidden>1–10 players</span><span data-ja>1〜10人</span></span></a>
+    <a class="box rush" href="#convoy"><span class="tag"><span data-en hidden>Co-op</span><span data-ja>協力</span></span><img src="shelf/RushBox.png" width="768" height="808" alt="Convoy Rush"><span class="count"><span data-en hidden>1–8 players</span><span data-ja>1〜8人</span></span></a>
+    <a class="box havoc" href="#havoc"><span class="tag"><span data-en hidden>Take turns</span><span data-ja>交代プレイ</span></span><img src="shelf/HavocBox.png" width="576" height="606" alt="Home Run Havoc"><span class="count"><span data-en hidden>1–10 players</span><span data-ja>1〜10人</span></span></a>
+  </div>
+</section>
+<div class="paper">
+  <div class="wrap">
+    <section class="steps">
+      <h2><span data-ja>遊び方</span><span data-en hidden>How to play</span></h2>
+      <ol>
+        <li><span data-ja>パソコンのブラウザでゲームを開きます。</span><span data-en hidden>Open the game on a computer.</span></li>
+        <li><span data-ja>全員がスマホで同じQRコードを読み取ります。</span><span data-en hidden>Everyone scans the same QR code.</span></li>
+        <li><span data-ja>スマホで操作。ゲームを変えても接続はそのまま。</span><span data-en hidden>Play with your phone. Switch games without scanning again.</span></li>
+      </ol>
     </section>
-    <section class="video" aria-labelledby="home-run-title">
-      <h2 id="home-run-title">Home Run Havoc</h2>
-      <video width="1920" height="1080" controls playsinline preload="none" poster="swing.jpg" aria-labelledby="home-run-title">
-        <source src="home-run-ja.mp4" data-video-en="home-run-en.mp4" type="video/mp4">
-        <track kind="captions" src="home-run-ja.vtt" srclang="ja" label="日本語">
-        <track kind="captions" src="home-run-en.vtt" srclang="en" label="English">
-      </video>
-      <a href="home-run-ja.mp4" data-video-en="home-run-en.mp4"><span data-ja>動画を直接開く</span><span data-en hidden>Open the video directly</span></a>
-      <p class="note" data-ja>スマホをバットに見立てて、ボールが輪に重なる瞬間にスイング。アヒルを狙って得点を競います。</p>
-      <p class="note" data-en hidden>See how a swing of the phone sends the ball into the duck targets. Watch the ring to time your hit.</p>
-    </section>
+    <p class="note"><span data-en hidden>Internet required. Playing solo? You can also use a mouse.</span><span data-ja>インターネット接続が必要です。ひとりならマウスでも遊べます。</span></p>
+    <h2 class="sign"><span data-en hidden>Pick a game</span><span data-ja>ゲームを選ぼう</span></h2>
     <section class="games" aria-label="Games / ゲーム">
-      <article>
-        <h2>Sunset</h2>
+      <article id="sunset">
         <img src="sunset-coop.jpg" width="1280" height="720" alt="" loading="lazy">
+        <h3><img alt="" src="shelf/WestMove.png">Sunset</h3>
         <p data-ja>飛び出す絵本のような西部劇。1〜10人で無法者に立ち向かい、スマホを下に向けて身を隠しながらリロード。2人で早撃ち対決もできます。</p>
-        <p data-en hidden>Take on outlaws in a cardboard Western with 1–10 players. Point down to duck and reload. For a showdown between two friends, choose Duel.</p>
+        <p data-en hidden>Take on outlaws in a cardboard Western with up to ten players at once. Point down to duck and reload. For a two-player showdown, choose Duel.</p>
       </article>
-      <article>
-        <h2>Convoy Rush</h2>
-        <img src="convoy-gameplay.jpg" width="1280" height="720" alt="" loading="lazy">
+      <article id="convoy">
+        <img src="shelf/city.jpg" width="1042" height="586" alt="" loading="lazy">
+        <h3><img alt="" src="shelf/RushMove.png">Convoy Rush</h3>
         <p data-ja>1〜8人でコミックのコマを駆け抜けるカーチェイス。街と農村を舞台に、狙う場所を分担して、危なくなったら声をかけ合いましょう。</p>
-        <p data-en hidden>Race through City and Farmland with 1–8 players. Split targets with your crew and call out incoming shots so everyone can take cover.</p>
+        <p data-en hidden>Race through City and Farmland with up to eight players. Split targets with your crew and call out incoming shots so everyone can take cover.</p>
       </article>
-      <article>
-        <h2>Home Run Havoc</h2>
+      <article id="havoc">
         <img src="home-run.jpg" width="1280" height="720" alt="" loading="lazy">
-        <p data-ja>1〜10人で交代しながらハイスコアに挑戦。周りに十分なスペースを確保し、スマホをしっかり握って小さく振りましょう。タップ操作にも切り替えられます。</p>
-        <p data-en hidden>Take turns chasing the high score with 1–10 players. Leave room, hold your phone securely and use a short swing. Slide to unlock tap controls if you prefer.</p>
+        <h3><img alt="" src="shelf/HavocMove.png">Home Run Havoc</h3>
+        <p data-ja>1〜10人で交代しながらハイスコアに挑戦。スマホをしっかり握り、ボールが輪に重なる瞬間に小さく振りましょう。タップでも遊べます。</p>
+        <p data-en hidden>Chase your best score or take turns with up to ten players. Hold your phone securely and swing as the ball reaches the ring. You can also unlock tap controls.</p>
       </article>
     </section>
-    <section class="status">
-      <h2><span data-ja>これからの開発</span><span data-en hidden>What’s next</span></h2>
-      <p data-ja>6人で試遊したとき、自分の照準がどれか分かりにくいという声がありました。そこで照準を大きくし、色だけでなく形でも見分けられるようにしました。今後は10人でのテストを重ね、『Sunset』のキャンペーンを完成させて、Steamでの発売を目指します。</p>
-      <p data-en hidden>When six of us played together, we kept losing track of our sights. We made them bigger and gave everyone a distinct shape as well as a colour. Next we want to test with ten people in one room and finish the Sunset campaign for Steam.</p>
-      <div class="actions"><a class="primary" href="/betas/arcadelab_release/"><span data-ja>遊んでみる</span><span data-en hidden>Play the demo</span></a></div>
+    <div class="watch"><a class="btn" id="video-title" href="media/?lang=ja" data-en-url="media/"><span data-en hidden>Watch both trailers</span><span data-ja>動画を2本見る</span></a></div>
+    <section class="next">
+      <div>
+        <h2><span data-ja>これからの開発</span><span data-en hidden>Room for more</span></h2>
+        <p data-ja>6人で試遊したとき、自分の照準を見失いがちでした。そこで照準を大きくし、色だけでなく形でも見分けられるようにしました。次は10人でのテストと『Sunset』のキャンペーン制作を進め、Steamでの発売を目指します。</p>
+        <p data-en hidden>When six of us played, we kept losing track of our sights. We made them bigger and gave each one a distinct shape and colour. Next we want to test with ten people in one room and finish the Sunset campaign for Steam.</p>
+      </div>
+      <a class="btn play" href="/betas/arcadelab_release/"><span data-en hidden>Play the demo</span><span data-ja>遊んでみる</span></a>
     </section>
-  </main>
+  </div>
+</div>
+</main>
 </body>
 </html>

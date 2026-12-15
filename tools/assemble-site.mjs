@@ -55,20 +55,14 @@ for (const file of ['arcade-lab.css', 'arcade-lab.js', 'key-visual-wide.png', 'k
 for (const file of ['sunset-gameplay.jpg', 'sunset-coop.jpg', 'convoy-gameplay.jpg', 'trailer-poster.jpg', 'play-together-en.mp4', 'play-together-ja.mp4', 'home-run.jpg', 'swing.jpg', 'home-run-ja.mp4', 'home-run-en.mp4', 'home-run-ja.vtt', 'home-run-en.vtt']) {
   fs.copyFileSync(path.join('arcade-lab', file), path.join(arcadeLabPage, file));
 }
-// Preserve the original prototype reels on the reviewer permalink.
-const { youtubeVideoIds } = JSON.parse(fs.readFileSync('arcade-lab/video.json', 'utf8'));
-for (const language of ['ja', 'en', 'clean']) {
-  if (typeof youtubeVideoIds?.[language] !== 'string' || !/^[A-Za-z0-9_-]{11}$/.test(youtubeVideoIds[language])) throw Error('Invalid Arcade Lab YouTube video ID: ' + language);
-}
-for (const page of ['index.html', 'preview/index.html']) {
+fs.cpSync('arcade-lab/shelf', path.join(arcadeLabPage, 'shelf'), { recursive: true });
+for (const page of ['index.html', 'preview/index.html', 'media/index.html', 'review/index.html']) {
+  fs.mkdirSync(path.dirname(path.join(arcadeLabPage, page)), { recursive: true });
   const template = fs.readFileSync(path.join('arcade-lab', page), 'utf8');
   if (!template.includes('<meta name="robots" content="noindex, nofollow, noimageindex, nosnippet">')) throw Error('Missing Arcade Lab search exclusion: ' + page);
-  const html = template.replaceAll('__ARCADE_LAB_VIDEO_JA__', youtubeVideoIds.ja)
-    .replaceAll('__ARCADE_LAB_VIDEO_EN__', youtubeVideoIds.en)
-    .replaceAll('__ARCADE_LAB_VIDEO_CLEAN__', youtubeVideoIds.clean);
-  if (html.includes('__ARCADE_LAB_VIDEO_')) throw Error('Unresolved Arcade Lab video placeholder');
-  fs.writeFileSync(path.join(arcadeLabPage, page), html);
+  fs.writeFileSync(path.join(arcadeLabPage, page), template);
 }
+fs.copyFileSync('arcade-lab/review/downloads.js', path.join(arcadeLabPage, 'review/downloads.js'));
 fs.mkdirSync(path.join(output, 'stealthmate'), { recursive: true });
 fs.copyFileSync('stealthmate/index.html', path.join(output, 'stealthmate/index.html'));
 fs.mkdirSync(path.join(output, 'stealthmate/beta'), { recursive: true });
