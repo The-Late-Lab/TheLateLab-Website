@@ -39,6 +39,34 @@ if (fs.existsSync(tellAStoryManifest)) {
   if (/\/betas\/tellastory/i.test(fs.readFileSync('sitemap.xml', 'utf8'))) throw Error('Private preview in sitemap');
   await assembleTellAStory(output, JSON.parse(fs.readFileSync(tellAStoryManifest, 'utf8')));
 }
+// Keep both Fellowship links stable and unlisted, independently of the Unity release.
+for (const publicFile of ['index.html', 'sitemap.xml']) {
+  if (/\btell-a-story(?:[\/?#"'<>]|$)/i.test(fs.readFileSync(publicFile, 'utf8'))) {
+    throw Error('Unlisted Tell a Story link in ' + publicFile);
+  }
+}
+const storyFiles = [
+  'index.html', 'media/index.html', 'story.css', 'story.js', 'art/icon.png',
+  'type/literata.woff2', 'type/literata-OFL.txt', 'type/source-sans-3.woff2', 'type/source-sans-3-OFL.txt',
+  'media/film/landscape-rc1.mp4', 'media/film/portrait-rc1.mp4',
+  ...['hare', 'leaves', 'open-book', 'paper', 'pinocchio', 'race', 'sprig', 'tortoise'].map(name => 'art/' + name + '.webp'),
+  ...['ahead', 'drawing', 'finish', 'glow', 'paint', 'quiet', 'steps', 'workshop'].map(name => 'media/stills/' + name + '.webp'),
+];
+// Publish only the approved narrated lines and the individual words used by the samples.
+for (const [key, count] of Object.entries({ 'pine-en': 9, 'pine-es': 8, 'race-en': 4, 'race-es': 4 })) {
+  storyFiles.push('sounds/' + key + '.wav');
+  for (let i = 0; i < count; i++) storyFiles.push('sounds/' + key + '-' + i + '.wav');
+}
+for (const file of storyFiles) {
+  const source = path.join('tell-a-story', file);
+  const target = path.join(output, source);
+  if (!fs.lstatSync(source).isFile()) throw Error('Invalid Tell a Story asset: ' + source);
+  if (file.endsWith('.html') && !fs.readFileSync(source, 'utf8').includes('<meta name="robots" content="noindex, nofollow, noimageindex, nosnippet">')) {
+    throw Error('Missing Tell a Story search exclusion: ' + source);
+  }
+  fs.mkdirSync(path.dirname(target), { recursive: true });
+  fs.copyFileSync(source, target);
+}
 const arcadeLabPage = path.join(output, 'arcade-lab');
 fs.mkdirSync(path.join(arcadeLabPage, 'preview'), { recursive: true });
 // Keep the early TIGS preview unlisted until the team explicitly launches it.

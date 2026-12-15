@@ -4,5 +4,10 @@ Disallow: /betas/
 Allow: /betas/tellastory
 Disallow: /betas/tellastory/payload/
 Disallow: /betas/tellastory_release/payload/
+# The two HTML pages stay crawlable so search engines see their noindex tags.
+Disallow: /tell-a-story/art/
+Disallow: /tell-a-story/media/film/
+Disallow: /tell-a-story/media/stills/
+Disallow: /tell-a-story/sounds/
 
 Sitemap: https://thelatelab.com/sitemap.xml
