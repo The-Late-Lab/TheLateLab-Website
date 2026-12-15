@@ -26,7 +26,7 @@ form.addEventListener("submit", async event => {
     form.hidden = true;
     files.hidden = false;
     statusLine.textContent = text("Choose your device.", "端末を選んでください。");
-    files.querySelector("button").focus();
+    files.querySelector("a").focus();
   } catch (e) {
     statusLine.textContent = e.name === "OperationError" ? text("Check the code and try again.", "コードをもう一度確認してください。") :
       text("Downloads unavailable. Try the browser demo.", "ダウンロードできません。ブラウザ版をお試しください。");
@@ -35,14 +35,13 @@ form.addEventListener("submit", async event => {
 for (const button of files.querySelectorAll("button")) {
   button.addEventListener("click", async () => {
     const id = button.dataset.file;
-    const win = id === "windows";
     for (const b of files.querySelectorAll("button")) b.disabled = true;
     statusLine.textContent = text("Preparing your download… Keep this tab open.", "ダウンロードを準備しています。このページを閉じないでください。");
     try {
       const data = await decrypt(id, key);
       const a = document.createElement("a");
-      a.download = win ? "Arcade-Lab-Windows.zip" : "Arcade-Lab-Android.apk";
-      a.href = URL.createObjectURL(new Blob([data],{type:win ? "application/zip" : "application/vnd.android.package-archive"}));
+      a.download = "Arcade-Lab-Android.apk";
+      a.href = URL.createObjectURL(new Blob([data],{type:"application/vnd.android.package-archive"}));
       a.textContent = text("Save ", "保存 ") + a.download;
       statusLine.replaceChildren(a);
       a.click();

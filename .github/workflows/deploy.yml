@@ -103,14 +103,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release download arcadelab-review-20261215-shelf --repo "$GITHUB_REPOSITORY" --pattern '*.bin' --dir /tmp/review
+          gh release download arcadelab-review-20261215-shelf --repo "$GITHUB_REPOSITORY" --pattern 'check.bin' --pattern 'android.bin' --dir /tmp/review
           cd /tmp/review
           sha256sum --check <<'EOF'
           9769323411705f17519f2b3685c78c322d22fac1f90b46c1f579e4adc9acf1a1  check.bin
-          92cefbf449017a3270a0a639808a0ed5436ce0652b97560c762d3f083b1f7105  windows.bin
           bc9f63b459f92a1cec4db93f671b24c5ddc92dda0e304b2ea75ca32b01435498  android.bin
           EOF
-          cp check.bin windows.bin android.bin "$GITHUB_WORKSPACE/_site/arcade-lab/review/"
+          cp check.bin android.bin "$GITHUB_WORKSPACE/_site/arcade-lab/review/"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
