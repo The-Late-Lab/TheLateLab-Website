@@ -5,7 +5,7 @@ if (english) {
   for (const element of document.querySelectorAll("[data-video-en]")) {
     element.setAttribute(element.tagName === "A" ? "href" : "src", element.dataset.videoEn);
   }
-  document.querySelector("video")?.load();
+  for (const video of document.querySelectorAll("video")) video.load();
 }
 
 for (const section of document.querySelectorAll("[data-ja], [data-en]")) {

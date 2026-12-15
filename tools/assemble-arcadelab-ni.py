@@ -25,7 +25,7 @@ release = manifest.get("release", "")
 if not re.fullmatch(r"arcadelab-ni-webgl-[a-z0-9-]+", release):
     raise ValueError("Unexpected Arcade Lab release name")
 destination = site / "betas/arcadelab-ni"
-player = destination / "releases" / release
+player = site / "betas/arcadelab_release"
 with zipfile.ZipFile(archive) as build:
     files = build.infolist()
     names = {entry.filename for entry in files}
@@ -51,15 +51,31 @@ if manifest.get("phone_release"):
         raise ValueError("Arcade Lab phone page hash mismatch")
     (destination / "phone/index.html").write_bytes(controller)
 
-# A fresh release base keeps the loader, catalog, and scene bundles on the same revision.
+# Keep a single playable route, with the tested controller at its existing QR address.
 # The controller path is stable so NI can keep using compact QR codes.
-player_url = f"/betas/arcadelab-ni/releases/{release}/"
+player_url = "/betas/arcadelab_release/"
 launcher_name = "arcadelab-launch" if os.name == "nt" else "ArcadeLab"
 for launcher in (destination / "index.html", site / "betas" / launcher_name / "index.html"):
+    launcher.parent.mkdir(parents=True, exist_ok=True)
     launcher.write_text(f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta http-equiv="refresh" content="0;url={player_url}">
-<title>Arcade Lab Playtest</title></head>
+<title>Arcade Lab</title></head>
 <body><a href="{player_url}">Open Arcade Lab</a></body></html>
+""", encoding="utf-8")
+
+# Old phone bookmarks may include a room in their query or fragment.
+legacy_directory = site / "betas/arcadelab"
+legacy_directory.mkdir(parents=True, exist_ok=True)
+for entry in ("index.html", "wand.html"):
+    (legacy_directory / entry).write_text("""<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<title>Arcade Lab</title></head>
+<body><a href="/betas/arcadelab_release/">Open Arcade Lab</a>
+<script>
+const path = location.search || location.hash ? "/betas/arcadelab-ni/phone/" : "/betas/arcadelab_release/";
+location.replace(path + location.search + location.hash);
+</script></body></html>
 """, encoding="utf-8")

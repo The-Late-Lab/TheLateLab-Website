@@ -52,7 +52,7 @@ fs.mkdirSync(path.join(arcadeLabPage, 'preview'), { recursive: true });
 if (/arcade-lab/i.test(fs.readFileSync('sitemap.xml', 'utf8'))) throw Error('Unlisted Arcade Lab pages must stay out of the sitemap');
 if (/\b(?:href|src)\s*=\s*["'][^"']*\/arcade-lab(?:[/?#"'])/i.test(fs.readFileSync('index.html', 'utf8'))) throw Error('Unlisted Arcade Lab pages must stay off the public homepage');
 for (const file of ['arcade-lab.css', 'arcade-lab.js', 'key-visual-wide.png', 'key-visual-square.png']) fs.copyFileSync(path.join('arcade-lab', file), path.join(arcadeLabPage, file));
-for (const file of ['sunset-gameplay.jpg', 'sunset-coop.jpg', 'convoy-gameplay.jpg', 'trailer-poster.jpg', 'play-together-en.mp4', 'play-together-ja.mp4']) {
+for (const file of ['sunset-gameplay.jpg', 'sunset-coop.jpg', 'convoy-gameplay.jpg', 'trailer-poster.jpg', 'play-together-en.mp4', 'play-together-ja.mp4', 'home-run.jpg', 'swing.jpg', 'home-run-ja.mp4', 'home-run-en.mp4', 'home-run-ja.vtt', 'home-run-en.vtt']) {
   fs.copyFileSync(path.join('arcade-lab', file), path.join(arcadeLabPage, file));
 }
 // Preserve the original prototype reels on the reviewer permalink.
@@ -89,29 +89,6 @@ for (const page of ['policy', 'account-deletion']) {
 }
 fs.mkdirSync(path.join(output, 'play/stealthmate'), { recursive: true });
 fs.copyFileSync('play/stealthmate/index.html', path.join(output, 'play/stealthmate/index.html'));
-const arcade = path.join('betas', 'arcadelab');
-if (fs.existsSync(path.join(arcade, 'index.html'))) {
-  function auditArcade(directory, prefix = '') {
-    const arcadeAllowed = /^(index\.html|wand\.html|favicon\.svg|assets\/[\w-]+\.(js|css))$/;
-    for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
-      const relative = prefix + entry.name;
-      if (entry.isSymbolicLink()) throw Error('Symlink rejected: ' + relative);
-      if (entry.isDirectory()) auditArcade(path.join(directory, entry.name), relative + '/');
-      else if (!entry.isFile() || !arcadeAllowed.test(relative)) throw Error('Unexpected phone build file: ' + relative);
-    }
-  }
-  auditArcade(arcade);
-  const destination = path.join(output, 'betas', 'arcadelab');
-  fs.cpSync(arcade, destination, { recursive: true });
-  const entry = path.join(destination, 'index.html');
-  const html = fs.readFileSync(entry, 'utf8');
-  if (!html.includes('noindex')) fs.writeFileSync(entry, html.replace('<head>', '<head>\n<meta name="robots" content="noindex, nofollow">'));
-}
-// GitHub Pages is case-sensitive: this TV launch route is separate from /betas/arcadelab (phone).
-const arcadeLaunch=path.join(output,'betas',process.platform==='win32'?'arcadelab-launch':'ArcadeLab');
-// Windows previews use a distinct source name; Linux Pages publishes the requested case-sensitive path.
-fs.mkdirSync(arcadeLaunch,{recursive:true});
-for(const file of ['index.html','launch.css','launch.mjs'])fs.copyFileSync(path.join('betas','arcadelab-launch',file),path.join(arcadeLaunch,file));
 // Publish only reviewed press files, not working notes or the older draft ZIP.
 fs.mkdirSync(path.join(output, 'stealthmate/press'), { recursive: true });
 for (const file of ['index.html', 'press.css', 'next-fest-2026-en.png', 'stealthmate-press-kit.zip']) fs.copyFileSync(path.join('stealthmate/press', file), path.join(output, 'stealthmate/press', file));

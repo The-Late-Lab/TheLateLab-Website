@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="ひとつの画面を囲んで、手元のスマホで遊ぶローカルマルチプレイヤーゲーム集。西部劇シューティング『Sunset』とカーチェイス『Convoy Rush』を開発中。">
+  <meta name="description" content="ひとつの画面を囲んで、手元のスマホで遊ぶローカルマルチプレイヤーゲーム集。スマホを傾けたり、バットのように振ったりして、最大10人で遊べます。">
   <meta property="og:title" content="Arcade Lab | The Late Lab">
   <meta property="og:image" content="https://thelatelab.com/arcade-lab/sunset-gameplay.jpg">
   <meta name="robots" content="noindex, nofollow, noimageindex, nosnippet">
@@ -26,10 +26,14 @@
         <h1>Arcade Lab</h1>
         <p class="tagline" data-ja>画面はひとつ。コントローラーは、手元のスマホ。</p>
         <p class="tagline" data-en hidden>One screen. Your phone is the controller.</p>
-        <p data-ja>『Arcade Lab』は、ひとつの画面を囲んで遊ぶアーケードゲーム集。画面のQRコードをスマホで読み取れば参加できます。スマホを傾けて狙いを定め、タップで撃ち、下に向けて身を隠しましょう。</p>
-        <p data-en hidden>Arcade Lab brings arcade games to one shared screen. Scan the on-screen QR code to join with your phone. Tilt your phone to aim, tap to fire, and lower it to take cover.</p>
-        <p data-ja>ひとりでも、みんなでも。『Sunset』は最大10人、『Convoy Rush』は1〜8人で遊べます。</p>
-        <p data-en hidden>Play solo or bring friends. Sunset supports up to 10 players, and Convoy Rush supports 1–8.</p>
+        <p data-ja>パソコンでゲームを開き、画面のQRコードをスマホで読み取れば準備完了。アプリのインストールは不要です。ゲームを変えても、同じ部屋でそのまま遊べます。</p>
+        <p data-en hidden>Open the game on a computer. Everyone scans the same QR code with their phone. Join in your browser and stay connected when you switch games.</p>
+        <div class="actions">
+          <a class="primary" href="/betas/arcadelab_release/"><span data-ja>ブラウザで遊ぶ</span><span data-en hidden>Play in browser</span></a>
+          <a href="#video-title"><span data-ja>動画を見る</span><span data-en hidden>Watch trailers</span></a>
+        </div>
+        <p class="note" data-ja>1〜10人用（ゲームによって異なります）。インターネット接続が必要です。ひとりならマウスでも試せます。</p>
+        <p class="note" data-en hidden>1–10 players depending on the game. Internet required. Playing solo? You can also try it with a mouse.</p>
       </div>
       <figure>
         <img src="sunset-gameplay.jpg" width="1280" height="720" alt="">
@@ -46,24 +50,42 @@
       <p class="note" data-ja>『Sunset』の協力プレイや、QRコードでの参加方法、『Convoy Rush』をスマホで操作する様子を紹介します。映像は開発中のものです。</p>
       <p class="note" data-en hidden>See Sunset co-op, how to join by QR code, and phone controls in Convoy Rush. Footage is from a development build.</p>
     </section>
+    <section class="video" aria-labelledby="home-run-title">
+      <h2 id="home-run-title">Home Run Havoc</h2>
+      <video width="1920" height="1080" controls playsinline preload="none" poster="swing.jpg" aria-labelledby="home-run-title">
+        <source src="home-run-ja.mp4" data-video-en="home-run-en.mp4" type="video/mp4">
+        <track kind="captions" src="home-run-ja.vtt" srclang="ja" label="日本語">
+        <track kind="captions" src="home-run-en.vtt" srclang="en" label="English">
+      </video>
+      <a href="home-run-ja.mp4" data-video-en="home-run-en.mp4"><span data-ja>動画を直接開く</span><span data-en hidden>Open the video directly</span></a>
+      <p class="note" data-ja>スマホをバットに見立てて、ボールが輪に重なる瞬間にスイング。アヒルを狙って得点を競います。</p>
+      <p class="note" data-en hidden>See how a swing of the phone sends the ball into the duck targets. Watch the ring to time your hit.</p>
+    </section>
     <section class="games" aria-label="Games / ゲーム">
-      <article>
-        <h2>Convoy Rush</h2>
-        <img src="convoy-gameplay.jpg" width="1280" height="720" alt="" loading="lazy">
-        <p data-ja>コミックのコマを駆け抜けるカーチェイス。仲間と攻撃を分担して敵の砲台を狙い、砲弾が飛んできたら声をかけ合って身を隠しましょう。</p>
-        <p data-en hidden>A car chase framed like a comic book. Split targets with your crew, take out enemy weapons, and call out incoming shells so everyone can duck and reload.</p>
-      </article>
       <article>
         <h2>Sunset</h2>
         <img src="sunset-coop.jpg" width="1280" height="720" alt="" loading="lazy">
-        <p data-ja>飛び出す絵本のように舞台が開く、西部劇風シューティング。仲間と無法者に立ち向かい、爆弾は落ちる前に撃ち落としましょう。</p>
-        <p data-en hidden>A Western arcade shooter on an unfolding cardboard stage. Fight outlaws with friends and shoot bombs out of the air before they land.</p>
+        <p data-ja>飛び出す絵本のような西部劇。1〜10人で無法者に立ち向かい、スマホを下に向けて身を隠しながらリロード。2人で早撃ち対決もできます。</p>
+        <p data-en hidden>Take on outlaws in a cardboard Western with 1–10 players. Point down to duck and reload. For a showdown between two friends, choose Duel.</p>
+      </article>
+      <article>
+        <h2>Convoy Rush</h2>
+        <img src="convoy-gameplay.jpg" width="1280" height="720" alt="" loading="lazy">
+        <p data-ja>1〜8人でコミックのコマを駆け抜けるカーチェイス。街と農村を舞台に、狙う場所を分担して、危なくなったら声をかけ合いましょう。</p>
+        <p data-en hidden>Race through City and Farmland with 1–8 players. Split targets with your crew and call out incoming shots so everyone can take cover.</p>
+      </article>
+      <article>
+        <h2>Home Run Havoc</h2>
+        <img src="home-run.jpg" width="1280" height="720" alt="" loading="lazy">
+        <p data-ja>1〜10人で交代しながらハイスコアに挑戦。周りに十分なスペースを確保し、スマホをしっかり握って小さく振りましょう。タップ操作にも切り替えられます。</p>
+        <p data-en hidden>Take turns chasing the high score with 1–10 players. Leave room, hold your phone securely and use a short swing. Slide to unlock tap controls if you prefer.</p>
       </article>
     </section>
     <section class="status">
-      <h2><span data-ja>開発状況</span><span data-en hidden>Development status</span></h2>
-      <p data-ja>社内で実際に6人で遊んで動作を確認し、好評だったため、本制作に進むことにしました。最初のプレイ可能なバージョンは2027年2月下旬が目標です。TIGSでは「Convoy Rush」または「Sunset」のどちらか1作品を試遊展示する予定です。</p>
-      <p data-en hidden>Six people played together in an internal test. The setup worked, and the feedback was positive, so we’re moving into production. We’re aiming for a first playable version in late February 2027. We plan to bring either Convoy Rush or Sunset to TIGS.</p>
+      <h2><span data-ja>これからの開発</span><span data-en hidden>What’s next</span></h2>
+      <p data-ja>6人で試遊したとき、自分の照準がどれか分かりにくいという声がありました。そこで照準を大きくし、色だけでなく形でも見分けられるようにしました。今後は10人でのテストを重ね、『Sunset』のキャンペーンを完成させて、Steamでの発売を目指します。</p>
+      <p data-en hidden>When six of us played together, we kept losing track of our sights. We made them bigger and gave everyone a distinct shape as well as a colour. Next we want to test with ten people in one room and finish the Sunset campaign for Steam.</p>
+      <div class="actions"><a class="primary" href="/betas/arcadelab_release/"><span data-ja>遊んでみる</span><span data-en hidden>Play the demo</span></a></div>
     </section>
   </main>
 </body>
