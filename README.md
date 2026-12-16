@@ -84,3 +84,12 @@ About forward to the Stealthmate page with the query string intact.
 * Potion artwork by 7Soul1, from AntumDeluge’s [CC0 Potion Icons](https://opengameart.org/content/cc0-potion-icons), archive `potion-7soul1_20201212.zip`, folder `32x32`. The violet tint is applied in CSS.
 * The homepage uses locally hosted Latin variable fonts from Fontsource, Fraunces 5.3.2 for headings and Source Sans 3 5.3.2 for interface text. Keep each SIL Open Font License in assets/studio alongside the corresponding WOFF2 file.
 * `assets/studio/social.png` is a 1200 × 630 preview of the studio shelf.
+
+
+## Warmaw overview
+
+`/warmaw/` is an unlisted, bilingual (English, `?lang=es` Spanish) overview of Warmaw: noindex, not in the
+sitemap and not linked from the homepage (the assembler fails if any of that changes). Its play buttons open the
+WebGL build hosted on the studio games site, `https://games.thelatelab.com/warmaw/` (Dokploy, see TheLateLab.Dev
+`Tools/GamesSite`), so no game files live here. The assembler publishes only the files listed for it in
+`tools/assemble-site.mjs`; add new images there too.
