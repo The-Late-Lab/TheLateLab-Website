@@ -85,6 +85,14 @@ for (const page of ['index.html', 'preview/index.html', 'media/index.html', 'rev
   fs.writeFileSync(path.join(arcadeLabPage, page), template);
 }
 fs.copyFileSync('arcade-lab/review/downloads.js', path.join(arcadeLabPage, 'review/downloads.js'));
+// Warmaw: an unlisted overview page; the game itself is served from games.thelatelab.com/warmaw/.
+if (/warmaw/i.test(fs.readFileSync('sitemap.xml', 'utf8'))) throw Error('Unlisted Warmaw page must stay out of the sitemap');
+if (/\b(?:href|src)\s*=\s*["'][^"']*\/warmaw(?:[/?#"'])/i.test(fs.readFileSync('index.html', 'utf8'))) throw Error('Unlisted Warmaw page must stay off the public homepage');
+if (!fs.readFileSync('warmaw/index.html', 'utf8').includes('<meta name="robots" content="noindex, nofollow, noimageindex, nosnippet">')) throw Error('Missing Warmaw search exclusion');
+fs.mkdirSync(path.join(output, 'warmaw'), { recursive: true });
+for (const file of ['index.html', 'warmaw.css', 'warmaw.js', 'logo.png', 'icon.png', 'island.jpg', 'combat.jpg', 'map.jpg', 'fog.jpg']) {
+  fs.copyFileSync(path.join('warmaw', file), path.join(output, 'warmaw', file));
+}
 fs.mkdirSync(path.join(output, 'stealthmate'), { recursive: true });
 fs.copyFileSync('stealthmate/index.html', path.join(output, 'stealthmate/index.html'));
 fs.mkdirSync(path.join(output, 'stealthmate/beta'), { recursive: true });
