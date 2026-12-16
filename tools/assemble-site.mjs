@@ -108,4 +108,20 @@ fs.copyFileSync('play/stealthmate/index.html', path.join(output, 'play/stealthma
 // Publish only reviewed press files, not working notes or the older draft ZIP.
 fs.mkdirSync(path.join(output, 'stealthmate/press'), { recursive: true });
 for (const file of ['index.html', 'press.css', 'next-fest-2026-en.png', 'stealthmate-press-kit.zip']) fs.copyFileSync(path.join('stealthmate/press', file), path.join(output, 'stealthmate/press', file));
-console.log('Public artifact assembled: website files and production game only.');
+// Unlisted QA players. Keep them separate from the Fellowship URLs and QR controller.
+for (const game of ['arcadelab_dev', 'tellastory_dev']) {
+  const dir = path.join('betas', game);
+  if (!fs.existsSync(dir)) continue;
+  if (!fs.readFileSync(path.join(dir, 'index.html'), 'utf8').includes('noindex'))
+    throw Error('Missing search exclusion on ' + game);
+  for (const file of fs.readdirSync(dir, {recursive:true, withFileTypes:true})) {
+    if (file.isDirectory()) continue;
+    if (!file.isFile() || !/\.(?:html|js|mjs|css|png|jpg|ico|json|bin|hash|bundle|unityweb|mp4)$/.test(file.name))
+      throw Error('Unexpected preview file: ' + file.name);
+    const src = path.join(file.parentPath, file.name);
+    const target = path.join(output, src);
+    fs.mkdirSync(path.dirname(target), {recursive:true});
+    fs.copyFileSync(src, target, fs.constants.COPYFILE_EXCL);
+  }
+}
+console.log('Website assembled.');

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+<script src="./qa-bundles.js"></script><meta name="robots" content="noindex,nofollow">
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>Unity Web Player | ArcadeLab _Dev v15</title>
+    <link rel="shortcut icon" href="TemplateData/favicon.ico">
+    <link rel="stylesheet" href="TemplateData/style.css">
+    <link rel="stylesheet" href="TemplateData/recovery.css">
+  </head>
+  <body>
+    <div id="unity-container" class="unity-desktop">
+      <canvas id="unity-canvas" width=1920 height=1080 tabindex="-1"></canvas>
+      <div id="unity-loading-bar">
+        <div id="unity-logo"></div>
+        <div id="unity-progress-bar-empty">
+          <div id="unity-progress-bar-full"></div>
+        </div>
+      </div>
+      <div id="unity-warning"> </div>
+      <div id="unity-footer">
+        <div id="unity-logo-title-footer"></div>
+        <button id="unity-fullscreen-button" type="button" aria-label="Fullscreen"></button>
+        <button id="unity-sound-button" type="button" hidden>Enable sound</button>
+        <label id="unity-resolution-control"><span id="unity-resolution-label">Resolution</span>
+          <select id="unity-resolution" aria-label="Render resolution">
+            <option value="720">720p</option><option value="1080" selected>1080p</option>
+            <option value="1440">1440p</option><option value="2160">4K</option>
+          </select>
+        </label>
+        <div id="unity-build-title">ArcadeLab</div>
+      </div>
+    </div>
+    <aside id="arcade-recovery" data-static-player>
+      <button id="recovery-web-open" type="button">Having trouble?</button>
+      <section id="recovery-web-panel" hidden aria-label="Diagnostics and recovery">
+        <h2 id="recovery-web-title"></h2><p id="recovery-web-status" role="status"></p><p id="recovery-web-offline"></p>
+        <a id="recovery-web-link" target="_blank" rel="noopener"></a><p id="recovery-web-explanation"></p>
+        <div id="recovery-web-actions">
+          <button id="recovery-web-check"></button><button id="recovery-web-retry"></button><button id="recovery-web-qr"></button><button id="recovery-web-latest"></button><button id="recovery-web-copy"></button><button id="recovery-web-close"></button>
+        </div><p id="recovery-web-note"></p><textarea id="recovery-web-report" readonly hidden aria-label="Diagnostic report"></textarea>
+      </section>
+    </aside>
+    <script src="TemplateData/recovery.js?v=da2c617a595b"></script>
+    <script src="TemplateData/resolution.js"></script>
+    <script src="TemplateData/guide-playback.js"></script>
+    <script>
+      var recovery = ArcadeLabRecovery(document.querySelector("#arcade-recovery"));
+      var canvas = document.querySelector("#unity-canvas");
+      ArcadeLabResolution(canvas,document.querySelector("#unity-resolution"));
+
+      // Shows a temporary message banner/ribbon for a few seconds, or
+      // a permanent error message on top of the canvas if type=='error'.
+      // If type=='warning', a yellow highlight color is used.
+      // Modify or remove this function to customize the visually presented
+      // way that non-critical warnings and error messages are presented to the
+      // user.
+      function unityShowBanner(msg, type) {
+        var warningBanner = document.querySelector("#unity-warning");
+        function updateBannerVisibility() {
+          warningBanner.style.display = warningBanner.children.length ? 'block' : 'none';
+        }
+        var div = document.createElement('div');
+        div.innerHTML = msg;
+        warningBanner.appendChild(div);
+        if (type == 'error') div.style = 'background: red; padding: 10px;';
+        else {
+          if (type == 'warning') div.style = 'background: yellow; padding: 10px;';
+          setTimeout(function() {
+            warningBanner.removeChild(div);
+            updateBannerVisibility();
+          }, 5000);
+        }
+        updateBannerVisibility();
+      }
+
+      var buildUrl = "Build";
+      var loaderUrl = buildUrl + "/WebGL-ArcadeLab_Dev-v15.loader.js";
+      var config = {
+        arguments: [],
+        matchWebGLToCanvasSize: false,
+        devicePixelRatio: 1,
+        dataUrl: buildUrl + "/WebGL-ArcadeLab_Dev-v15.data.unityweb",
+        frameworkUrl: buildUrl + "/WebGL-ArcadeLab_Dev-v15.framework.js.unityweb",
+        codeUrl: buildUrl + "/WebGL-ArcadeLab_Dev-v15.wasm.unityweb",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "The Late Lab",
+        productName: "ArcadeLab",
+        productVersion: "0.1",
+        showBanner: unityShowBanner,
+        // errorHandler: function(err, url, line) {
+        //    alert("error " + err + " occurred at line " + line);
+        //    // Return 'true' if you handled this error and don't want Unity
+        //    // to process it further, 'false' otherwise.
+        //    return true;
+        // },
+      };
+
+      // By default, Unity keeps WebGL canvas render target size matched with
+      // the DOM size of the canvas element (scaled by window.devicePixelRatio)
+      // Set this to false if you want to decouple this synchronization from
+      // happening inside the engine, and you would instead like to size up
+      // the canvas DOM size and WebGL render target sizes yourself.
+      // config.matchWebGLToCanvasSize = false;
+
+      // If you would like all file writes inside Unity Application.persistentDataPath
+      // directory to automatically persist so that the contents are remembered when
+      // the user revisits the site the next time, uncomment the following line:
+      // config.autoSyncPersistentDataPath = true;
+      // This autosyncing is currently not the default behavior to avoid regressing
+      // existing user projects that might rely on the earlier manual
+      // JS_FileSystem_Sync() behavior, but in future Unity version, this will be
+      // expected to change.
+
+      if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+        // Mobile device style: fill the whole browser client area with the game canvas:
+
+        var meta = document.createElement('meta');
+        meta.name = 'viewport';
+        meta.content = 'width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes';
+        document.getElementsByTagName('head')[0].appendChild(meta);
+        document.querySelector("#unity-container").className = "unity-mobile";
+        canvas.className = "unity-mobile";
+
+        // To lower canvas resolution on mobile devices to gain some
+        // performance, uncomment the following line:
+        // config.devicePixelRatio = 1;
+
+
+      } else {
+        // Desktop style: Render the game canvas in a window that can be maximized to fullscreen:
+        canvas.style.width = "1920px";
+        canvas.style.height = "1080px";
+      }
+
+      document.querySelector("#unity-loading-bar").style.display = "block";
+
+      // Only content-hashed scene bundles can be reused without revalidation.
+      config.cacheControl = url => /_[0-9a-f]{32}\.bundle(?:[?#]|$)/i.test(url) ? 'immutable' :
+        /\.(?:data|bundle)(?:\.unityweb)?(?:[?#]|$)/i.test(url) ? 'must-revalidate' : 'no-store';
+      if(new URLSearchParams(location.search).has('fresh')){
+        config.cacheControl = () => 'no-store';
+        for(const key of ['dataUrl','frameworkUrl','codeUrl'])if(config[key])config[key]+='?fresh='+Date.now();
+        loaderUrl+='?fresh='+Date.now();
+      }
+      var script = document.createElement("script");
+      script.onerror = () => recovery.failed();
+      script.src = loaderUrl;
+      script.onload = () => {
+        createUnityInstance(canvas, config, (progress) => {
+          recovery.progress();
+          document.querySelector("#unity-progress-bar-full").style.width = 100 * progress + "%";
+              }).then((unityInstance) => {
+                recovery.ready(unityInstance);
+                document.querySelector("#unity-loading-bar").style.display = "none";
+                // A gesture on a phone cannot unlock the TV browser's audio context.
+                // Unity 6000.6 resumes its audio on the TV window's mousedown/touchstart.
+                const sound = document.querySelector("#unity-sound-button");
+                sound.hidden = false;
+                sound.onclick = () => { sound.hidden = true; canvas.focus(); };
+                document.querySelector("#unity-fullscreen-button").onclick = () => {
+                  if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen();else unityInstance.SetFullscreen(1);
+                };
+
+              }).catch((message) => {
+                recovery.failed();
+              });
+            };
+
+      document.body.appendChild(script);
+
+    </script>
+  </body>
+</html>
