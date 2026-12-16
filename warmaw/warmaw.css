@@ -35,6 +35,10 @@ ol{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1.2fr 1.2fr;
 li{display:flex;align-items:center;gap:12px;counter-increment:step;font-size:1rem;font-weight:600}
 li:before{content:counter(step);flex:none;color:var(--night);background:var(--gold);border-radius:50%;width:32px;line-height:32px;text-align:center;font-weight:900}
 .note{font-size:.93rem;text-align:center;margin:18px auto 0;color:var(--dim)}
+.trailer{max-width:480px;margin:46px auto 0;text-align:center}
+.trailer h2{font-size:1rem;color:var(--gold);margin-bottom:12px;text-transform:uppercase}
+.video{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#07060d;border:1px solid var(--edge);box-shadow:0 8px 0 #07060d}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .sign{width:fit-content;margin:58px auto 36px;padding:11px 30px;display:flex;align-items:center;gap:22px;text-transform:uppercase}
 .sign:before,.sign:after{content:"";width:9px;height:9px;rotate:45deg;background:var(--void)}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
