@@ -1,6 +1,6 @@
 # Current Stealthmate demo
 
-The public /play/stealthmate/ route embeds the Unity build currently published on itch.io (upload 20338157). Update the iframe in play/stealthmate/index.html when replacing the itch.io upload. The studio homepage lives at `/`. The Stealthmate landing page lives at `/stealthmate/`, with the demo section at `/stealthmate/#play`. Website deployment copies this wrapper. The private Tiny build below is retained only for the unlisted beta.
+The public /play/stealthmate/ route embeds the Unity build currently published on itch.io. When replacing the upload, update the embed URL in `play/stealthmate/index.html` and verify the game reaches its menu from both entry points. The previous embed URL can return 404 even while [the itch.io listing](https://thelatelab.itch.io/stealthmate) works. The studio homepage lives at `/`. The Stealthmate landing page lives at `/stealthmate/`, with the demo section at `/stealthmate/#play`. Website deployment copies this wrapper. The private Tiny build below is retained only for the unlisted beta.
 
 # Website deployment
 
