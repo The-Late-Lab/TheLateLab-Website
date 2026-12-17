@@ -51,7 +51,20 @@ if manifest.get("phone_release"):
         raise ValueError("Arcade Lab phone page hash mismatch")
     (destination / "phone/index.html").write_bytes(controller)
 
-# Keep a single playable route, with the tested controller at its existing QR address.
+# A matching Dev build needs just its own entry point. Share the exact release
+# files, including the catalog, instead of reconstructing them from v14.
+if manifest.get("dev_tracks_release"):
+    dev = site / "betas/arcadelab_dev"
+    dev.mkdir(parents=True, exist_ok=False)
+    html = (player / "index.html").read_text(encoding="utf-8")
+    if '<head>' not in html or 'data-static-player' not in html or 'noindex' not in html:
+        raise ValueError("Expected a static, unlisted Arcade Lab player")
+    html = html.replace('<head>', '<head><base href="/betas/arcadelab_release/">', 1)
+    html = html.replace("<title>Arcade Lab |", "<title>Arcade Lab Experiments |", 1)
+    html = html.replace('streamingAssetsUrl: "StreamingAssets"', 'streamingAssetsUrl: "/betas/arcadelab_release/StreamingAssets"', 1)
+    (dev / "index.html").write_text(html, encoding="utf-8")
+
+# Keep the tested controller at its existing QR address.
 # The controller path is stable so NI can keep using compact QR codes.
 player_url = "/betas/arcadelab_release/"
 launcher_name = "arcadelab-launch" if os.name == "nt" else "ArcadeLab"

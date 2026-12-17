@@ -117,7 +117,10 @@ fs.copyFileSync('play/stealthmate/index.html', path.join(output, 'play/stealthma
 fs.mkdirSync(path.join(output, 'stealthmate/press'), { recursive: true });
 for (const file of ['index.html', 'press.css', 'next-fest-2026-en.png', 'stealthmate-press-kit.zip']) fs.copyFileSync(path.join('stealthmate/press', file), path.join(output, 'stealthmate/press', file));
 // Unlisted QA players. Keep them separate from the Fellowship URLs and QR controller.
+const arcadeManifest = JSON.parse(fs.readFileSync('betas/arcadelab-ni.release.json', 'utf8'));
 for (const game of ['arcadelab_dev', 'tellastory_dev']) {
+  // When the builds match, the NI assembler emits the Dev entry point from the pinned player.
+  if (game === 'arcadelab_dev' && arcadeManifest.dev_tracks_release) continue;
   const dir = path.join('betas', game);
   if (!fs.existsSync(dir)) continue;
   if (!fs.readFileSync(path.join(dir, 'index.html'), 'utf8').includes('noindex'))

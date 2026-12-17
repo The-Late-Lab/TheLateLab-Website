@@ -1,6 +1,7 @@
 {
-  "sha256": "f281381e758332bbab1ffe60216ddc7774e855b70c3bcaebf523458f6e66a912",
-  "release": "arcadelab-ni-webgl-20261215-fellowship-v14-help",
+  "sha256": "33df93fbb8d5502734cefa94931eabcab94d6be6cf6c9a26a737ad32b0f3d5b1",
+  "release": "arcadelab-ni-webgl-20261216-v15",
   "phone_release": "arcadelab-ni-phone-20261215-homerun-pitch-v13",
-  "phone_sha256": "557ac965ea63bb06dbf833affeacf2a41d3daa73325bbc991f4b8962dd9c58d9"
+  "phone_sha256": "557ac965ea63bb06dbf833affeacf2a41d3daa73325bbc991f4b8962dd9c58d9",
+  "dev_tracks_release": true
 }
