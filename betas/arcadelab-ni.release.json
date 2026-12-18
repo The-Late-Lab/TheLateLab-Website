@@ -3,5 +3,5 @@
   "release": "arcadelab-ni-webgl-20261216-v15",
   "phone_release": "arcadelab-ni-phone-20261215-homerun-pitch-v13",
   "phone_sha256": "557ac965ea63bb06dbf833affeacf2a41d3daa73325bbc991f4b8962dd9c58d9",
-  "dev_tracks_release": true
+  "dev_tracks_release": false
 }
