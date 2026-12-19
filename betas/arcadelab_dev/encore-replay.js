@@ -66,9 +66,29 @@ function chooseVoices(tracks,mode,bins){
   }
   return {lit,weights,pitch};
 }
-function render(song,mode,ctx){
+// One quarter of a beat, including at ambiguous half/double chart tempos.
+function answerDelay(bpm){return Math.min(.18,Math.max(.09,15/bpm));}
+
+// Overlap two grains one measured period apart. The read heads run at
+// double speed but reset under a raised cosine window, keeping the duration.
+// Blend back to the untreated signal at packet edges and on short grains.
+function shimmer(pcm,n,count,period){
+  const phase=n%period,at=n+phase;
+  if(at-period<1||n<period||at+2>=count)return pcm[n];
+  const wet=.32*Math.min(1,(n-period)/period,(count-2-at)/period);
+  const blend=.5-.5*Math.cos(2*Math.PI*phase/period);
+  return pcm[n]*(1-wet)+wet*(smooth(pcm,at)*(1-blend)+smooth(pcm,at-period)*blend);
+}
+function smooth(pcm,at){
+  const k=Math.floor(at),u=at-k;
+  // Low pass the doubled signal before downsampling.
+  const a=pcm[k-1]+2*pcm[k]+pcm[k+1],b=pcm[k]+2*pcm[k+1]+pcm[k+2];
+  return .25*(a+(b-a)*u);
+}
+async function render(song,mode,ctx,cancelled){
+  let slice=performance.now();
   const tracks=song.tracks.filter(t=>t.count>=RATE*.2).sort((a,b)=>b.score-a.score);
-  const lag=mode===1?Math.round(120*RATE/song.bpm):0;
+  const lag=mode===1?Math.round(RATE*answerDelay(song.bpm)):0;
   const length=Math.ceil(song.length*RATE)+lag,bins=Math.ceil(length/FRAME);
   const parts=tracks.map((t,i)=>{
     const shift=i%2?lag:0,notes=new Uint16Array(bins);
@@ -77,13 +97,19 @@ function render(song,mode,ctx){
       notes.fill(b.hz,Math.max(0,Math.round(start/FRAME)),Math.max(0,Math.round((start+b.n)/FRAME)));
     }
     return {id:t.id,shift,notes,weight:tracks.filter(o=>o.score<=t.score).length,
-      gain:Math.min(6,.14/Math.sqrt(t.power/t.count)),blocks:t.blocks};
+      gain:(shift ? .5 : 1)*Math.min(6,.14/Math.sqrt(t.power/t.count)),blocks:t.blocks};
   });
   const {lit,weights,pitch}=chooseVoices(parts,mode,bins);
   const buffer=ctx.createBuffer(1,length,RATE),out=buffer.getChannelData(0);
   for(const t of parts){
     let gain=0,previous=-999;
     for(let j=0;j<t.blocks.length;j++){
+      // Keep the host responsive during long, densely sung mixes.
+      if(j%32===0&&performance.now()-slice>10){
+        await new Promise(res=>setTimeout(res,0));
+        if(cancelled?.())return null;
+        slice=performance.now();
+      }
       const b=t.blocks[j],start=b.start+t.shift,pcm=song.scratch;
       const fade=t.blocks[j+1]?.start!==b.start+b.n;
       if(start!==previous)gain=0;
@@ -93,7 +119,8 @@ function render(song,mode,ctx){
         const k=Math.floor((start+n)/FRAME);
         const target=(lit[k]&(1<<t.id)) ? .75*t.gain*t.weight/weights[k]:0;
         gain+=(target-gain)*.015;
-        out[start+n]+=pcm[n]*gain*(fade?Math.min(1,(b.n-n)/90):1);
+        const sample=t.shift?shimmer(pcm,n,b.n,RATE/b.hz):pcm[n];
+        out[start+n]+=sample*gain*(fade?Math.min(1,(b.n-n)/90):1);
       }
     }
   }
@@ -108,12 +135,28 @@ function stop(code=-1){
   if(!c)return;
   clearInterval(c.timer);
   clearTimeout(c.timeout);
-  c.track.pause();
-  c.track.removeAttribute('src');
-  c.track.load();
+  if(code===-3)c.song.audio=null;
   c.ctx.close().catch(()=>{});
 }
-function connect(ctx,track,mix){
+// Device latency is estimated from the host output route, never from packet
+// arrival. Signed user adjustment compensates for external TV / input delays.
+function align(c,live){
+  const shift=trim/1000-c.route;
+  c.vocal=Math.max(0,shift);
+  c.music=Math.max(0,-shift);
+  for(const [node,delay] of [[c.voiceDelay,c.vocal],[c.trackDelay,c.music]]){
+    if(live)node.delayTime.setTargetAtTime(delay,c.ctx.currentTime,.018);
+    else node.delayTime.value=delay;
+  }
+}
+function connect(c,mix,decoded){
+  const {ctx}=c;
+  c.route=Math.min(.18,(ctx.baseLatency||0)+(ctx.outputLatency||0));
+  c.voiceDelay=ctx.createDelay(1);
+  c.trackDelay=ctx.createDelay(1);
+  align(c,false);
+  const track=ctx.createBufferSource();
+  track.buffer=decoded;
   const limiter=ctx.createDynamicsCompressor();
   limiter.threshold.value=-8;
   limiter.knee.value=7;
@@ -123,8 +166,8 @@ function connect(ctx,track,mix){
   limiter.connect(ctx.destination);
   const backing=ctx.createGain();
   backing.gain.value=.52;
-  ctx.createMediaElementSource(track).connect(backing);
-  let last=backing;
+  track.connect(backing).connect(c.trackDelay);
+  let last=c.trackDelay;
   const eq=[1,2,3,4,5].map(h=>{
     const f=ctx.createBiquadFilter();
     f.type='peaking';f.Q.value=3.2;f.gain.value=0;
@@ -137,39 +180,58 @@ function connect(ctx,track,mix){
   hp.connect(limiter);
   const voice=ctx.createBufferSource();
   voice.buffer=mix.buffer;
-  voice.connect(hp);
-  return {eq,voice,backing};
+  voice.connect(c.voiceDelay).connect(hp);
+  return {eq,voice,backing,track};
 }
 function play(song,mode,ui){
+  // During loading the active button is already labelled Stop.
+  if(current?.mode===mode&&position===-2)return stop();
   stop(-2);
   const ctx=new (window.AudioContext||window.webkitAudioContext)();
-  const track=new Audio(),c=current={ctx,track,paused:false};
+  const c=current={ctx,song,mode,paused:false};
   const fail=()=>{if(c===current)stop(-3);};
-  c.timeout=setTimeout(fail,15000);
+  c.timeout=setTimeout(fail,30000);
   const local=song.mode===3;
   const src=local?ui?.song?.src:'./StreamingAssets/Encore/'+song.mode+'.mp3';
   if(!src||(local&&!src.startsWith('blob:')))return fail();
-  track.preload='auto';
-  track.addEventListener('error',fail,{once:true});
-  track.src=src;
-  const mix=render(song,mode,ctx);
-  const {eq,voice,backing}=connect(ctx,track,mix);
-  Promise.all([ctx.resume(),track.play()]).then(()=>{
-    if(current!==c)return;
+  // Decode only for replay. Limit local PCM to 24 kHz even on a 96 kHz output.
+  // In-flight decodes cannot be cancelled. Reuse the same backing across
+  // mix changes until the recording is cleared or replaced.
+  if(!song.audio){
+    const offline=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+    const decoder=local&&offline?new offline(2,1,24000):ctx;
+    song.audio=fetch(src).then(r=>{
+      if(!r.ok)throw Error('No backing');
+      return r.arrayBuffer();
+    }).then(data=>decoder.decodeAudioData(data)).catch(error=>{
+      song.audio=null;
+      throw error;
+    });
+  }
+  Promise.all([ctx.resume(),song.audio]).then(async ([,decoded])=>{
+    if(c!==current)return;
     clearTimeout(c.timeout);
-    const offset=track.currentTime,origin=ctx.currentTime-offset;
-    voice.start(0,offset);
-    const tail=Math.min(.7,song.length*.18);
-    backing.gain.setValueAtTime(.52,origin+song.length-tail);
-    backing.gain.linearRampToValueAtTime(0,origin+song.length);
-    voice.onended=()=>{if(c===current)stop();};
+    const length=Math.min(song.length,decoded.duration-song.offset);
+    if(!(length>0))return fail();
+    const mix=await render(song,mode,ctx,()=>current!==c);
+    if(current!==c)return;
+    const {eq,voice,backing,track}=connect(c,mix,decoded);
+    const origin=ctx.currentTime+.08;
+    track.start(origin,song.offset,length);
+    voice.start(origin);
+    if(song.offset>0||length<decoded.duration-.25){
+      backing.gain.setValueAtTime(0,origin);
+      backing.gain.linearRampToValueAtTime(.52,origin+Math.min(length*.2,1));
+    }
+    const tail=Math.min(.7,length*.18);
+    backing.gain.setValueAtTime(.52,origin+length-tail);
+    backing.gain.linearRampToValueAtTime(0,origin+length);
     let last=-1;
     c.timer=setInterval(()=>{
       if(current!==c||c.paused)return;
-      position=Math.max(0,ctx.currentTime-origin);
-      if(position>mix.buffer.duration+.1)return stop();
-      // The element streams the original file, keeping long local tracks out of PCM memory.
-      if(position<song.length&&!track.seeking&&Math.abs(track.currentTime-position)>.095)track.currentTime=position;
+      const elapsed=ctx.currentTime-origin;
+      position=Math.max(0,elapsed-c.vocal);
+      if(elapsed>Math.max(mix.buffer.duration+c.vocal,length+c.music)+.08)return stop();
       const k=Math.floor(position*RATE/FRAME);
       lit=mix.lit[k]||0;
       const hz=mix.pitch[k]||0;
@@ -187,11 +249,11 @@ function pauseReplay(paused){
   const c=current;
   if(!c)return;
   c.paused=paused;
-  if(paused){c.track.pause();c.ctx.suspend().catch(()=>{});}
-  else Promise.all([c.ctx.resume(),c.track.play()]).catch(()=>{if(c===current)stop(-3);});
+  if(!c.voiceDelay)return; // decode pending, the startup callback will apply it
+  (paused?c.ctx.suspend():c.ctx.resume()).catch(()=>{if(c===current)stop(-3);});
 }
 
-let song=null;
+let song=null,trim=0;
 function fresh(id){return {id,blocks:[],end:-RATE,power:0,count:0,score:0};}
 window.ArcadeEncore=function(op,seat,x,y,data,ui){
   try{
@@ -199,7 +261,7 @@ window.ArcadeEncore=function(op,seat,x,y,data,ui){
     if(op===1||op===2){
       stop();song=null;
       if(op===2&&x>0&&x<=900)song={
-        mode:seat,length:x,bpm:y>=30&&y<=300?y:120,style:data,
+        mode:seat,length:x,offset:0,bpm:y>=30&&y<=300?y:120,style:data,
         tracks:Array.from({length:10},(_,i)=>fresh(i)),scratch:new Float32Array(6400),mask:null
       };
       return 0;
@@ -214,6 +276,13 @@ window.ArcadeEncore=function(op,seat,x,y,data,ui){
       case 8:stop();break;
       case 9:return position;
       case 10:return lit;
+      case 12:if(Number.isFinite(x)&&x>=0)song.offset=x;break;
+      case 13:
+        if(seat===40||seat===-40){
+          trim=Math.min(320,Math.max(-320,trim+seat));
+          if(current?.voiceDelay)align(current,true);
+        }
+        return trim;
       case 11:pauseReplay(seat!==0);break;
     }
   }catch{if(op===7)stop(-3);}
