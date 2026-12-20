@@ -20,9 +20,9 @@ function decode(bytes,out){
   return sum;
 }
 function addBlock(song,i,at,hz,encoded){
-  if(!(i>=0&&i<10&&at>=-.15&&at<song.length&&hz>=60&&hz<=950)||encoded.length>4400)return;
+  if(!(i>=0&&i<10&&at>=-.15&&at<song.length&&(hz===0||hz>=60&&hz<=950))||encoded.length>4400)return;
   const track=song.tracks[i],pos=Math.round(at*RATE);
-  if(pos<track.end-64||song.sealed)return;
+  if(pos<track.end-480||song.sealed)return;
   const raw=atob(encoded);
   if(raw.length<120||raw.length>3203||raw.charCodeAt(2)>88)return;
   const bytes=Uint8Array.from(raw,c=>c.charCodeAt(0)),n=(bytes.length-3)*2;
@@ -60,8 +60,8 @@ function chooseVoices(tracks,mode,bins){
       lit[k]=1<<lead;
     }
     for(const t of tracks)if(lit[k]&(1<<t.id)){
-      weights[k]+=t.weight;
-      if(!pitch[k])pitch[k]=t.notes[k];
+      weights[k]+=t.weight*t.weight;
+      if(!pitch[k]&&t.notes[k]>1)pitch[k]=t.notes[k];
     }
   }
   return {lit,weights,pitch};
@@ -94,10 +94,10 @@ async function render(song,mode,ctx,cancelled){
     const shift=i%2?lag:0,notes=new Uint16Array(bins);
     for(const b of t.blocks){
       const start=b.start+shift;
-      notes.fill(b.hz,Math.max(0,Math.round(start/FRAME)),Math.max(0,Math.round((start+b.n)/FRAME)));
+      notes.fill(b.hz||1,Math.max(0,Math.round(start/FRAME)),Math.max(0,Math.round((start+b.n)/FRAME)));
     }
-    return {id:t.id,shift,notes,weight:tracks.filter(o=>o.score<=t.score).length,
-      gain:(shift ? .5 : 1)*Math.min(6,.14/Math.sqrt(t.power/t.count)),blocks:t.blocks};
+    return {id:t.id,shift,notes,weight:1+.25*tracks.filter(o=>o.score<t.score).length/Math.max(1,tracks.length-1),
+      gain:(shift ? .5 : 1)*Math.min(16,.14/Math.sqrt(t.power/t.count)),blocks:t.blocks};
   });
   const {lit,weights,pitch}=chooseVoices(parts,mode,bins);
   const buffer=ctx.createBuffer(1,length,RATE),out=buffer.getChannelData(0);
@@ -117,9 +117,9 @@ async function render(song,mode,ctx,cancelled){
       decode(b.bytes,pcm);
       for(let n=Math.max(0,-start);n<b.n&&start+n<length;n++){
         const k=Math.floor((start+n)/FRAME);
-        const target=(lit[k]&(1<<t.id)) ? .75*t.gain*t.weight/weights[k]:0;
+        const target=(lit[k]&(1<<t.id)) ? .75*t.gain*t.weight/Math.sqrt(weights[k]):0;
         gain+=(target-gain)*.015;
-        const sample=t.shift?shimmer(pcm,n,b.n,RATE/b.hz):pcm[n];
+        const sample=t.shift&&b.hz?shimmer(pcm,n,b.n,RATE/b.hz):pcm[n];
         out[start+n]+=sample*gain*(fade?Math.min(1,(b.n-n)/90):1);
       }
     }
@@ -270,6 +270,17 @@ window.ArcadeEncore=function(op,seat,x,y,data,ui){
     switch(op){
       case 3:addBlock(song,seat,x,y,data);break;
       case 4:stop();song.tracks[seat]=fresh(seat);song.scratch.fill(0);song.mask=null;break;
+      case 14:return song.tracks.reduce((bits,t)=>t.count>=RATE*.2?bits|(1<<t.id):bits,0);
+      case 15:{
+        // One atomic permutation. Vacated seats cannot leak audio to a new player.
+        const map=JSON.parse(data);
+        if(!Array.isArray(map)||map.length!==10)return 0;
+        const old=song.tracks;
+        song.tracks=map.map((from,i)=>Number.isInteger(from)&&old[from]?{...old[from],id:i}:fresh(i));
+        song.mask=null;song.scratch.fill(0);
+        if(current)stop();
+        break;
+      }
       case 5:song.sealed=true;song.tracks[seat].score=x;break;
       case 6:return eligible(song);
       case 7:if(eligible(song)&(1<<seat))play(song,seat,ui);break;
