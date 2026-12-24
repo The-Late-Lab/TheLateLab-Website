@@ -34,6 +34,10 @@ fs.mkdirSync(output, { recursive: true });
 // Explicit website allowlist: never publish the checkout or private source tree.
 for (const file of ['index.html', 'styles.css', 'demo.js', 'robots.txt', 'sitemap.xml', 'CNAME', '.nojekyll']) fs.copyFileSync(file, path.join(output, file));
 fs.cpSync('assets', path.join(output, 'assets'), { recursive: true });
+for (const game of ['the-last-reading', 'arithmancer', 'sumdoku']) {
+  fs.mkdirSync(path.join(output, game), { recursive: true });
+  fs.copyFileSync(path.join(game, 'index.html'), path.join(output, game, 'index.html'));
+}
 const tellAStoryManifest = 'betas/tellastory_release.release.json';
 if (fs.existsSync(tellAStoryManifest)) {
   if (/\/betas\/tellastory/i.test(fs.readFileSync('sitemap.xml', 'utf8'))) throw Error('Private preview in sitemap');
