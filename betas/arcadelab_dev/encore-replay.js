@@ -253,7 +253,7 @@ function pauseReplay(paused){
   (paused?c.ctx.suspend():c.ctx.resume()).catch(()=>{if(c===current)stop(-3);});
 }
 
-let song=null,trim=0;
+let song=null,trim=-40;
 function fresh(id){return {id,blocks:[],end:-RATE,power:0,count:0,score:0};}
 window.ArcadeEncore=function(op,seat,x,y,data,ui){
   try{
