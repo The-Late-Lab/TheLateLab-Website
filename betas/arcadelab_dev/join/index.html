@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Join Arcade Lab</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#101a30">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;display:grid;place-items:center;min-height:100svh;color:#fff;background:#101a30;font:18px/1.45 system-ui,sans-serif}
+main{width:min(100%,440px);padding:28px}
+b{letter-spacing:.13em;color:#81ebd2}h1{line-height:1.1;margin:16px 0 22px;font-size:2rem}
+label{color:#dbe7ff}
+input,button{font:inherit;width:100%;border-radius:14px;border:0;margin-top:18px;padding:16px;font-weight:bold}
+input{background:#243654;color:white;text-transform:uppercase;text-align:center;font-size:1.7rem;letter-spacing:.2em;border:2px solid #768bb3}
+button{background:#ffcc5d;color:#101a30;cursor:pointer;box-shadow:0 5px #b67020}
+button:disabled{opacity:.55;cursor:default}input:focus,button:focus-visible{outline:3px solid #80ffe1}
+</style>
+<main>
+<b>ARCADE LAB</b>
+<h1>Join a game</h1>
+<form>
+<label for="room">Enter the six characters next to EVENT on the TV.</label>
+<input id="room" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="••••••" required pattern="[A-Za-z0-9]{6}" enterkeyhint="go">
+<button disabled>Join room</button>
+</form>
+</main>
+<script>
+const lang=navigator.language.split('-')[0];
+const copy={
+ es:['Únete al juego','Escribe el código de seis caracteres que ves junto a EVENT en la tele.','Entrar a la sala'],
+ ja:['ゲームに参加','テレビの「EVENT」の横にある6文字のコードを入力してください。','ルームに参加'],
+ ko:['게임 참가','TV 화면의 EVENT 옆에 있는 6자리 코드를 입력하세요.','방에 참가'],
+ zh:['加入游戏','输入电视上 EVENT 旁边的六位代码。','加入房间'],
+ fr:['Rejoindre une partie','Saisis les six caractères à côté de EVENT sur la télé.','Rejoindre'],
+ it:['Entra in partita','Inserisci i sei caratteri accanto a EVENT sulla TV.','Entra'],
+ de:['Mitspielen','Gib die sechs Zeichen neben EVENT auf dem Fernseher ein.','Raum beitreten'],
+ pt:['Entrar no jogo','Digite os seis caracteres ao lado de EVENT na TV.','Entrar na sala']
+};
+const q=s=>document.querySelector(s),field=q('input');
+if(copy[lang]){
+ document.documentElement.lang=lang;
+ ['h1','label','button'].forEach((s,i)=>q(s).textContent=copy[lang][i]);
+ document.title=copy[lang][0]+' · Arcade Lab';
+}
+field.oninput=()=>{
+ field.value=field.value.normalize('NFKC').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);
+ q('button').disabled=!field.validity.valid;
+};
+window.addEventListener('pageshow',()=>field.oninput());
+q('form').onsubmit=e=>{
+ e.preventDefault();
+ if(field.validity.valid)location.assign('../phone/?transport=ni-sunset&room='+field.value);
+};
+</script>
+</html>
