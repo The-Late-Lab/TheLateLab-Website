@@ -32,7 +32,7 @@ if (betaOnly) {
 }
 fs.mkdirSync(output, { recursive: true });
 // Explicit website allowlist: never publish the checkout or private source tree.
-for (const file of ['index.html', 'styles.css', 'demo.js', 'robots.txt', 'sitemap.xml', 'CNAME', '.nojekyll']) fs.copyFileSync(file, path.join(output, file));
+for (const file of ['index.html', 'styles.css', 'demo.js', 'robots.txt', 'app-ads.txt', 'sitemap.xml', 'CNAME', '.nojekyll']) fs.copyFileSync(file, path.join(output, file));
 fs.cpSync('assets', path.join(output, 'assets'), { recursive: true });
 for (const game of ['the-last-reading', 'arithmancer', 'sumdoku']) {
   fs.mkdirSync(path.join(output, game), { recursive: true });
