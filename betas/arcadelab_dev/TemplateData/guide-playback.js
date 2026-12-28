@@ -5,7 +5,8 @@
   const play = HTMLVideoElement.prototype.play;
   const guide = /\/StreamingAssets\/HomeRun-Play-Along\.mp4(?:[?#].*)?$/;
   HTMLVideoElement.prototype.play = function () {
-    if (!guide.test(this.src) || this.muted) return play.call(this);
+    const tutorial = window.arcadeTutorials && Array.from(window.arcadeTutorials.values()).some(item => item.source === this.src);
+    if ((!guide.test(this.src) && !tutorial) || this.muted) return play.call(this);
     const movie = this;
     const src = movie.src;
     function silent() {
