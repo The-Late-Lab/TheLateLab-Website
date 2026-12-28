@@ -2,23 +2,25 @@
 <html lang="en-us">
   <head>
 <meta name="robots" content="noindex, nofollow">
-<script src="./qa-bundles.js?v=b00ab00155a1826e"></script>
+<script src="./qa-bundles.js?v=198f02ff2bc2fbaf"></script>
 <script src="./encore-replay.js?v=8752c7d87008"></script>
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <title>Unity Web Player | ArcadeLab</title>
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
-    <link rel="stylesheet" href="TemplateData/style.css">
+    <link rel="stylesheet" href="TemplateData/style.css?v=tv1">
     <link rel="stylesheet" href="TemplateData/recovery.css">
   </head>
   <body>
     <div id="unity-container" class="unity-desktop">
       <canvas id="unity-canvas" width=1920 height=1080 tabindex="-1"></canvas>
-      <div id="unity-loading-bar">
-        <div id="unity-logo"></div>
-        <div id="unity-progress-bar-empty">
+      <div id="unity-loading-bar" role="status">
+        <strong>ARCADE LAB</strong>
+        <div class="load-status"><span id="load-caption">Loading…</span><span id="load-value">0%</span></div>
+        <div id="unity-progress-bar-empty" role="progressbar" aria-label="Arcade Lab" aria-valuenow="0">
           <div id="unity-progress-bar-full"></div>
         </div>
+        <button id="load-retry" hidden onclick="location.reload()">Retry</button>
       </div>
       <div id="unity-warning"> </div>
       <div id="unity-footer">
@@ -44,11 +46,46 @@
         </div><p id="recovery-web-note"></p><textarea id="recovery-web-report" readonly hidden aria-label="Diagnostic report"></textarea>
       </section>
     </aside>
+    <script src="TemplateData/game-cache.js?v=1" data-menu="57f6d78fd1c96c95279f3b126b3c9fed_monoscripts_5fc5e5755142e0000e1e562b8b6f623c.bundle,57f6d78fd1c96c95279f3b126b3c9fed_unitybuiltinassets_0e26f93bddfec9ce68151d5efb0cd407.bundle,arcademenu-art_assets_all_234d8373271e75119a257501b0ae17b6.bundle,arcademenu-scene_scenes_all_62031dd01d5ca97222fda3807dcc5c41.bundle"></script>
     <script src="TemplateData/recovery.js?v=da2c617a595b"></script>
     <script src="TemplateData/resolution.js"></script>
     <script src="TemplateData/guide-playback.js?v=2"></script>
     <script>
       var recovery = ArcadeLabRecovery(document.querySelector("#arcade-recovery"));
+      const splash = document.querySelector("#unity-loading-bar");
+      const label = document.querySelector("#load-caption");
+      const retry = document.querySelector("#load-retry");
+      const locale = navigator.language.split('-')[0];
+      const copy = ({
+        en:['Loading…','Opening the menu…','Couldn’t load the game','Retry'],
+        es:['Cargando…','Abriendo el menú…','No se pudo cargar el juego','Reintentar'],
+        ja:['読み込み中…','メニューを開いています…','読み込めませんでした','再試行'],
+        ko:['불러오는 중…','메뉴 여는 중…','불러오지 못했습니다','다시 시도'],
+        zh:['正在加载…','正在打开菜单…','加载失败','重试'],
+        pt:['Carregando…','Abrindo o menu…','Falha ao carregar','Tentar novamente'],
+        it:['Caricamento…','Apertura del menu…','Caricamento non riuscito','Riprova'],
+        fr:['Chargement…','Ouverture du menu…','Échec du chargement','Réessayer'],
+        de:['Wird geladen…','Menü wird geöffnet…','Laden fehlgeschlagen','Erneut versuchen']
+      })[locale] || ['Loading…','Opening the menu…','Couldn’t load the game','Retry'];
+      let highWater=0, closed=false;
+      window.arcadeLoading = value => {
+        if(closed) return;
+        if(value < 0){
+          label.textContent=copy[2]; retry.textContent=copy[3]; retry.hidden=false;
+          splash.classList.add('load-failed'); return;
+        }
+        if(!retry.hidden && value<100)return;
+        highWater=Math.max(highWater,Math.floor(value));
+        label.textContent=copy[highWater>=90?1:0];
+        document.querySelector("#load-value").textContent=highWater+'%';
+        document.querySelector("#unity-progress-bar-empty").setAttribute('aria-valuenow',highWater);
+        document.querySelector("#unity-progress-bar-full").style.width=highWater+'%';
+        if(highWater===100){
+          closed=true;
+          requestAnimationFrame(()=>requestAnimationFrame(()=>{splash.hidden=true;}));
+        }
+      };
+      window.arcadeLoading(0);
       var canvas = document.querySelector("#unity-canvas");
       ArcadeLabResolution(canvas,document.querySelector("#unity-resolution"));
 
@@ -78,14 +115,14 @@
       }
 
       var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/ShelfGuide-Dev34-Event.loader.js";
+      var loaderUrl = buildUrl + "/TV-Dev34-Preview.loader.js";
       var config = {
         arguments: [],
         matchWebGLToCanvasSize: false,
         devicePixelRatio: 1,
-        dataUrl: buildUrl + "/ShelfGuide-Dev34-Event.data.unityweb",
-        frameworkUrl: buildUrl + "/ShelfGuide-Dev34-Event.framework.js.unityweb",
-        codeUrl: buildUrl + "/ShelfGuide-Dev34-Event.wasm.unityweb",
+        dataUrl: buildUrl + "/TV-Dev34-Preview.data.unityweb",
+        frameworkUrl: buildUrl + "/TV-Dev34-Preview.framework.js.unityweb",
+        codeUrl: buildUrl + "/TV-Dev34-Preview.wasm.unityweb",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "The Late Lab",
         productName: "ArcadeLab",
@@ -136,7 +173,7 @@
         canvas.style.height = "1080px";
       }
 
-      document.querySelector("#unity-loading-bar").style.display = "block";
+
 
       // Only content-hashed scene bundles can be reused without revalidation.
       config.cacheControl = url => /_[0-9a-f]{32}\.bundle(?:[?#]|$)/i.test(url) ? 'immutable' :
@@ -147,15 +184,16 @@
         loaderUrl+='?fresh='+Date.now();
       }
       var script = document.createElement("script");
-      script.onerror = () => recovery.failed();
+      script.onerror = () => {window.arcadeLoading(-1); recovery.failed();};
       script.src = loaderUrl;
       script.onload = () => {
         createUnityInstance(canvas, config, (progress) => {
           recovery.progress();
-          document.querySelector("#unity-progress-bar-full").style.width = 100 * progress + "%";
+          window.arcadeLoading(90 * progress);
+          if (progress >= 0.98) window.arcadePrimeMenu?.();
               }).then((unityInstance) => {
                 recovery.ready(unityInstance);
-                document.querySelector("#unity-loading-bar").style.display = "none";
+                window.arcadeLoading(92);
                 // A gesture on a phone cannot unlock the TV browser's audio context.
                 // Unity 6000.6 resumes its audio on the TV window's mousedown/touchstart.
                 const sound = document.querySelector("#unity-sound-button");
@@ -166,7 +204,7 @@
                 };
 
               }).catch((message) => {
-                recovery.failed();
+                window.arcadeLoading(-1); recovery.failed();
               });
             };
 

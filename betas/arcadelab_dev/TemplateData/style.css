@@ -4,10 +4,22 @@ body { padding: 0; margin: 0 }
 #unity-container.unity-mobile { position: fixed; width: 100%; height: 100% }
 #unity-canvas { background: #231F20 }
 .unity-mobile #unity-canvas { width: 100%; height: 100% }
-#unity-loading-bar { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: none }
-#unity-logo { width: 154px; height: 130px; background: url('unity-logo-dark.png') no-repeat center }
-#unity-progress-bar-empty { width: 141px; height: 18px; margin-top: 10px; margin-left: 6.5px; background: url('progress-bar-empty-dark.png') no-repeat center }
-#unity-progress-bar-full { width: 0%; height: 18px; margin-top: 10px; background: url('progress-bar-full-dark.png') no-repeat center }
+#unity-loading-bar {
+  position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+  width:min(68vw,720px); padding:clamp(18px,4vw,50px); box-sizing:border-box;
+  font:bold clamp(16px,2vw,26px)/1.25 system-ui,sans-serif; color:#fff1ce;
+  border:3px solid #fff1ce; border-radius:22px; box-shadow:0 9px #090e20; background:#14243a;
+}
+#unity-loading-bar strong {font:900 clamp(22px,5vw,64px)/1 system-ui,sans-serif;letter-spacing:.04em;color:#ffcb54}
+.load-status {display:flex;justify-content:space-between;margin:1.25em 0 .55em}
+#load-value {color:#85edda;font-variant-numeric:tabular-nums}
+#unity-progress-bar-empty {height:clamp(12px,1.6vw,21px);border-radius:20px;background:#36465a;overflow:hidden;position:relative}
+#unity-progress-bar-full {height:100%;background:#65dfc6;border-radius:20px;width:0%;transition:width .18s}
+#unity-progress-bar-empty::after {content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,#ffffff55 50%,transparent 60%);animation:glide 1.6s infinite linear}
+@keyframes glide {from{transform:translateX(-65%)}to{transform:translateX(65%)}}
+@media(prefers-reduced-motion:reduce){#unity-progress-bar-empty::after{animation:none}}
+#load-retry {background:#ffcb54;color:#14243a;border:none;border-radius:8px;padding:.45em 1em;font:inherit;cursor:pointer}
+.load-failed #unity-progress-bar-empty,.load-failed #load-value {display:none}
 #unity-footer { position: relative }
 .unity-mobile #unity-footer { display: none }
 #unity-logo-title-footer { float:left; width: 102px; height: 38px; background: url('unity-logo-title-footer.png') no-repeat center }
