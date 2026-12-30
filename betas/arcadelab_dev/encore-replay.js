@@ -37,7 +37,7 @@ function eligible(song){
   if(song.mask!==null)return song.mask;
   const singers=song.tracks.filter(t=>t.count>=RATE*.2);
   if(!singers.length)return song.mask=0;
-  if(singers.length<2||![1,3].includes(song.mode)||!['classic','choir'].includes(song.style))return song.mask=4;
+  if(singers.length<2||![1,3,4,5,6].includes(song.mode)||!['classic','choir'].includes(song.style))return song.mask=4;
   const occupied=new Uint8Array(Math.ceil(song.length*RATE/FRAME));
   let shared=0;
   for(const t of singers)for(const b of t.blocks)

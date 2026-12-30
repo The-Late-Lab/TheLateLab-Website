@@ -147,7 +147,7 @@ for (const game of ['arcadelab_dev', 'tellastory_dev', 'onceuponanote']) {
     if (file.isDirectory()) continue;
     const encoreBacking = game === 'arcadelab_dev' &&
       path.relative(dir, file.parentPath) === path.join('StreamingAssets', 'Encore') &&
-      /^[012]\.mp3$/.test(file.name);
+      /^[012456]\.mp3$/.test(file.name);
     if (!file.isFile() || (!encoreBacking && !/\.(?:html|js|mjs|css|png|jpg|ico|json|bin|hash|bundle|unityweb|mp4)$/.test(file.name)))
       throw Error('Unexpected preview file: ' + file.name);
     const src = path.join(file.parentPath, file.name);
