@@ -22,7 +22,7 @@
 </svg>
 <header><div class="wrap top">
 <a class="brand" href="/"><img src="../assets/studio/potion_09_green.png" width="34" height="34" alt="">The Late Lab <span>/ Learn</span></a>
-<nav aria-label="Curso"><a href="curso-eafit-2027-1.pdf" data-page="1">Diapositivas</a><a href="#proyectos">Proyectos</a><a href="#calendario">Calendario</a></nav>
+<nav aria-label="Curso"><a href="#clases">Clases</a><a href="#proyectos">Proyectos</a><a href="#calendario">Calendario</a></nav>
 </div></header>
 <main>
 <section class="intro" id="material">
@@ -31,7 +31,7 @@
 <p class="eyebrow">Universidad EAFIT <span>/</span> <b id="period">CS0297</b></p>
 <h1>Producción de experiencias inmersivas <em>y videojuegos</em></h1>
 <p class="lead">¿Cómo se pasa de una idea a un juego que alguien pueda probar? En este curso van a diseñar, programar y publicar dos juegos en equipo.</p>
-<div class="actions"><a class="primary" data-page="1" href="curso-eafit-2027-1.pdf"><svg><use href="#screen"/></svg>Ver diapositivas</a><a class="download" href="curso-eafit-2027-1.pdf" download><svg><use href="#down"/></svg>Descargar PDF</a></div>
+<div class="actions"><a class="primary" data-page="1" href="curso-eafit-2027-1.pdf"><svg><use href="#screen"/></svg>Presentación del curso</a><a class="download" href="curso-eafit-2027-1.pdf" download><svg><use href="#down"/></svg>Descargar PDF</a></div>
 </div>
 <figure id="proyectos">
 <div class="player">
@@ -41,6 +41,31 @@
 <figcaption><strong>Juegos de estudiantes</strong><span>2025 — 2026</span></figcaption>
 <div class="chapters" hidden><button data-sec="4">Guiados</button><button data-sec="34">Finales</button><button data-sec="54">Taw Breaker</button><button data-sec="66">Opossum Atelier</button></div>
 </figure></div></section>
+<section id="clases" class="wrap lessons" aria-labelledby="lessonsHeading">
+<p class="eyebrow">Proyecto guiado <span>/</span> Semana 1</p>
+<h2 id="lessonsHeading">Diseño de juegos y niveles</h2>
+<div class="lessonGrid">
+<article>
+<a href="juegos/diseno-de-juegos.pdf" class="preview" data-page="1" data-deck="juegos" aria-label="Abrir Diseño de juegos"><img loading="lazy" width="1280" height="720" src="juegos/portada.jpg" alt="Dos jugadores se preparan para activar las placas de Bound Together."></a>
+<h3><span>01</span> Diseño de juegos</h3>
+<p>¿Qué decide el jugador? Cambien una regla del triqui y prueben cómo se coordina una pareja cuando solo tiene cuatro segundos.</p>
+<div class="lessonActions"><a href="juegos/diseno-de-juegos.pdf" data-deck="juegos" data-page="1">Ver 12 diapositivas <svg><use href="#arrow"/></svg></a>
+<a href="juegos/diseno-de-juegos.pdf" download aria-label="Descargar PDF de diseño de juegos"><svg><use href="#down"/></svg> PDF</a></div>
+</article>
+<article>
+<a href="niveles/diseno-de-niveles.pdf" class="preview" data-page="1" data-deck="niveles" aria-label="Abrir Diseño de niveles"><img loading="lazy" width="1280" height="720" src="niveles/portada.jpg" alt="Las dos salas y el pasillo central de The Last Thief vistos desde arriba."></a>
+<h3><span>02</span> Diseño de niveles</h3>
+<p>¿Cabe la misión en un minuto? Organicen el recorrido en un beat chart, dibujen el mapa a escala y pruébenlo en Unity.</p>
+<div class="lessonActions"><a href="niveles/diseno-de-niveles.pdf" data-deck="niveles" data-page="1">Ver 13 diapositivas <svg><use href="#arrow"/></svg></a>
+<a href="niveles/diseno-de-niveles.pdf" download aria-label="Descargar PDF de diseño de niveles"><svg><use href="#down"/></svg> PDF</a></div>
+</article>
+</div>
+<div class="practice">
+<div><h3>Beat chart de un minuto</h3><p>Comparen el tiempo previsto con el que tardó otra persona. Anoten dónde se detuvo y qué cambiarían.</p></div>
+<div class="lessonActions"><a data-deck="niveles" data-page="5" href="niveles/diseno-de-niveles.pdf#page=5">Ver ejemplo <svg><use href="#arrow"/></svg></a>
+<a download href="niveles/beat-chart.csv"><svg><use href="#down"/></svg> Plantilla CSV</a></div>
+</div>
+</section>
 <section class="wrap schedule" id="calendario">
 <div class="heading"><div><p class="eyebrow">CS0297 <span>/</span> <span id="group"></span></p><h2>Calendario del semestre</h2></div>
 <a class="outside" href="https://www.eafit.edu.co/calendario-academico" target="_blank" rel="noopener">Calendario de EAFIT ↗</a></div>
@@ -79,6 +104,6 @@
 <dialog aria-label="Presentación del curso" id="viewer">
 <div class="toolbar"><span id="pos" aria-live="polite"></span><button id="textView" aria-pressed="false">Leer texto</button><button id="full" aria-label="Pantalla completa">⛶</button><button id="close" aria-label="Cerrar">×</button></div>
 <div class="stage"><img id="slide" alt=""><div id="transcript" hidden></div></div>
-<div class="toolbar"><button id="prev"><svg><use href="#arrow"/></svg> Anterior</button><a href="curso-eafit-2027-1.pdf" target="_blank" rel="noopener">PDF ↗</a><button id="playReel" hidden>Ver video ▶</button><button id="next">Siguiente <svg><use href="#arrow"/></svg></button></div>
+<div class="toolbar"><button id="prev"><svg><use href="#arrow"/></svg> Anterior</button><a id="openPdf" href="curso-eafit-2027-1.pdf" target="_blank" rel="noopener">PDF ↗</a><button id="finish" hidden>Terminar</button><button id="playReel" hidden>Ver video ▶</button><button id="next">Siguiente <svg><use href="#arrow"/></svg></button></div>
 </dialog>
 </body></html>

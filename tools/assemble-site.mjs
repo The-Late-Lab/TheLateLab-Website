@@ -39,6 +39,10 @@ for (const file of [
   'index.html', 'curso.css', 'curso.js', 'curso-eafit-2027-1.pdf',
   'ciudad.png', 'taw-breaker.jpg', 'proyectos-eafit-2025-2026.mp4', 'proyectos.vtt',
   ...Array.from({length: 10}, (_, i) => 'slides/' + (i + 1) + '.png'),
+  'juegos/diseno-de-juegos.pdf', 'juegos/portada.jpg',
+  'niveles/diseno-de-niveles.pdf', 'niveles/portada.jpg', 'niveles/beat-chart.csv',
+  ...Array.from({length: 12}, (_, i) => 'juegos/' + (i + 1) + '.png'),
+  ...Array.from({length: 13}, (_, i) => 'niveles/' + (i + 1) + '.png'),
   ...['montserrat', 'inter', 'jetbrains-mono'].flatMap(font =>
     ['fonts/' + font + '.woff2', 'fonts/' + font + '-LICENSE.txt']),
 ]) {

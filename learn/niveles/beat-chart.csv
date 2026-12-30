@@ -1,0 +1,6 @@
+﻿Momento,Inicio previsto (s),Fin previsto (s),Objetivo,Acción,Señal de avance,Tiempo real del tramo (s),¿Dónde se detuvo?,Siguiente cambio
+1,0,10,Buscar la llave,Acercarse y usar E,Cambia la misión,,,
+2,10,25,Pasar al guardia,Esperar o distraer,El guardia se aleja,,,
+3,25,35,Anular la alarma,Usar el panel,Se abre el paso,,,
+4,35,45,Robar la reliquia,Abrir el cofre,Se activa la salida,,,
+5,45,60,Volver al inicio,Evitar la patrulla,Fin del recorrido,,,

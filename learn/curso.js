@@ -43,6 +43,39 @@ const texts = [
   "¿Qué preguntas tienen?\nAntes de ver los juegos de otros semestres\n01   ¿Qué les gustaría aprender a hacer en Unity?\n02   ¿Qué dudas tienen sobre los equipos, los roles o las entregas?\n03   Si dos personas trabajan en la misma mecánica, ¿cómo mostrarían lo que hizo cada una?\nPara el video   Elijan un juego y piensen qué parte podrían construir en cinco semanas.",
   "Proyectos de\nsemestres anteriores\nVer el video en thelatelab.com/learn/"
 ];
+const decks = {
+  curso: {title:'Presentación del curso', pdf:'curso-eafit-2027-1.pdf', dir:'slides', pages:texts},
+  juegos: {title:'Diseño de juegos', pdf:'juegos/diseno-de-juegos.pdf', dir:'juegos', pages:[
+  "Diseño de juegos\n¿Qué decide el jugador?\n\nEAFIT   /   CS0297   /   Diseño de gameplay",
+  "El guardia\n\n¿Cuándo cruzarían?\nLa alarma está al fondo. Un guardia vigila el paso y ya sospecha que hay alguien cerca.\nPueden esperar, avanzar agachados o distraerlo con un ruido.\n¿Qué mirarían antes de moverse?\n\nThe Last Thief   /   Sospecha al 4 %\n\nEl guardia lleva un signo de interrogación y el jugador espera al otro lado de una pared. El indicador marca un 4 % de sospecha.",
+  "¿Qué hace quien diseña el gameplay?\n\nDefine las reglas\nCorrer permite avanzar más rápido y hace ruido. Si un guardia lo oye, se acerca a investigar.\n¿Qué se gana y qué se arriesga?\n\nDecide cómo explicarlas\nEl jugador ve un signo de interrogación sobre el guardia. El indicador de sospecha le permite anticipar la persecución.\n¿Qué entendería si apagara el sonido?\n\nDe la idea a la prueba\nQueremos que el jugador se sienta en peligro. ¿Cómo distinguirían a alguien que espera el momento de cruzar de alguien que no entiende el control?",
+  "Una regla distinta\n\nJuegan las X\nEn el triqui clásico, las X ganan si ocupan la esquina superior derecha.\nAhora solo se permiten tres fichas por persona. Antes de jugar la cuarta, se retira la más antigua de ese color.\nSi sale la X marcada, ¿todavía ganan con esa jugada?\n\nTriqui   /   X₁ es la primera ficha que se retira\n\nTablero por filas. Arriba, X más antigua, X y casilla propuesta. En el centro, casilla libre, O y O. Abajo, O, casilla libre y X.",
+  "¿Cómo cambia la estrategia?\n\nEn el triqui clásico\nLa esquina completa la fila superior. El jugador solo tiene que identificar la casilla que le falta.\nEl turno termina con tres X en línea.\n\nCon tres fichas por persona\nLa X de arriba a la izquierda desaparece. Ocupar la esquina superior derecha deja dos X en la fila.\nAhora importa el orden de las jugadas.\n\nPrueba en parejas\nJueguen dos rondas. En la segunda marquen la próxima ficha que saldrá. ¿Cuántas veces preguntaron de quién era el turno o qué ficha debían retirar?",
+  "El ciclo de juego\n\nObservar, elegir y actuar\nLas raíces bloquean el camino. El jugador reconoce el obstáculo, elige fuego y lanza el hechizo.\nLas raíces se queman y dejan el paso libre. La siguiente barrera exige volver a elegir.\n¿Qué indicaría que el hechizo fue incorrecto?\n\nElemental Trial   /   Una regla que se puede repetir\n\nUna barrera de raíces rodea un núcleo verde. El jugador tiene seleccionado el hechizo de fuego.",
+  "Cooperación\n\nLa primera sala\nHay dos placas y dos jugadores. Cada persona tiene que ocupar una placa para abrir el paso.\nAntes de avanzar, fíjense en los colores, la posición y los símbolos de cada placa.\n¿Qué parte de la regla se entiende sin leer?\n\nBound Together   /   Dos placas de entrada\n\nLos dos jugadores empiezan juntos. La placa azul está a la izquierda y la naranja a la derecha.",
+  "Sincronización\n\nLa siguiente decisión\nAhora deben activar los dos pulsos con una diferencia máxima de cuatro segundos.\nUno ya se activó. Su compañero sigue al otro lado del muro.\nSi la pareja falla, ¿cambiarían el tiempo o la señal?\n\nBound Together   /   Un intento a contrarreloj\n\nLa pantalla se divide. El segundo jugador ya está sobre su placa y el primero aún debe llegar a la suya.",
+  "¿Cómo se prueba una regla?\n\nPrimera partida\nObserven a una pareja nueva. Anoten cuándo activa el primer pulso, cuándo reacciona la otra persona y cuándo vence el tiempo.\n¿Vieron que el reloj había empezado?\n\nSegunda versión\nMantengan los cuatro segundos. Muestren la cuenta regresiva junto a ambas placas y prueben con otra pareja.\n¿Empezaron a coordinarse antes?\n\nCómo interpretar el resultado\nSi reconocen la señal y aun así no alcanzan la placa, midan el recorrido. Una prueba orienta el siguiente cambio. Repítanla con más parejas.",
+  "El género orienta la decisión\n\nSigilo\nUna sala tiene dos salidas y un guardia. Si la meta es escapar sin ser visto, interesa saber hacia dónde mira y cuándo gira.\n¿Cuándo conviene arriesgarse?\n\nExploración\nUsen la misma sala. Retiren el guardia y dejen una pista sonora detrás de una puerta. Ahora hay que decidir qué ruta investigar.\n¿Por qué tomarían el camino largo?\n\nAlcance para cinco semanas\nElijan una experiencia, una decisión que se pueda repetir y un referente. Expliquen qué tomarían de ese juego y qué dejarían por fuera.",
+  "Un documento de diseño de una página\n\nLa propuesta\nPara dos personas en el mismo computador. Deben abrir una compuerta antes de que se apague la primera placa.\nLa experiencia buscada es coordinación.\n\nLa regla que vamos a probar\nEl primer pulso inicia un reloj de cuatro segundos. Si el otro llega a tiempo, la puerta se abre. Si falla, pueden reintentar.\nObserven si se avisan antes de pulsar.\n\nQué registrar en el GDD\nAnoten el objetivo, los controles, la regla, cómo se comunica el resultado y qué van a medir. Después de la prueba, registren el cambio y el motivo.",
+  "Taller de diseño\n\nDiseñen una decisión para el proyecto guiado\n01   Escojan un público y una situación. ¿Qué quiere conseguir el jugador y qué puede perder?\n02   Escriban una regla que se pueda representar en papel. Prueben una ronda con un compañero.\n03   Cambien una sola condición. Repitan la ronda y comparen qué decidió hacer el jugador.\nResultado   Una página con la propuesta, la regla, un boceto y una observación de la prueba. Usen esa decisión para diseñar el primer nivel."
+]},
+  niveles: {title:'Diseño de niveles', pdf:'niveles/diseno-de-niveles.pdf', dir:'niveles', pages:[
+  "Diseño de niveles\nDel ritmo al espacio\n\nEAFIT   /   CS0297   /   Level design",
+  "La primera pista\n\n¿Qué ven primero?\nEl personaje empieza junto al círculo verde. La llave brilla unos pasos más adelante.\nImaginen que quitamos el texto de la esquina superior izquierda.\n¿Hacia dónde caminarían y qué les hizo elegir ese rumbo?\n\nThe Last Thief   /   Entrada de la primera sala\n\nLa llave dorada brilla al norte del punto de inicio verde en la primera sala.",
+  "¿Qué significa «nivel» en este taller?\n\nUn espacio que se juega\nEn este nivel hay dos salas unidas por un pasillo. Al entrar, el jugador busca una llave. Al volver, necesita llegar a la salida.\nUn mismo lugar puede tener dos usos.\n\nUna secuencia de decisiones\nEl diseño de gameplay define qué ocurre si nos ve un guardia. El diseño de niveles decide desde dónde podemos verlo y dónde hay refugio.\n¿Qué cambia si movemos el refugio?\n\nOtros usos de la palabra\nUn personaje puede subir de nivel sin salir de una sala. Una misma sala también puede tener varias oleadas. Para el ejercicio, dibujen el recorrido jugable.",
+  "Antes del mapa, el beat chart\n\n¿Qué es un beat?\nUn momento en el que cambia la tarea, la información o la presión. Encontrar la llave cambia lo que el jugador puede hacer.\n¿Qué puede hacer ahora?\n\n¿Cómo se organiza?\nUsen una fila por momento. Escriban el objetivo, la acción, la señal de éxito y el tiempo que esperan que tome.\n¿Cómo sabrán si se entendió?\n\nEl ritmo se puede probar\nAlternen observación, riesgo y descanso. Los tiempos son una primera hipótesis. Después de jugar, comparen lo previsto con lo que ocurrió.",
+  "Beat chart · Un recorrido de un minuto\n\nTiempo · Objetivo · Acción · Señal de avance\n\n0–10 s · Buscar la llave · Acercarse y usar E · Cambia la misión\n\n10–25 s · Pasar al guardia · Esperar o distraer · El guardia se aleja\n\n25–35 s · Anular la alarma · Usar el panel · Se abre el paso\n\n35–45 s · Robar la reliquia · Abrir el cofre · Se activa la salida\n\n45–60 s · Volver al inicio · Evitar la patrulla · Fin del recorrido\n\nTiempos propuestos para la prueba\nReservamos 60 segundos en total. Si alguien tarda 30 segundos en encontrar la llave, ¿qué observarían antes de moverla?",
+  "Del papel al mapa\n\n¿Dónde ocurre cada momento?\nEn este plano, el inicio verde está a la derecha. La llave está en la primera sala y la alarma, en el paso violeta.\nLa reliquia está a la izquierda. Después hay que regresar a la entrada.\n¿Qué tramos se recorren dos veces?\n\nThe Last Thief   /   Cada casilla mide 5 × 5 m\n\nOcho columnas de cinco metros. Dos salas de tres por cuatro casillas se unen por un paso central de dos por dos. Se empieza en la derecha y se regresa tras llegar a la izquierda.",
+  "¿Cabe el recorrido en un minuto?\n\nDistancia\nEl eje largo ocupa ocho casillas. Del centro de la primera al centro de la última hay siete intervalos de 5 m. Eso da 35 m.\nDe borde a borde son 40 m.\n\nTiempo\nSi el personaje se mueve a 5 m/s, recorrer 35 m en línea recta toma 7 s. La ida y el regreso sumarían 14 s sin pausas.\n¿Cuánto tiempo queda para decidir?\n\nEjemplo de cálculo\nLa velocidad de 5 m/s es un supuesto. Midan el trayecto real con el personaje del kit. Incluyan giros, esperas y desvíos.",
+  "Prueba a escala\n\nDel dibujo al recorrido\nEn LevelSketch, pinten el piso y marquen inicio, objetivo, riesgos y bordes. Generen el Quad a 0,01 m sobre el piso.\nEl collider cubre todo el rectángulo. Sigan el dibujo y simulen las interacciones.\n¿En qué punto se detendrían a mirar?\n\nLevelSketch   /   Recorrido sobre un plano de práctica\n\nEn un plano de práctica, el personaje se encuentra cerca del inicio verde y tiene dos casillas rojas delante. El dibujo sirve para medir el recorrido.",
+  "ProBuilder\n\nMarquen solo las esquinas\nEn vista superior, tracen el contorno con PolyShape a Y = 0 y snap de 5 m. Cierren en el primer punto.\nCambien el snap a 1 m. Con Shift extruyan 3 m hacia arriba y luego 3 m hacia abajo.\n¿Quedaron pasos libres y paredes sin techo?\n\nPrototipo   /   Prueben el nivel con sus colisiones\n\nDos salas de muros simples sin techo, con obstáculos en cada sala y un pasillo estrecho entre ellas.",
+  "Muros y esquinas\n\nLa línea de visión\nUna esquina puede ocultar al guardia hasta que el jugador ya esté expuesto. Una abertura permite anticipar la patrulla.\nPrueben dos posiciones para el obstáculo junto al pasillo.\n¿Desde dónde se ve el peligro por primera vez?\n\nMódulos de 5 m   /   Comprueben la vista del jugador\n\nEl contorno del prototipo se conserva al reemplazar la geometría inicial por pisos de madera y paredes modulares.",
+  "El regreso\n\nLa misma sala, otra meta\nAl volver con la reliquia, el jugador ya conoce la sala. La salida está abierta y el guardia sigue patrullando.\nEl refugio permite esperar antes de cruzar. La ruta más corta puede ser la más arriesgada.\n¿Qué harían para que el regreso se sienta distinto?\n\nThe Last Thief   /   Regreso a la entrada\n\nEl jugador se oculta junto a un arbusto mientras el guardia investiga un ruido durante el regreso.",
+  "La prueba final\n\n¿Qué se sigue entendiendo?\nCon el arte y las luces, vuelvan a buscar el inicio, los refugios y la alarma. Prueben desde la cámara del jugador.\nSi alguien confunde una lámpara con la meta, observen qué le llamó la atención.\n¿Cambiarían la luz, la silueta o la ubicación?\n\nArte e iluminación   /   Comparen con el plano inicial\n\nLa vista elevada de las dos salas muestra cómo la luz cálida de las lámparas compite con las señales de los objetivos.",
+  "Taller de nivel\n\nUn compañero juega sin recibir instrucciones\n01   Entreguen un beat chart y un mapa en vista superior. Incluyan escala, leyenda, inicio, objetivo, obstáculos y ruta.\n02   Recorran el Quad en Unity. Midan el tiempo y anoten dónde se detuvo el jugador o pidió ayuda.\n03   Muevan un elemento del mapa y repitan la prueba. Comparen el tiempo y la ruta con los del primer intento.\nResultado   Suban al repositorio el mapa y el beat chart. Compartan un video corto del recorrido y expliquen qué cambiaron."
+]}
+};
+let activeDeck = decks.curso;
 let page = 1;
 function playVideo(time) {
   player.controls = true;
@@ -64,25 +97,41 @@ player.addEventListener('timeupdate', () => {
 });
 player.addEventListener('ended', () => { start.hidden = false; player.controls = false; });
 function display(n) {
-  page = Math.max(1, Math.min(n, texts.length));
-  byId('pos').textContent = String(page).padStart(2,'0') + ' / ' + texts.length;
-  byId('slide').src = 'slides/' + page + '.png';
-  byId('slide').alt = texts[page-1];
-  byId('transcript').textContent = texts[page-1];
+  const {pages,dir}=activeDeck;
+  page = Math.max(1, Math.min(n, pages.length));
+  byId('pos').textContent = String(page).padStart(2,'0') + ' / ' + pages.length;
+  byId('slide').src = dir + '/' + page + '.png';
+  byId('slide').alt = pages[page-1];
+  byId('transcript').textContent = pages[page-1];
   byId('transcript').scrollTop = 0;
   byId('prev').disabled = page === 1;
-  byId('next').hidden = page === texts.length;
-  byId('playReel').hidden = page !== texts.length;
+  byId('next').hidden = page === pages.length;
+  byId('playReel').hidden = page !== pages.length || activeDeck !== decks.curso;
+  byId('finish').hidden = page !== pages.length || activeDeck === decks.curso;
+}
+function openDeck(key, n) {
+  player.pause();
+  activeDeck=decks[key];
+  viewer.setAttribute('aria-label',activeDeck.title);
+  byId('openPdf').href=activeDeck.pdf;
+  if (!byId('transcript').hidden) byId('textView').click();
+  display(n);
+  if(!viewer.open) viewer.showModal();
 }
 if (typeof viewer.showModal === 'function') {
   document.querySelectorAll('[data-page]').forEach(a => a.addEventListener('click', event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey) return;
     event.preventDefault();
-    player.pause();
-    display(Number(a.dataset.page));
-    viewer.showModal();
+    openDeck(a.dataset.deck || 'curso', Number(a.dataset.page));
   }));
+  function linkedLesson(){
+    const lesson = {'#diseno-de-juegos':'juegos','#diseno-de-niveles':'niveles','#beat-chart':'niveles'}[location.hash];
+    if (lesson) openDeck(lesson, location.hash==='#beat-chart'?5:1);
+  }
+  window.addEventListener('hashchange',linkedLesson);
+  window.addEventListener('DOMContentLoaded',linkedLesson);
 }
+byId('finish').onclick=()=>viewer.close();
 byId('playReel').onclick = () => {
   viewer.close();
   player.scrollIntoView({block:'center'});
@@ -112,6 +161,10 @@ byId('full').onclick = async () => {
 };
 viewer.addEventListener('close', () => {
   if (document.fullscreenElement === document.documentElement) document.exitFullscreen();
+  if (['#diseno-de-juegos','#diseno-de-niveles','#beat-chart'].includes(location.hash)){
+    history.replaceState(null,'','#clases');
+    byId('clases').scrollIntoView();
+  }
 });
 
 // UTC sirve como representación de días enteros, sin conversiones de zona al mostrar fechas.

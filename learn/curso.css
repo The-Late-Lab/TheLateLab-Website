@@ -121,3 +121,23 @@ li button{font-size:13px}.resourceLinks{display:grid}
 #textView{font-size:12px}li time,.period{font-size:12px}.toolbar{gap:10px;padding:6px 10px;font-size:13px}.facts p{font-size:14px}}
 @media(orientation:landscape) and (max-height:520px){.toolbar{padding-block:0}.stage{max-height:calc(100dvh - 81px)}dialog{width:min(99vw,calc((100dvh - 81px)*16/9))}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
+.lessons{padding:54px 0 0}
+.lessonGrid{display:grid;grid-template-columns:1fr 1fr;gap:4%;margin:30px 0 38px}
+.lessonGrid article{display:flex;flex-direction:column;min-width:0}
+.preview{display:block;overflow:hidden;border-radius:8px;background:#101319;line-height:0}
+.preview:hover{box-shadow:0 0 0 2px var(--mint)}
+.preview img{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
+.lessons h3{font-size:clamp(21px,2vw,27px);line-height:1.25;margin:23px 0 9px}
+.lessons h3 span{font:600 .73em JetBrains,monospace;color:var(--mint);margin-right:5px;vertical-align:2px}
+.lessons article p,.practice p{font-size:16px;color:var(--sub);max-width:59ch}
+.lessonActions,.lessonActions a,.practice{display:flex;align-items:center;gap:9px}
+.lessonActions{gap:14px 25px;flex-wrap:wrap;font-size:15px;font-weight:600}
+article .lessonActions{margin-top:auto;padding-top:20px}
+.lessonActions a{min-height:40px}
+.lessonActions a:hover{text-decoration:underline;text-underline-offset:4px}
+.lessonActions a:first-child,.lessonActions svg,#finish{color:var(--mint)}
+.practice{border-block:1px solid var(--line);justify-content:space-between;gap:20px;padding:26px 0}
+.practice h3{font-size:21px;margin:0 0 6px}
+.practice .lessonActions{flex-shrink:0}
+@media(max-width:850px){.lessonGrid{grid-template-columns:1fr;gap:36px}.practice{align-items:start;flex-direction:column;gap:12px}.lessons{padding-top:38px}}
+@media(max-width:595px){.lessonActions{font-size:14px;gap:7px 16px}.lessons article p,.practice p{font-size:15px}.lessonGrid{margin:22px 0}.lessons h3{margin-top:17px}.practice h3{margin-top:0}article .lessonActions{padding-top:10px}}
