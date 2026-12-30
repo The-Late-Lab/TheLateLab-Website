@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#191c23">
 <meta name="robots" content="noindex,follow">
-<title>Producción de experiencias inmersivas y videojuegos · EAFIT 2027-1</title>
+<title>Producción de experiencias inmersivas y videojuegos · EAFIT</title>
 <meta name="description" content="CS0297 · Diapositivas, proyectos de estudiantes y calendario del curso en la Universidad EAFIT.">
 <meta property="og:image" content="https://thelatelab.com/learn/taw-breaker.jpg">
 <link rel="icon" href="../assets/studio/potion_09_green.png">
@@ -28,9 +28,9 @@
 <section class="intro" id="material">
 <div class="wrap hero">
 <div>
-<p class="eyebrow">Universidad EAFIT <span>/</span> 2027-1</p>
+<p class="eyebrow">Universidad EAFIT <span>/</span> <b id="period">CS0297</b></p>
 <h1>Producción de experiencias inmersivas <em>y videojuegos</em></h1>
-<p class="lead">Del primer mapa en Unity a un juego publicado en la web. Dos proyectos, con pruebas de juego y entregas en equipo.</p>
+<p class="lead">¿Cómo se pasa de una idea a un juego que alguien pueda probar? En este curso van a diseñar, programar y publicar dos juegos en equipo.</p>
 <div class="actions"><a class="primary" data-page="1" href="curso-eafit-2027-1.pdf"><svg><use href="#screen"/></svg>Ver diapositivas</a><a class="download" href="curso-eafit-2027-1.pdf" download><svg><use href="#down"/></svg>Descargar PDF</a></div>
 </div>
 <figure id="proyectos">
@@ -42,29 +42,43 @@
 <div class="chapters" hidden><button data-sec="4">Guiados</button><button data-sec="34">Finales</button><button data-sec="54">Taw Breaker</button><button data-sec="66">Opossum Atelier</button></div>
 </figure></div></section>
 <section class="wrap schedule" id="calendario">
-<div class="heading"><div><p class="eyebrow">CS0297 <span>/</span> Grupo 2582</p><h2>Calendario del semestre</h2></div>
+<div class="heading"><div><p class="eyebrow">CS0297 <span>/</span> <span id="group"></span></p><h2>Calendario del semestre</h2></div>
 <a class="outside" href="https://www.eafit.edu.co/calendario-academico" target="_blank" rel="noopener">Calendario de EAFIT ↗</a></div>
-<div class="facts"><p><svg><use href="#date"/></svg>19 de enero – 11 de mayo de 2027</p><p>Martes · 6:00 a 9:00 a. m.</p><p><svg><use href="#place"/></svg>El Poblado · Bloque 38 · MediaLab 206</p></div>
-<div class="timeline"><div class="summary"><h3>Proyecto guiado <b>50 %</b></h3>
-<p>Plan de las primeras cinco clases. Empiezan con una idea individual y forman equipos de tres en la segunda clase.</p>
-<a data-page="10" href="curso-eafit-2027-1.pdf#page=10">Primera actividad <svg><use href="#arrow"/></svg></a></div>
-<ol>
-<li><time datetime="2027-01-19">19 ENE</time><div><strong>Diseño individual</strong><p>Repositorio, beat chart y mapa a escala.</p></div></li>
-<li><time datetime="2027-01-26">26 ENE</time><div><strong>Primer recorrido</strong><p>Equipo, escenario e interacciones en Unity.</p></div></li>
-<li><time datetime="2027-02-02">02 FEB</time><div><strong>Integración</strong><p>Una versión web jugable de principio a fin.</p></div></li>
-<li><time datetime="2027-02-09">09 FEB</time><div><strong>Pruebas cruzadas</strong><p>Otro equipo prueba el juego sin instrucciones.</p></div></li>
-<li><time datetime="2027-02-16">16 FEB</time><div><strong>Entrega y evaluación cruzada</strong><p>Juego web, página, video y evidencia individual.</p></div></li>
-</ol></div>
-<div class="timeline"><div class="summary"><h3>Proyecto final <b>50 %</b></h3><p>La nota del equipo se multiplica por el cumplimiento individual de los compromisos acordados.</p>
-<a data-page="8" href="curso-eafit-2027-1.pdf#page=8">Ver ejemplo de cálculo <svg><use href="#arrow"/></svg></a></div>
-<ol><li><span class="period">FEB – MAY</span><div><strong>Producción y seguimiento</strong><p>Preentrega del 20 % y entrega del 30 %. Las fechas de entrega se confirmarán en clase.</p></div></li>
-<li><time datetime="2027-05-11">11 MAY</time><div><strong>Última clase programada</strong><p>Fin de las sesiones del grupo 2582.</p></div></li></ol>
-</div></section>
+<div class="facts">
+<p><svg><use href="#date"/></svg><span id="range"></span></p>
+<p id="hours"></p>
+<p><svg><use href="#place"/></svg><span id="room"></span></p>
+</div>
+<noscript>Activen JavaScript para consultar las semanas y entregas del curso.</noscript>
+<div class="planner" hidden>
+  <div>
+    <div class="monthbar">
+      <button id="earlier" aria-label="Mes anterior"><svg><use href="#arrow"/></svg></button>
+      <h3 id="month" aria-live="polite"></h3>
+      <button id="later" aria-label="Mes siguiente"><svg><use href="#arrow"/></svg></button>
+    </div>
+    <div id="monthGrid" aria-labelledby="month"></div>
+    <div class="legend"><span>Clase</span><span>Entrega</span><span>Receso</span></div>
+    <p id="selection" role="status"></p>
+  </div>
+  <div class="agenda">
+    <div class="filters" role="group" aria-label="Mostrar en la agenda">
+      <button id="monthly" aria-pressed="true">Este mes</button>
+      <button id="term" aria-pressed="false">Semestre</button>
+      <button id="due" aria-pressed="false">Entregas</button>
+    </div>
+    <ol id="events" aria-label="Semanas y actividades"></ol>
+  </div>
+</div>
+<div class="resourceLinks"><a data-page="4" href="curso-eafit-2027-1.pdf#page=4">Proyecto guiado · 50 % <svg><use href="#arrow"/></svg></a>
+<a data-page="6" href="curso-eafit-2027-1.pdf#page=6">Proyecto final · 50 % <svg><use href="#arrow"/></svg></a>
+<a data-page="7" href="curso-eafit-2027-1.pdf#page=7">Cálculo de la nota <svg><use href="#arrow"/></svg></a></div>
+</section>
 </main>
 <footer class="wrap"><span>The Late Lab / Learn</span><a href="#inicio">Volver arriba ↑</a></footer>
 <dialog aria-label="Presentación del curso" id="viewer">
 <div class="toolbar"><span id="pos" aria-live="polite"></span><button id="textView" aria-pressed="false">Leer texto</button><button id="full" aria-label="Pantalla completa">⛶</button><button id="close" aria-label="Cerrar">×</button></div>
 <div class="stage"><img id="slide" alt=""><div id="transcript" hidden></div></div>
-<div class="toolbar"><button id="prev"><svg><use href="#arrow"/></svg> Anterior</button><a href="curso-eafit-2027-1.pdf" target="_blank" rel="noopener">PDF ↗</a><button id="next">Siguiente <svg><use href="#arrow"/></svg></button></div>
+<div class="toolbar"><button id="prev"><svg><use href="#arrow"/></svg> Anterior</button><a href="curso-eafit-2027-1.pdf" target="_blank" rel="noopener">PDF ↗</a><button id="playReel" hidden>Ver video ▶</button><button id="next">Siguiente <svg><use href="#arrow"/></svg></button></div>
 </dialog>
 </body></html>
