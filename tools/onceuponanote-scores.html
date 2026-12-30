@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<title>Once Upon a Note · Local score transfer</title></head><body>
+<script>
+const legacy='https://thelatelab.com'
+const totals=[32,40,35,42,36,42,56,59,59,75,68,94,115,132,145,166]
+window.addEventListener('message',event=>{
+ if(parent===window||event.origin!==legacy||event.source!==parent||event.data?.kind!=='note-stars-v1')return
+ let ok=false
+ try{
+  const scores=event.data.scores,key='note.progress.v2'
+  if(!Array.isArray(scores)||scores.length!==totals.length)throw Error()
+  const saved=JSON.parse(localStorage.getItem(key)||'{}')
+  if(!saved||typeof saved!=='object'||Array.isArray(saved))throw Error()
+  totals.forEach((total,i)=>{
+   const hits=scores[i]
+   if(!Number.isInteger(hits)||hits<0||hits>total)throw Error()
+   const old=saved[i+1]||{}
+   if(hits<=(old.Best||0))return
+   const stars=[.5,.75,.9].filter(x=>hits>=x*total).length
+   saved[i+1]={...old,Best:hits,Completed:!!old.Completed||stars>0,Stars:Math.max(stars,old.Stars||0),Crown:!!old.Crown||hits===total}
+  })
+  localStorage.setItem(key,JSON.stringify(saved))
+  ok=true
+ }catch{}
+ parent.postMessage({kind:'note-stars-copied',ok},legacy)
+})
+</script></body></html>
