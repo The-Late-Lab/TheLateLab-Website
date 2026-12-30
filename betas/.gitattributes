@@ -1,1 +1,3 @@
 arcadelab_dev/** -text
+onceuponanote/** -text
+onceuponanote/packs/*.bin binary
