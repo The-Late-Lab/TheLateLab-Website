@@ -1,0 +1,137 @@
+[
+  {
+    "commit": "3bc74a9e80fc283af487b9bb601f456177aedca3",
+    "files": {
+      "tell-a-story/media/film/landscape-rc1.mp4": [
+        14552523,
+        "3451f0dbf9ac8c2daa6fc27a599b9a0a6a10b5971175fb9518a1225704d522a1"
+      ],
+      "tell-a-story/media/film/portrait-rc1.mp4": [
+        22034178,
+        "e52b7de6c30d47b82b45f126d2b901e1b149138c82463f31e88f457f63744d10"
+      ],
+      "arcade-lab/home-run-ja.mp4": [
+        29091913,
+        "eb51fdfb9d89dc8d6e9884c4d9e9d96d5f65d04e5b1c66caa90f9acf8dd2894c"
+      ],
+      "arcade-lab/play-together-en.mp4": [
+        36343035,
+        "832d68ad15a73b0fc02b3d5bd49f3a376fa331424835838b37b6896e29ace0d1"
+      ],
+      "arcade-lab/play-together-ja.mp4": [
+        36141182,
+        "e71f53528903cfa9df2ac9c4a8d9bf22dbfb09ef1781dd975d15267559b0136e"
+      ],
+      "arcade-lab/home-run-en.mp4": [
+        29016331,
+        "19421fff6f4c5efd04d63dfdc1f50d0e72afd70b60f0b78bc9a158cb9bb11d2d"
+      ],
+      "learn/proyectos-eafit-2025-2026.mp4": [
+        30973447,
+        "61c1737f706d29d53be1bab60a578cf9a26f5125a48bc4d05d86e66c0ace7c8b"
+      ]
+    }
+  },
+  {
+    "release": "arcadelab-review-20261216-v15",
+    "files": {
+      "arcade-lab/review/android.bin": [
+        108462534,
+        "7186dcd6c64f66f0c564b38f553fa10d4a0c20d6b55006e321daf4eaace1c619"
+      ]
+    }
+  },
+  {
+    "archive": "arithmancer-botanical-20261119-8272c4d/arithmancer-web-beta.zip",
+    "sha256": "228ebf004bfa236bd98042b47e2b9938cbc5764ec6d23eb3b171cbaaafdede74",
+    "files": {
+      "betas/arithmancer/Build/arithmancer-botanical-20261119-8272c4d/9dc489f84ccf6d8183a2bc7da0888ad7.data.unityweb": [
+        14614671,
+        "19256f2206cba1092ed8676bcc22c3708e63002aab6d09814c226e99d31d7abc"
+      ],
+      "betas/arithmancer/Build/arithmancer-botanical-20261119-8272c4d/4417bf22b34c605c9fa29c37d7dde463.wasm.unityweb": [
+        9123480,
+        "98e478fdf9d2a613c8f66e6b4c12a05fa54ceb36f78795f0879feca638db5947"
+      ]
+    }
+  },
+  {
+    "archive": "stealthmate-beta-20261113/stealthmate-beta-20261113.zip",
+    "sha256": "65ddaae08d0a83a021e3cb906f105872564e725f017bb724b8ac6ddd6697ed73",
+    "files": {
+      "betas/stealthmate/stealthmate-beta-20261113/Build/StealthmateWebDemo.wasm.unityweb": [
+        14452321,
+        "30279006f35d8713f244b1400da648482ccac966d45cff1fdfb262f2a7b57ba4"
+      ],
+      "betas/stealthmate/stealthmate-beta-20261113/Build/StealthmateWebDemo.data.unityweb": [
+        86109689,
+        "bd7cff47930a740fe22634d8aa8befdedb9797a84231f55ef9d9350ed166d430"
+      ]
+    }
+  },
+  {
+    "archive": "stealthmate-beta-paper-af328afe21-v014/stealthmate-beta-paper-af328afe21-v014.zip",
+    "sha256": "ba880f13e0a5cf0425645efc301f9009874767e57e4460d201c54c7f56205858",
+    "files": {
+      "betas/stealthmate_paper/stealthmate-beta-paper-af328afe21-v014/Build/StealthmatePaperBeta.data.unityweb": [
+        94307226,
+        "5508d69b62d5ae80658d290999adbd161ced1b072e8f8644457899d5b9563816"
+      ],
+      "betas/stealthmate_paper/stealthmate-beta-paper-af328afe21-v014/Build/StealthmatePaperBeta.wasm.unityweb": [
+        18107111,
+        "3b8329afbcb54e8e90e4122a0e2584c5a9985a6dd2963447659c365d463149e7"
+      ]
+    }
+  },
+  {
+    "archive": "last-reading-beta-20261227-190145/last-reading-beta-20261227-190145.zip",
+    "sha256": "f933c7603436918fbdd88a899c9a0d9b8103a33102505891d40f5c3892509bec",
+    "files": {
+      "betas/thelastreading.com/last-reading-beta-20261227-190145/Build/RelicLabWeb.data": [
+        46552276,
+        "9d3cab3db5307a4072ce94556d728c1aaaf61cf5a2e789e91c55e37ce199dd87"
+      ],
+      "betas/thelastreading.com/last-reading-beta-20261227-190145/Build/RelicLabWeb.wasm": [
+        57731775,
+        "6c8c6124d8f00f0efd5c2b4f2486b70096ef12e88a49b09c34fae8c7d8ac77ed"
+      ]
+    }
+  },
+  {
+    "commit": "ff6b9660c432e5341781fe45fa3598b08456f5bb",
+    "files": {
+      "betas/arcadelab_dev/Build/ArcadeLab-Dev37-Event.data.unityweb": [
+        9871223,
+        "eaaee60c740e8f39d729657061966485635b25a9b643be8309320393aac31e49"
+      ],
+      "betas/arcadelab_dev/Build/ArcadeLab-Dev37-Event.wasm.unityweb": [
+        13960487,
+        "055bd7be4813e781ddf6a4b81161094f5b0e8b2d61752e39ba5e422045049ac9"
+      ],
+      "betas/arcadelab_dev/StreamingAssets/aa/WebGL/arcadegame-convoyrush_scenes_all_22917aa3791645d2b7b2c1c03c455711.bundle": [
+        15587939,
+        "8e6668e4380e78fbf3581143fb8df6bf570061a96f5fe9b0fe1ad62710cc1582"
+      ],
+      "betas/arcadelab_dev/StreamingAssets/aa/WebGL/arcadegame-convoyrushfarmland_scenes_all_96305e304cb37e406ea4a724ec5c752b.bundle": [
+        14033464,
+        "3ed96e72d3e1fd12c50bfb2336665b3183dfdbe29be5e01e89d988b00b4863b8"
+      ],
+      "betas/arcadelab_dev/StreamingAssets/aa/WebGL/arcadegame-encore_scenes_all_aad611a93a69b485fe94f204c7ef26ce.bundle": [
+        12542596,
+        "3899549fad35aeb3956eaab75fae5709d6817d8d1e62c4512c903cfa09174c15"
+      ],
+      "betas/arcadelab_dev/StreamingAssets/aa/WebGL/arcadegame-sunsetduel_cardboard_scenes_all_eb385c33649a697a8259806c8e8f2c5a.bundle": [
+        16771535,
+        "b8d2419ac18384f2a3f30c4e0000497e85c0ad9019cc0c9c21095777a14d15de"
+      ],
+      "betas/arcadelab_dev/StreamingAssets/aa/WebGL/arcadegame-sunsetgame_cardboard_scenes_all_f58b0f0cc9ded4f0b2f93830affc775b.bundle": [
+        33257241,
+        "7bdf56d95771e1125acb02e1b1ed70608480820c6b9bde60137fe816148dfa3b"
+      ],
+      "betas/arcadelab_dev/StreamingAssets/aa/WebGL/arcadegame-tennis_scenes_all_8f26b06e07f7d0de19fb589fd52bc88b.bundle": [
+        4252418,
+        "15fa823550233b8d52766c42700a684004b57e5244445deaaf5f2b003ecba3d4"
+      ]
+    }
+  }
+]
