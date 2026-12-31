@@ -1,4 +1,6 @@
 import hashlib
+import io
+from contextlib import redirect_stdout
 import tempfile
 import unittest
 from pathlib import Path
@@ -12,6 +14,9 @@ class Checks(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
+        # Fixture output includes Actions workflow commands. Capture it locally so
+        # the deliberately changed example cannot annotate a real deployment.
+        self.log = self.enterContext(redirect_stdout(io.StringIO()))
         self.site = Path(temp.name) / '_site'
         self.files = {}
         self.put('index.html', 'unchanged')
@@ -39,6 +44,7 @@ class Checks(unittest.TestCase):
         obj.write_bytes(b'two')
         self.assertFalse(publish(self.site, self.files, verify=False))
         self.assertEqual(obj.read_bytes(), b'two')
+        self.assertIn('::warning::Changed or superseded object', self.log.getvalue())
 
     def test_probe_failure_cannot_prune(self):
         obj = self.put('learn/watch.mp4', 'data', True)
