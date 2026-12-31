@@ -104,8 +104,9 @@ jobs:
           cp check.bin android.bin "$GITHUB_WORKSPACE/_site/arcade-lab/review/"
       - name: Verify static routes and enforce Pages size limits
         run: |
+          node --test tools/hosting/test-bundles.mjs
           python -B tools/hosting/test_publish.py
-          python -B tools/hosting/publish.py --transition
+          python -B tools/hosting/publish.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:

@@ -89,6 +89,15 @@ class Checks(unittest.TestCase):
         self.assertIn('id === "android"', script.read_text())
         self.assertEqual('check', check.read_text())
 
+    def test_video_bookmark_does_not_list_old_paths(self):
+        self.put('learn/demo.mp4', 'sample', True)
+        self.put('learn/index.html', '<video src="demo.mp4"></video>')
+        publish(self.site, self.files, verify=False)
+        missing = (self.site / '404.html').read_text(encoding='utf-8')
+        self.assertNotIn('learn/demo.mp4', missing)
+        self.assertIn(hashlib.sha256(b'/learn/demo.mp4').hexdigest(), missing)
+        self.assertIn(hashlib.sha256(b'sample').hexdigest(), missing)
+
     def test_limits(self):
         self.put('betas/small/demo.bin', 'bytes')
         folders, count, estimate = measure(self.site)

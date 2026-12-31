@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Page not found | The Late Lab</title>
+  <link rel="icon" href="/assets/studio/potion_08_red.png">
+  <style>
+    body{background:#101624;color:#fff3df;font:1.125rem/1.5 system-ui,sans-serif;
+      min-height:95vh;display:grid;place-items:center;text-align:center}
+    img{width:4rem;image-rendering:pixelated}
+    h1{font:2rem Georgia,serif}
+    a{color:#ffcf87;text-underline-offset:.25em}
+  </style>
+  <script>
+    // Browser bookmarks to old MP4 links. Do not publish a directory of unlisted projects.
+    (async () => {
+      if (!location.pathname.endsWith('.mp4') || !crypto.subtle) return;
+      const movies = /*BOOKMARKS*/{};
+      const bytes = new TextEncoder().encode(location.pathname);
+      const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+      const key = Array.from(digest, x => x.toString(16).padStart(2, '0')).join('');
+      if (Object.hasOwn(movies, key)) {
+        const name = location.pathname.split('/').pop();
+        const fragment = /^#t=[0-9.,:]+$/.test(location.hash) ? location.hash : '';
+        location.replace('https://games.thelatelab.com/site-assets/' + movies[key] + '/' + name + fragment);
+      }
+    })();
+  </script>
+</head>
+<body>
+  <main>
+    <img src="/assets/studio/potion_08_red.png" alt="">
+    <h1>We couldn’t find that page.</h1>
+    <a href="/">Browse The Late Lab games</a>
+  </main>
+</body>
+</html>

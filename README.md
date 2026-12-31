@@ -4,6 +4,8 @@ The public /play/stealthmate/ route embeds the Unity build currently published o
 
 # Website deployment
 
+Large approved files are served separately from the HTML. See the [storage and rollback guide](tools/hosting/README.md) before changing payloads, movie links, or the Pages budget.
+
 The public repository contains the marketing site and deployment tooling. The game
 source remains in the private `The-Late-Lab/Stealthmate-Tiny` repository. Production
 JavaScript, fonts, sprites and audio are downloadable by players, as required for a

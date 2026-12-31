@@ -1,5 +1,4 @@
 """Route reviewed payloads in the assembled Pages artifact only."""
-import argparse
 import hashlib
 import json
 import re
@@ -111,7 +110,18 @@ def plan(site, manifest):
     return routes
 
 
-def publish(site, manifest, transition=False, verify=True):
+def bookmarks(site, routes):
+    # Only direct browser navigation gets the custom 404 page on GitHub Pages.
+    links = {hashlib.sha256(('/' + key).encode()).hexdigest(): url.split('/')[-2]
+             for key, url in routes.items() if key.endswith('.mp4')}
+    if links:
+        template = (ROOT / 'missing.html').read_text(encoding='utf-8')
+        page = template.replace('/*BOOKMARKS*/{}', json.dumps(links, sort_keys=True))
+        with (site / '404.html').open('x', encoding='utf-8', newline='\n') as output:
+            output.write(page)
+
+
+def publish(site, manifest, verify=True):
     site = site.resolve()
     if (site.name != '_site' or not (site / 'index.html').is_file()
             or (site / '.git').exists() or any(p.is_symlink() for p in site.rglob('*'))):
@@ -132,18 +142,14 @@ def publish(site, manifest, transition=False, verify=True):
         edit(site, FILM, '"../story.js"', '"../story.js?v=objects1"')
         edit(site, 'tell-a-story/story.js', "q('#download-film').href = path;",
              "q('#download-film').href = path.startsWith('" + HOST + "') ? path + '?download=' + format : path;")
+    bookmarks(site, routes)
     for key in routes:
-        if transition and not key.startswith(('betas/stealthmate/', 'betas/stealthmate_paper/', 'betas/arithmancer/')):
-            continue
         (site / key).unlink()
     moved = sum(manifest[k][0] for k in routes)
-    print(f'{len(routes)} verified routes, {moved:,} bytes, cache transition: {transition}')
+    print(f'{len(routes)} verified routes, {moved:,} bytes offloaded')
     return routes
 
 
 if __name__ == '__main__':
-    parser = argparse.ArgumentParser()
-    parser.add_argument('--transition', action='store_true', help='Stage references before removing old copies')
-    args = parser.parse_args()
-    publish(Path('_site'), objects(), transition=args.transition)
+    publish(Path('_site'), objects())
     report(Path('_site'))
