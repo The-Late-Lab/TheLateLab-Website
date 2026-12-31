@@ -1,67 +1,34 @@
 # Current Stealthmate demo
 
-The public /play/stealthmate/ route embeds the Unity build currently published on itch.io. When replacing the upload, update the embed URL in `play/stealthmate/index.html` and verify the game reaches its menu from both entry points. The previous embed URL can return 404 even while [the itch.io listing](https://thelatelab.itch.io/stealthmate) works. The studio homepage lives at `/`. The Stealthmate landing page lives at `/stealthmate/`, with the demo section at `/stealthmate/#play`. Website deployment copies this wrapper. The private Tiny build below is retained only for the unlisted beta.
+The public /play/stealthmate/ route embeds the Unity build currently published on itch.io. When replacing the upload, update the embed URL in `play/stealthmate/index.html` and verify the game reaches its menu from both entry points. The previous embed URL can return 404 even while [the itch.io listing](https://thelatelab.itch.io/stealthmate) works. The studio homepage lives at `/`. The Stealthmate landing page lives at `/stealthmate/`, with the demo section at `/stealthmate/#play`. Website deployment copies this wrapper.
 
 # Website deployment
 
 Large approved files are served separately from the HTML. See the [storage and rollback guide](tools/hosting/README.md) before changing payloads, movie links, or the Pages budget.
 
-The public repository contains the marketing site and deployment tooling. The game
-source remains in the private `The-Late-Lab/Stealthmate-Tiny` repository. Production
-JavaScript, fonts, sprites and audio are downloadable by players, as required for a
-browser game; authored TypeScript, tests, source maps and Git history are not deployed.
+The Pages workflow uses the website checkout and the remaining pinned game archives.
+It assembles an allowlisted directory, checks the retired routes, verifies object URLs
+and enforces the size budget before it publishes. The current Stealthmate embed is
+independent of the private Tiny repository. Website publication no longer reads its deploy key.
 
-The Stealthmate landing page embeds the demo after the visitor presses **Launch demo**. Its standalone,
-shareable URL is `https://thelatelab.com/play/stealthmate/`. Both use the same browser-local
-progress. Fullscreen has a standalone-page fallback.
+## Retired Stealthmate previews
 
-## Publish
-
-GitHub Pages uses **GitHub Actions**, not a published branch. On website pushes to `main`
-or a manual dispatch, `.github/workflows/deploy.yml`:
-
-1. Checks out the website and the private game's `main` using a read-only SSH deploy key.
-2. Builds the game for `/play/stealthmate/`, without source maps.
-3. Runs `tools/assemble-site.mjs` to allowlist the production game files and assemble `_site/`.
-4. Uploads only `_site/` as the Pages artifact and deploys it to the existing domain.
-
-No compiled game files are committed to this public repository. The checkout credentials
-are not persisted. The workflow does not run on pull requests. Its deploy environment is
-`github-pages`; the secret `STEALTHMATE_DEPLOY_KEY` grants read-only access to the game repo.
-
-Website updates deploy automatically. To publish a newer private game release without
-changing the website:
-
-```sh
-gh workflow run deploy.yml --repo The-Late-Lab/TheLateLab-Website --ref main
-```
-
-Revoke the deploy key in the private repo's Settings → Deploy keys and remove the website
-secret if this integration is retired. Never add a GitHub token or private key to site files.
+The November WebGL preview, Paper and Tiny were retired on December 30, 2026.
+The three old entry pages forward to `/play/stealthmate/`. Keep the Android signup
+page at `/stealthmate/beta/` separate. The two old release manifests and the private
+Tiny source revision recorded at website commit `85cfd61` are historical references only.
+Neither the preview archives nor the Tiny build are included in new deployments.
 
 ## Local verification
 
-## Unlisted micro-demo beta
-
-`https://thelatelab.com/play/stealthmatebeta/` contains the reviewed beta commit pinned in
-the deployment workflow. Production still builds the private game's `main` separately.
-The beta is not linked in navigation or the sitemap and has `noindex, nofollow` metadata.
-This is an unlisted public URL, not authentication: anyone with the URL can play it.
-Promoting a beta requires an explicit production release; deploying the website does not
-replace the normal micro-demo with beta code.
-
-## Local verification
-
-Build the private game with `VITE_PUBLIC_BASE=/play/stealthmate/`, then from this repo:
+Use a fresh output directory. The initial assembly includes the redirects, the
+itch.io wrapper and the Android signup page. The workflow adds other game releases later.
 
 ```sh
-node tools/assemble-site.mjs /absolute/path/to/Stealthmate-Tiny/dist _site
+node tools/assemble-site.mjs _site
+node tools/check-stealthmate-routes.mjs _site
 python -m http.server 4160 --directory _site
 ```
-
-Open `http://localhost:4160/`, `/stealthmate/#play` and `/play/stealthmate/`. Use a fresh output directory for each
-assembly. `_site/` and `private-game/` are ignored by Git.
-
 
 ## Arithmancer WebGL beta
 

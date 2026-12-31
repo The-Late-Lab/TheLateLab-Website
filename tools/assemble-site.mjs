@@ -1,35 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { assembleTellAStory } from './assemble-tellastory-beta.mjs';
-const build = path.resolve(process.argv[2] ?? 'private-game/dist');
-const output = path.resolve(process.argv[3] ?? '_site');
-const betaOnly = process.argv[4] === '--beta-only';
-if (!betaOnly && fs.existsSync(output)) throw Error('Output directory must be fresh');
-const allowed = /^(index\.html|favicon\.svg|assets\/[\w-]+\.(js|css)|art\/(?:[\w-]+\/)*[\w.-]+\.(png|ttf|txt)|audio\/[\w-]+\.mp3)$/;
-function audit(directory, prefix = '') {
-  for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
-    const relative = prefix + entry.name;
-    if (entry.isSymbolicLink()) throw Error('Symlink rejected: ' + relative);
-    if (entry.isDirectory()) audit(path.join(directory, entry.name), relative + '/');
-    else {
-      if (!entry.isFile() || !allowed.test(relative)) throw Error('Unexpected build file: ' + relative);
-      if (/\.(js|css)$/.test(relative) && /sourceMappingURL/.test(fs.readFileSync(path.join(directory, entry.name), 'utf8'))) throw Error('Source map reference rejected: ' + relative);
-    }
-  }
-}
-
-if (betaOnly) {
-  audit(build);
-  if (!fs.existsSync(path.join(build, 'index.html'))) throw Error('Game entry point missing');
-  if (!fs.existsSync(path.join(output, 'play/stealthmate/index.html'))) throw Error('Assemble production first');
-  const destination = path.join(output, 'play/stealthmatebeta');
-  if (fs.existsSync(destination)) throw Error('Beta destination must be fresh');
-  fs.cpSync(build, destination, { recursive: true });
-  const entry = path.join(destination, 'index.html');
-  fs.writeFileSync(entry, fs.readFileSync(entry, 'utf8').replace('<head>', '<head>\n<meta name="robots" content="noindex, nofollow">'));
-  console.log('Unlisted beta added; production runtime unchanged.');
-  process.exit(0);
-}
+// Older callers supply a now-unused private build folder before the output.
+if (process.argv.includes('--beta-only')) throw Error('The Tiny beta is retired');
+const output = path.resolve(process.argv[3] ?? process.argv[2] ?? '_site');
+if (fs.existsSync(output)) throw Error('Output directory must be fresh');
 fs.mkdirSync(output, { recursive: true });
 // Explicit website allowlist: never publish the checkout or private source tree.
 for (const file of ['index.html', 'styles.css', 'demo.js', 'robots.txt', 'app-ads.txt', 'sitemap.xml', 'CNAME', '.nojekyll']) fs.copyFileSync(file, path.join(output, file));
@@ -159,5 +134,10 @@ for (const game of ['arcadelab_dev', 'tellastory_dev', 'onceuponanote']) {
     fs.mkdirSync(path.dirname(target), {recursive:true});
     fs.copyFileSync(src, target, fs.constants.COPYFILE_EXCL);
   }
+}
+for (const route of ['play/stealthmatebeta', 'betas/stealthmate', 'betas/stealthmate_paper']) {
+  const dir = path.join(output, route);
+  fs.mkdirSync(dir, { recursive: true });
+  fs.copyFileSync('tools/retired-stealthmate.html', path.join(dir, 'index.html'), fs.constants.COPYFILE_EXCL);
 }
 console.log('Website assembled.');

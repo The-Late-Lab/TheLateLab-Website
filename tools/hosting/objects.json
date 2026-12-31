@@ -56,34 +56,6 @@
     }
   },
   {
-    "archive": "stealthmate-beta-20261113/stealthmate-beta-20261113.zip",
-    "sha256": "65ddaae08d0a83a021e3cb906f105872564e725f017bb724b8ac6ddd6697ed73",
-    "files": {
-      "betas/stealthmate/stealthmate-beta-20261113/Build/StealthmateWebDemo.wasm.unityweb": [
-        14452321,
-        "30279006f35d8713f244b1400da648482ccac966d45cff1fdfb262f2a7b57ba4"
-      ],
-      "betas/stealthmate/stealthmate-beta-20261113/Build/StealthmateWebDemo.data.unityweb": [
-        86109689,
-        "bd7cff47930a740fe22634d8aa8befdedb9797a84231f55ef9d9350ed166d430"
-      ]
-    }
-  },
-  {
-    "archive": "stealthmate-beta-paper-af328afe21-v014/stealthmate-beta-paper-af328afe21-v014.zip",
-    "sha256": "ba880f13e0a5cf0425645efc301f9009874767e57e4460d201c54c7f56205858",
-    "files": {
-      "betas/stealthmate_paper/stealthmate-beta-paper-af328afe21-v014/Build/StealthmatePaperBeta.data.unityweb": [
-        94307226,
-        "5508d69b62d5ae80658d290999adbd161ced1b072e8f8644457899d5b9563816"
-      ],
-      "betas/stealthmate_paper/stealthmate-beta-paper-af328afe21-v014/Build/StealthmatePaperBeta.wasm.unityweb": [
-        18107111,
-        "3b8329afbcb54e8e90e4122a0e2584c5a9985a6dd2963447659c365d463149e7"
-      ]
-    }
-  },
-  {
     "archive": "last-reading-beta-20261227-190145/last-reading-beta-20261227-190145.zip",
     "sha256": "f933c7603436918fbdd88a899c9a0d9b8103a33102505891d40f5c3892509bec",
     "files": {

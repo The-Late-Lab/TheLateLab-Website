@@ -79,7 +79,7 @@ def rewrite(site, key, url):
              f'"{url}" + (readingRetryKey ? "?retry=" + encodeURIComponent(readingRetryKey) : "")')
     elif key.startswith('betas/arithmancer/'):
         edit(site, 'betas/arithmancer/index.html', key.removeprefix('betas/arithmancer/'), url)
-    elif key.startswith(('betas/stealthmate/', 'betas/stealthmate_paper/', DEV)):
+    elif key.startswith(DEV):
         page = '/'.join(key.split('/')[:2]) + '/index.html'
         edit(site, page, f'buildUrl + "/{name}"', f'"{url}"')
     else:

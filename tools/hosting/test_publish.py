@@ -34,8 +34,7 @@ class Checks(unittest.TestCase):
             self.assertGreater(size, 0)
             self.assertRegex(digest, r'^[a-f0-9]{64}$')
             self.assertTrue(path.startswith(('arcade-lab/', 'learn/', 'tell-a-story/media/film/',
-                                              DEV, 'betas/thelastreading.com/', 'betas/stealthmate/',
-                                              'betas/stealthmate_paper/', 'betas/arithmancer/')))
+                                              DEV, 'betas/thelastreading.com/', 'betas/arithmancer/')))
             self.assertTrue(path.endswith(('.mp4', '.data', '.wasm', '.data.unityweb',
                                            '.wasm.unityweb', '.bundle', '/android.bin')))
 

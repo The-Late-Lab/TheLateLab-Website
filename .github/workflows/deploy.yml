@@ -22,24 +22,7 @@ jobs:
         with:
           node-version: '24'
       - name: Assemble and audit public files
-        run: node tools/assemble-site.mjs private-game/dist _site
-      - name: Checkout reviewed beta game (production stays on main)
-        uses: actions/checkout@v7
-        with:
-          repository: The-Late-Lab/Stealthmate-Tiny
-          ref: a2eb8bc32bcd04daabb906c985d0876c3a58f7c7
-          path: private-beta
-          ssh-key: ${{ secrets.STEALTHMATE_DEPLOY_KEY }}
-          persist-credentials: false
-      - name: Build unlisted beta game
-        working-directory: private-beta
-        env:
-          VITE_PUBLIC_BASE: /play/stealthmatebeta/
-        run: |
-          npm ci
-          npm run build
-      - name: Audit and add unlisted beta
-        run: node tools/assemble-site.mjs private-beta/dist _site --beta-only
+        run: node tools/assemble-site.mjs _site
       - name: Validate Arithmancer beta assembly
         run: python tools/test_assemble_arithmancer.py
       - name: Download and assemble pinned Arithmancer beta
@@ -52,24 +35,6 @@ jobs:
           python tools/assemble-arithmancer.py "/tmp/arithmancer-beta/$asset" _site
       - name: Validate shared Unity player assembly
         run: python tools/test_assemble_unity.py
-      - name: Validate Stealthmate versioned asset URLs
-        run: python tools/test_assemble_stealthmate.py
-      - name: Download and assemble pinned Stealthmate beta
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          release=$(python -c "import json; print(json.load(open('betas/stealthmate.release.json'))['release'])")
-          asset=$(python -c "import json; print(json.load(open('betas/stealthmate.release.json'))['asset'])")
-          gh release download "$release" --repo "$GITHUB_REPOSITORY" --pattern "$asset" --dir /tmp/stealthmate-beta
-          python tools/assemble-stealthmate.py "/tmp/stealthmate-beta/$asset" _site
-      - name: Download and assemble pinned Stealthmate paper beta
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          release=$(python -c "import json; print(json.load(open('betas/stealthmate_paper.release.json'))['release'])")
-          asset=$(python -c "import json; print(json.load(open('betas/stealthmate_paper.release.json'))['asset'])")
-          gh release download "$release" --repo "$GITHUB_REPOSITORY" --pattern "$asset" --dir /tmp/stealthmate-paper-beta
-          python tools/assemble-stealthmate.py "/tmp/stealthmate-paper-beta/$asset" _site --paper
       - name: Download and assemble pinned The Last Reading beta
         env:
           GH_TOKEN: ${{ github.token }}
@@ -104,6 +69,7 @@ jobs:
           cp check.bin android.bin "$GITHUB_WORKSPACE/_site/arcade-lab/review/"
       - name: Verify static routes and enforce Pages size limits
         run: |
+          node tools/check-stealthmate-routes.mjs _site
           node --test tools/hosting/test-bundles.mjs
           python -B tools/hosting/test_publish.py
           python -B tools/hosting/publish.py
