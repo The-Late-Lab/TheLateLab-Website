@@ -36,4 +36,16 @@ if __name__ == "__main__":
         '</script>',
         encoding="utf-8",
     )
+    # The previous playtest was shared directly as well as through the stable link.
+    # Keep bookmarks useful without republishing the old player or duplicating assets.
+    previous = "last-reading-beta-20261227-190145"
+    if release != previous:
+        alias = destination / previous
+        alias.mkdir(exist_ok=True)
+        (alias / "index.html").write_text(
+            '<!doctype html><meta name="robots" content="noindex, nofollow">'
+            '<meta http-equiv="refresh" content="0;url=../">'
+            '<title>The Last Reading</title><a href="../">Open the current playtest</a>',
+            encoding="utf-8",
+        )
     print(json.dumps(result))

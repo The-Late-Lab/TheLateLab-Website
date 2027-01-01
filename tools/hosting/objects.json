@@ -56,20 +56,6 @@
     }
   },
   {
-    "archive": "last-reading-beta-20261227-190145/last-reading-beta-20261227-190145.zip",
-    "sha256": "f933c7603436918fbdd88a899c9a0d9b8103a33102505891d40f5c3892509bec",
-    "files": {
-      "betas/thelastreading.com/last-reading-beta-20261227-190145/Build/RelicLabWeb.data": [
-        46552276,
-        "9d3cab3db5307a4072ce94556d728c1aaaf61cf5a2e789e91c55e37ce199dd87"
-      ],
-      "betas/thelastreading.com/last-reading-beta-20261227-190145/Build/RelicLabWeb.wasm": [
-        57731775,
-        "6c8c6124d8f00f0efd5c2b4f2486b70096ef12e88a49b09c34fae8c7d8ac77ed"
-      ]
-    }
-  },
-  {
     "commit": "ff6b9660c432e5341781fe45fa3598b08456f5bb",
     "files": {
       "betas/arcadelab_dev/Build/ArcadeLab-Dev37-Event.data.unityweb": [
