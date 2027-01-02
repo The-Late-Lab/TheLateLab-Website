@@ -62,3 +62,15 @@ sitemap and not linked from the homepage (the assembler fails if any of that cha
 WebGL build hosted on the studio games site, `https://games.thelatelab.com/warmaw/` (Dokploy, see TheLateLab.Dev
 `Tools/GamesSite`), so no game files live here. The assembler publishes only the files listed for it in
 `tools/assemble-site.mjs`; add new images there too.
+
+## Publication checks
+
+Add approved art, fonts and shelf media by exact repository path to tools/public-assets.json.
+The assembler ignores unlisted extras in assets and arcade-lab/shelf. It rejects symbolic
+links in listed paths. Run node --test tools/test_public_assets.mjs before shipping.
+A file committed to this public repository is already public, even when excluded from
+the deployed website. Keep private builds, contact data, credentials and draft media out.
+Use access-controlled hosting for confidential reviews. Search exclusion only reduces discovery.
+
+Run the offline checks in AGENTS.md. Browser tests mock embedded third-party content.
+Deployment is limited to main. Review changes to pinned action commits before updating.

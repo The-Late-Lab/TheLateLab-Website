@@ -11,14 +11,15 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - name: Checkout public website
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: '24'
       - name: Assemble and audit public files
@@ -69,12 +70,13 @@ jobs:
           cp check.bin android.bin "$GITHUB_WORKSPACE/_site/arcade-lab/review/"
       - name: Verify static routes and enforce Pages size limits
         run: |
+          node --test tools/test_public_assets.mjs
           node tools/check-stealthmate-routes.mjs _site
           node --test tools/hosting/test-bundles.mjs
           python -B tools/hosting/test_publish.py
           python -B tools/hosting/publish.py
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+      - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         with:
           path: _site
   deploy:
@@ -90,4 +92,4 @@ jobs:
     steps:
       - name: Publish GitHub Pages artifact
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4

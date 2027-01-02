@@ -1,3 +1,4 @@
+import {copyPublicAssets} from './public-assets.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { assembleTellAStory } from './assemble-tellastory-beta.mjs';
@@ -8,7 +9,7 @@ if (fs.existsSync(output)) throw Error('Output directory must be fresh');
 fs.mkdirSync(output, { recursive: true });
 // Explicit website allowlist: never publish the checkout or private source tree.
 for (const file of ['index.html', 'styles.css', 'demo.js', 'robots.txt', 'app-ads.txt', 'sitemap.xml', 'CNAME', '.nojekyll']) fs.copyFileSync(file, path.join(output, file));
-fs.cpSync('assets', path.join(output, 'assets'), { recursive: true });
+copyPublicAssets(output);
 // Public course materials only. Teacher files and drafts stay outside Pages.
 for (const file of [
   'index.html', 'curso.css', 'curso.js', 'curso-eafit-2027-1.pdf',
@@ -72,7 +73,6 @@ for (const file of ['arcade-lab.css', 'arcade-lab.js', 'key-visual-wide.png', 'k
 for (const file of ['sunset-gameplay.jpg', 'sunset-coop.jpg', 'convoy-gameplay.jpg', 'trailer-poster.jpg', 'play-together-en.mp4', 'play-together-ja.mp4', 'home-run.jpg', 'swing.jpg', 'home-run-ja.mp4', 'home-run-en.mp4', 'home-run-ja.vtt', 'home-run-en.vtt']) {
   fs.copyFileSync(path.join('arcade-lab', file), path.join(arcadeLabPage, file));
 }
-fs.cpSync('arcade-lab/shelf', path.join(arcadeLabPage, 'shelf'), { recursive: true });
 for (const page of ['index.html', 'preview/index.html', 'media/index.html', 'review/index.html']) {
   fs.mkdirSync(path.dirname(path.join(arcadeLabPage, page)), { recursive: true });
   const template = fs.readFileSync(path.join('arcade-lab', page), 'utf8');
